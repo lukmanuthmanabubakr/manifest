@@ -52,3 +52,40 @@ export function invoiceHtml(t) {
     <div class="total">Total: ${esc(t.currency)} ${money(t.totalAmount)}</div>`,
   );
 }
+
+export function packingListHtml(t) {
+  const rows = t.lines
+    .map(
+      (l) => `<tr>
+        <td>${esc(l.description)}</td>
+        <td class="num">${l.qty}</td>
+        <td class="num">${l.netKg.toLocaleString('en-US')}</td>
+        <td class="num">${l.grossKg.toLocaleString('en-US')}</td>
+      </tr>`,
+    )
+    .join('');
+
+  return page(
+    'Packing List',
+    `<div class="row">
+      <div>
+        <h1>PACKING LIST</h1>
+        <div>Reference: ${esc(t.packingRef)}<br>Date: ${esc(t.date)}</div>
+      </div>
+      <div style="text-align:right"><b>${esc(t.seller.name)}</b><br>${esc(t.seller.address)}</div>
+    </div>
+    <div class="row block">
+      <div><b>Consignee</b><br>${esc(t.consignee.name)}<br>${esc(t.consignee.address)}</div>
+      <div><b>Shipment</b><br>Port of loading: ${esc(t.portOfLoading)}<br>Port of discharge: ${esc(t.portOfDischarge)}</div>
+    </div>
+    <table>
+      <tr><th>Description</th><th class="num">Packages</th><th class="num">Net weight (kg)</th><th class="num">Gross weight (kg)</th></tr>
+      ${rows}
+    </table>
+    <div class="total">
+      Total packages: ${t.totalQty}<br>
+      Net weight: ${t.totalNetKg.toLocaleString('en-US')} kg<br>
+      Gross weight: ${t.totalGrossKg.toLocaleString('en-US')} kg
+    </div>`,
+  );
+}
