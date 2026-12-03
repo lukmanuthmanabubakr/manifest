@@ -1,0 +1,59 @@
+{
+  "shipment": "B",
+  "errors": [
+    {
+      "id": 1,
+      "type": "weight_mismatch",
+      "documents": [
+        "packing-list",
+        "bill-of-lading"
+      ],
+      "field": "grossWeightKg",
+      "expected": 9230.5,
+      "found": 9599.72
+    },
+    {
+      "id": 2,
+      "type": "consignee_spelling",
+      "documents": [
+        "invoice",
+        "packing-list",
+        "bill-of-lading"
+      ],
+      "field": "consignee.name",
+      "expected": "Douglas Group Trading GmbH",
+      "found": "Doulas Group Trading GmbH"
+    },
+    {
+      "id": 3,
+      "type": "quantity_mismatch",
+      "documents": [
+        "invoice",
+        "packing-list"
+      ],
+      "field": "lines[0].qty (Cashew nuts, 25kg bags)",
+      "expected": 87,
+      "found": 97
+    },
+    {
+      "id": 4,
+      "type": "invalid_container_number",
+      "documents": [
+        "bill-of-lading"
+      ],
+      "field": "containerNumber",
+      "expected": "check digit 8",
+      "found": "VJDU8548899"
+    },
+    {
+      "id": 5,
+      "type": "invoice_total_mismatch",
+      "documents": [
+        "invoice"
+      ],
+      "field": "totalAmount",
+      "expected": 23756.27,
+      "found": 24006.27
+    }
+  ]
+}
