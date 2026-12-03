@@ -1,8 +1,7 @@
+import { defaultFormat } from './formats.mjs';
+
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-const money = (n) =>
-  n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // Shared page shell so every document type has the same look.
 const page = (title, body) => `<!doctype html>
@@ -20,14 +19,14 @@ const page = (title, body) => `<!doctype html>
   .total { text-align: right; margin-top: 16px; font-size: 15px; font-weight: bold; }
 </style></head><body>${body}</body></html>`;
 
-export function invoiceHtml(t) {
+export function invoiceHtml(t, fmt = defaultFormat) {
   const rows = t.lines
     .map(
       (l) => `<tr>
         <td>${esc(l.description)}</td>
         <td class="num">${l.qty}</td>
-        <td class="num">${money(l.unitPrice)}</td>
-        <td class="num">${money(l.amount)}</td>
+        <td class="num">${fmt.money(l.unitPrice)}</td>
+        <td class="num">${fmt.money(l.amount)}</td>
       </tr>`,
     )
     .join('');
@@ -37,7 +36,7 @@ export function invoiceHtml(t) {
     `<div class="row">
       <div>
         <h1>COMMERCIAL INVOICE</h1>
-        <div>Invoice No: ${esc(t.invoiceNumber)}<br>Date: ${esc(t.date)}</div>
+        <div>Invoice No: ${esc(t.invoiceNumber)}<br>Date: ${esc(fmt.date(t.date))}</div>
       </div>
       <div style="text-align:right"><b>${esc(t.seller.name)}</b><br>${esc(t.seller.address)}</div>
     </div>
@@ -49,18 +48,18 @@ export function invoiceHtml(t) {
       <tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr>
       ${rows}
     </table>
-    <div class="total">Total: ${esc(t.currency)} ${money(t.totalAmount)}</div>`,
+    <div class="total">Total: ${esc(t.currency)} ${fmt.money(t.totalAmount)}</div>`,
   );
 }
 
-export function packingListHtml(t) {
+export function packingListHtml(t, fmt = defaultFormat) {
   const rows = t.lines
     .map(
       (l) => `<tr>
         <td>${esc(l.description)}</td>
         <td class="num">${l.qty}</td>
-        <td class="num">${l.netKg.toLocaleString('en-US')}</td>
-        <td class="num">${l.grossKg.toLocaleString('en-US')}</td>
+        <td class="num">${fmt.weight(l.netKg)}</td>
+        <td class="num">${fmt.weight(l.grossKg)}</td>
       </tr>`,
     )
     .join('');
@@ -70,7 +69,7 @@ export function packingListHtml(t) {
     `<div class="row">
       <div>
         <h1>PACKING LIST</h1>
-        <div>Reference: ${esc(t.packingRef)}<br>Date: ${esc(t.date)}</div>
+        <div>Reference: ${esc(t.packingRef)}<br>Date: ${esc(fmt.date(t.date))}</div>
       </div>
       <div style="text-align:right"><b>${esc(t.seller.name)}</b><br>${esc(t.seller.address)}</div>
     </div>
@@ -79,18 +78,18 @@ export function packingListHtml(t) {
       <div><b>Shipment</b><br>Port of loading: ${esc(t.portOfLoading)}<br>Port of discharge: ${esc(t.portOfDischarge)}</div>
     </div>
     <table>
-      <tr><th>Description</th><th class="num">Packages</th><th class="num">Net weight (kg)</th><th class="num">Gross weight (kg)</th></tr>
+      <tr><th>Description</th><th class="num">Packages</th><th class="num">Net weight</th><th class="num">Gross weight</th></tr>
       ${rows}
     </table>
     <div class="total">
       Total packages: ${t.totalQty}<br>
-      Net weight: ${t.totalNetKg.toLocaleString('en-US')} kg<br>
-      Gross weight: ${t.totalGrossKg.toLocaleString('en-US')} kg
+      Net weight: ${fmt.weight(t.totalNetKg)}<br>
+      Gross weight: ${fmt.weight(t.totalGrossKg)}
     </div>`,
   );
 }
 
-export function billOfLadingHtml(t) {
+export function billOfLadingHtml(t, fmt = defaultFormat) {
   const goods = t.lines.map((l) => `<li>${esc(l.description)}: ${l.qty} packages</li>`).join('');
 
   return page(
@@ -98,7 +97,7 @@ export function billOfLadingHtml(t) {
     `<div class="row">
       <div>
         <h1>BILL OF LADING</h1>
-        <div>B/L No: ${esc(t.blNumber)}<br>Date: ${esc(t.date)}</div>
+        <div>B/L No: ${esc(t.blNumber)}<br>Date: ${esc(fmt.date(t.date))}</div>
       </div>
       <div style="text-align:right"><b>Container</b><br>${esc(t.containerNumber)}</div>
     </div>
@@ -114,7 +113,7 @@ export function billOfLadingHtml(t) {
     <div class="block"><b>Description of goods</b><ul>${goods}</ul></div>
     <div class="total">
       Total packages: ${t.totalQty}<br>
-      Gross weight: ${t.totalGrossKg.toLocaleString('en-US')} kg
+      Gross weight: ${fmt.weight(t.totalGrossKg)}
     </div>`,
   );
 }
