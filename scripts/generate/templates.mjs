@@ -89,3 +89,32 @@ export function packingListHtml(t) {
     </div>`,
   );
 }
+
+export function billOfLadingHtml(t) {
+  const goods = t.lines.map((l) => `<li>${esc(l.description)}: ${l.qty} packages</li>`).join('');
+
+  return page(
+    'Bill of Lading',
+    `<div class="row">
+      <div>
+        <h1>BILL OF LADING</h1>
+        <div>B/L No: ${esc(t.blNumber)}<br>Date: ${esc(t.date)}</div>
+      </div>
+      <div style="text-align:right"><b>Container</b><br>${esc(t.containerNumber)}</div>
+    </div>
+    <div class="row block">
+      <div><b>Shipper</b><br>${esc(t.seller.name)}<br>${esc(t.seller.address)}</div>
+      <div><b>Consignee</b><br>${esc(t.consignee.name)}<br>${esc(t.consignee.address)}</div>
+    </div>
+    <div class="row block">
+      <div><b>Vessel</b><br>${esc(t.vessel)}</div>
+      <div><b>Port of loading</b><br>${esc(t.portOfLoading)}</div>
+      <div><b>Port of discharge</b><br>${esc(t.portOfDischarge)}</div>
+    </div>
+    <div class="block"><b>Description of goods</b><ul>${goods}</ul></div>
+    <div class="total">
+      Total packages: ${t.totalQty}<br>
+      Gross weight: ${t.totalGrossKg.toLocaleString('en-US')} kg
+    </div>`,
+  );
+}
