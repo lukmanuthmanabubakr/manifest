@@ -32,8 +32,8 @@
 
 ## 4. Demo data
 
-- **Shipment A:** contains all five errors.
-- **Shipment B:** partly wrong, for variety.
+- **Shipment A:** clean, no errors.
+- **Shipment B:** contains all five errors.
 - **Shipment C:** different units and formats, but all values match. It must raise zero flags.
 - One extra document contains a hidden instruction aimed at the AI. The system must ignore it.
 - Every document is generated. No real company paperwork is used.
