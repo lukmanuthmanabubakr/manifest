@@ -17,3 +17,16 @@ export async function renderPdfs(jobs) {
     await browser.close();
   }
 }
+
+export async function renderPng(html) {
+  const browser = await puppeteer.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 2 });
+    await page.setContent(html, { waitUntil: 'load' });
+    await page.addStyleTag({ content: 'body { margin: 0; padding: 68px; background: #fff; }' });
+    return await page.screenshot({ type: 'png' });
+  } finally {
+    await browser.close();
+  }
+}
