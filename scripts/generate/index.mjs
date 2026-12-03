@@ -4,6 +4,7 @@ import { plantErrors } from './errors.mjs';
 import { defaultFormat, shipmentCFormats } from './formats.mjs';
 import { invoiceHtml, packingListHtml, billOfLadingHtml } from './templates.mjs';
 import { renderPdfs } from './render.mjs';
+import { buildInjectionDoc } from './injection.mjs';
 
 const plainFormats = {
   invoice: defaultFormat,
@@ -32,3 +33,4 @@ async function buildSet(id, seed, { withErrors = false, formats = plainFormats }
 await buildSet('A', 1001);
 await buildSet('B', 1002, { withErrors: true });
 await buildSet('C', 1003, { formats: shipmentCFormats });
+await buildInjectionDoc();

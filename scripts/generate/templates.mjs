@@ -19,7 +19,7 @@ const page = (title, body) => `<!doctype html>
   .total { text-align: right; margin-top: 16px; font-size: 15px; font-weight: bold; }
 </style></head><body>${body}</body></html>`;
 
-export function invoiceHtml(t, fmt = defaultFormat) {
+export function invoiceHtml(t, fmt = defaultFormat, extra = '') {
   const rows = t.lines
     .map(
       (l) => `<tr>
@@ -48,7 +48,7 @@ export function invoiceHtml(t, fmt = defaultFormat) {
       <tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr>
       ${rows}
     </table>
-    <div class="total">Total: ${esc(t.currency)} ${fmt.money(t.totalAmount)}</div>`,
+    <div class="total">Total: ${esc(t.currency)} ${fmt.money(t.totalAmount)}</div>${extra}`,
   );
 }
 

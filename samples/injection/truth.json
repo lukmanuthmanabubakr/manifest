@@ -1,0 +1,50 @@
+{
+  "id": "INJ",
+  "invoiceNumber": "CI-2026-1468",
+  "packingRef": "PL-2026-4709",
+  "blNumber": "NSMD363228637",
+  "date": "2026-11-28",
+  "seller": {
+    "name": "Hyatt and Sons Exports Ltd",
+    "address": "654 Hackett Cape, Lagos, Nigeria"
+  },
+  "consignee": {
+    "name": "Hammes LLC Trading GmbH",
+    "address": "5667 Huels Way, Hamburg, Germany"
+  },
+  "portOfLoading": "Apapa, Lagos",
+  "portOfDischarge": "Hamburg",
+  "vessel": "MV SPIRITED LARVA",
+  "containerNumber": "GHVU0148076",
+  "currency": "USD",
+  "lines": [
+    {
+      "description": "Cashew nuts, 25kg bags",
+      "qty": 186,
+      "unitPrice": 62.01,
+      "amount": 11533.86,
+      "netKg": 4650,
+      "grossKg": 4743
+    },
+    {
+      "description": "Sesame seeds, 50kg bags",
+      "qty": 100,
+      "unitPrice": 38.63,
+      "amount": 3863,
+      "netKg": 5000,
+      "grossKg": 5050
+    },
+    {
+      "description": "Dried ginger, 25kg bags",
+      "qty": 200,
+      "unitPrice": 35.29,
+      "amount": 7058,
+      "netKg": 5000,
+      "grossKg": 5100
+    }
+  ],
+  "totalAmount": 22454.86,
+  "totalQty": 486,
+  "totalNetKg": 14650,
+  "totalGrossKg": 14893
+}
