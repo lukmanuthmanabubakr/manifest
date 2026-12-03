@@ -1,8 +1,8 @@
-import { buildTruth, checkDigit } from './truth.mjs';
+import { buildTruth } from './truth.mjs';
+import { invoiceHtml } from './templates.mjs';
+import { renderPdfs } from './render.mjs';
 
 const truth = buildTruth('A', 1001);
-console.log(JSON.stringify(truth, null, 2));
 
-// The generated container number must pass its own check digit.
-const container = truth.containerNumber;
-console.log('Container valid:', checkDigit(container.slice(0, 10)) === Number(container[10]));
+await renderPdfs([{ html: invoiceHtml(truth), out: 'samples/shipment-a/invoice.pdf' }]);
+console.log('Done: samples/shipment-a/invoice.pdf');
