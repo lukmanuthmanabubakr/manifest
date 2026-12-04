@@ -36,8 +36,8 @@ documentsRouter.post(
       }
       const { shipmentId } = bodySchema.parse(req.body ?? {});
       req.file.originalname = cleanFileName(req.file.originalname);
-      const document = await saveDocument(req.file, shipmentId);
-      res.status(201).json(document);
+      const { document, duplicate } = await saveDocument(req.file, shipmentId);
+      res.status(duplicate ? 200 : 201).json({ ...document, duplicate });
     } catch (err) {
       next(err);
     }
