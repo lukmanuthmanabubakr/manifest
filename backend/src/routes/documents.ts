@@ -9,6 +9,7 @@ import {
 import { AppError } from "../lib/errors.js";
 import { verifyFile } from "../middleware/verifyFile.js";
 import { cleanFileName } from "../lib/fileName.js";
+import { documentLogger } from "../lib/logger.js";
 
 export const documentsRouter = Router();
 
@@ -37,6 +38,12 @@ documentsRouter.post(
       const { shipmentId } = bodySchema.parse(req.body ?? {});
       req.file.originalname = cleanFileName(req.file.originalname);
       const { document, duplicate } = await saveDocument(req.file, shipmentId);
+      documentLogger(document.id).info(
+        { filename: document.filename, sizeBytes: document.sizeBytes },
+        duplicate
+          ? "duplicate upload, returned existing record"
+          : "document uploaded and queued",
+      );
       res.status(duplicate ? 200 : 201).json({ ...document, duplicate });
     } catch (err) {
       next(err);
