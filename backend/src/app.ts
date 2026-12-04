@@ -1,14 +1,20 @@
 import express from 'express';
 import helmet from 'helmet';
+import swaggerUi from 'swagger-ui-express';
 import { healthRouter } from './routes/health.js';
 import { documentsRouter } from './routes/documents.js';
 import { shipmentsRouter } from './routes/shipments.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { openapi } from './docs/openapi.js';
 
 export const app = express();
 
 app.use(helmet());
 app.use(express.json());
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
+app.get('/openapi.json', (_req, res) => {
+  res.json(openapi);
+});
 app.use('/health', healthRouter);
 app.use('/documents', documentsRouter);
 app.use('/shipments', shipmentsRouter);
