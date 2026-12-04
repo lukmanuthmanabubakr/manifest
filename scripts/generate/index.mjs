@@ -5,7 +5,9 @@ import { defaultFormat, shipmentCFormats } from './formats.mjs';
 import { invoiceHtml, packingListHtml, billOfLadingHtml } from './templates.mjs';
 import { renderPdfs, renderPng } from './render.mjs';
 import { toPhoto } from './photo.mjs';
+import { packingListEmail } from './email.mjs';
 import { buildInjectionDoc } from './injection.mjs';
+
 
 const plainFormats = {
   invoice: defaultFormat,
@@ -13,7 +15,7 @@ const plainFormats = {
   billOfLading: defaultFormat,
 };
 
-async function buildSet(id, seed, { withErrors = false, formats = plainFormats, photos = [] } = {}) {
+async function buildSet(id, seed, { withErrors = false, formats = plainFormats, photos = [], email = false } = {}) {
   const truth = buildTruth(id, seed);
   const { docs, errors } = withErrors
     ? plantErrors(truth)
@@ -33,12 +35,14 @@ async function buildSet(id, seed, { withErrors = false, formats = plainFormats, 
     await writeFile(`${dir}/${name}-photo.jpg`, await toPhoto(png));
   }
 
+  if (email) await writeFile(`${dir}/packing-list-email.txt`, packingListEmail(docs.packingList));
+
   await writeFile(`${dir}/truth.json`, JSON.stringify(truth, null, 2));
   await writeFile(`${dir}/answer-key.json`, JSON.stringify({ shipment: id, errors }, null, 2));
   console.log(`Done: shipment ${id}`);
 }
 
 await buildSet('A', 1001);
-await buildSet('B', 1002, { withErrors: true, photos: ['invoice', 'bill-of-lading'] });
+await buildSet('B', 1002, { withErrors: true, photos: ['invoice', 'bill-of-lading'], email: true });
 await buildSet('C', 1003, { formats: shipmentCFormats });
 await buildInjectionDoc();
