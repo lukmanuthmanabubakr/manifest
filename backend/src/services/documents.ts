@@ -1,7 +1,10 @@
 import { createHash } from "node:crypto";
 import { prisma } from "../lib/prisma.js";
 import { extractionQueue } from "../queue/queue.js";
+import { setDocumentStatus } from "./audit.js";
 import type { DocumentStatus } from "../generated/prisma/enums.js";
+
+const ACTOR = "system:api";
 
 // Never send the file bytes back in a response.
 const uploadSelect = {
@@ -33,23 +36,36 @@ export async function saveDocument(
   });
   if (existing) return { document: existing, duplicate: true };
 
-  const document = await prisma.document.create({
-    data: {
-      filename: file.originalname,
-      mimeType: file.mimetype,
-      sizeBytes: file.size,
-      fileHash,
-      content: new Uint8Array(file.buffer),
-      shipmentId,
-    },
-    select: uploadSelect,
+  // The document and its audit row are saved together or not at all.
+  const document = await prisma.$transaction(async (tx) => {
+    const created = await tx.document.create({
+      data: {
+        filename: file.originalname,
+        mimeType: file.mimetype,
+        sizeBytes: file.size,
+        fileHash,
+        content: new Uint8Array(file.buffer),
+        shipmentId,
+      },
+      select: uploadSelect,
+    });
+    await tx.auditLog.create({
+      data: {
+        entity: "Document",
+        entityId: created.id,
+        action: "DOCUMENT_CREATED",
+        actor: ACTOR,
+        details: {
+          before: null,
+          after: { status: "UPLOADED", filename: created.filename, fileHash },
+        },
+      },
+    });
+    return created;
   });
 
   // Mark as queued before the job exists, so the worker can never be overtaken.
-  await prisma.document.update({
-    where: { id: document.id },
-    data: { status: "QUEUED" },
-  });
+  await setDocumentStatus(document.id, "QUEUED", ACTOR);
   await extractionQueue.add("extract", { documentId: document.id });
 
   return {

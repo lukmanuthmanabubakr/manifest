@@ -1,8 +1,10 @@
 import { Worker } from 'bullmq';
-import { prisma } from '../lib/prisma.js';
 import { redis } from '../lib/redis.js';
 import { documentLogger, logger } from '../lib/logger.js';
+import { setDocumentStatus } from '../services/audit.js';
 import { EXTRACTION_QUEUE, type ExtractionJob } from './queue.js';
+
+const ACTOR = 'system:worker';
 
 export const extractionWorker = new Worker<ExtractionJob>(
   EXTRACTION_QUEUE,
@@ -10,11 +12,7 @@ export const extractionWorker = new Worker<ExtractionJob>(
     const { documentId } = job.data;
     const log = documentLogger(documentId);
 
-    const document = await prisma.document.update({
-      where: { id: documentId },
-      data: { status: 'PROCESSING' },
-      select: { filename: true },
-    });
+    const document = await setDocumentStatus(documentId, 'PROCESSING', ACTOR);
     log.info({ jobId: job.id, attempt: job.attemptsMade + 1 }, 'extraction started');
 
     // Test hook so retries can be tried without the AI. Remove on Day 3.
@@ -25,7 +23,7 @@ export const extractionWorker = new Worker<ExtractionJob>(
     // Day 3: call the AI extraction provider here.
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    await prisma.document.update({ where: { id: documentId }, data: { status: 'EXTRACTED' } });
+    await setDocumentStatus(documentId, 'EXTRACTED', ACTOR);
     log.info({ jobId: job.id }, 'extraction finished');
   },
   { connection: redis, concurrency: 2 },
@@ -37,10 +35,7 @@ extractionWorker.on('failed', async (job, err) => {
 
   // Only mark the document failed once every retry has been used.
   if (job && job.attemptsMade >= (job.opts.attempts ?? 1)) {
-    await prisma.document.update({
-      where: { id: job.data.documentId },
-      data: { status: 'FAILED', errorMessage: err.message },
-    });
+    await setDocumentStatus(job.data.documentId, 'FAILED', ACTOR, { errorMessage: err.message });
     log.error({ jobId: job.id }, 'extraction failed for good');
   }
 });
