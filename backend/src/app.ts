@@ -1,6 +1,6 @@
 import express from 'express';
 import helmet from 'helmet';
-import { healthRouter } from './routes/health';
+import { healthRouter } from './routes/health.js';
 
 export const app = express();
 
