@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
 import { prisma } from '../lib/prisma.js';
+import { extractionQueue } from '../queue/queue.js';
 
 export async function saveDocument(file: Express.Multer.File, shipmentId?: string) {
   const fileHash = createHash('sha256').update(file.buffer).digest('hex');
 
-  return prisma.document.create({
+  const document = await prisma.document.create({
     data: {
       filename: file.originalname,
       mimeType: file.mimetype,
@@ -26,4 +27,10 @@ export async function saveDocument(file: Express.Multer.File, shipmentId?: strin
       createdAt: true,
     },
   });
+
+  // Mark as queued before the job exists, so the worker can never be overtaken.
+  await prisma.document.update({ where: { id: document.id }, data: { status: 'QUEUED' } });
+  await extractionQueue.add('extract', { documentId: document.id });
+
+  return { ...document, status: 'QUEUED' as const };
 }
