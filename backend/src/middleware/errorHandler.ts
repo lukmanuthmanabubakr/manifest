@@ -1,32 +1,43 @@
-import type { ErrorRequestHandler } from "express";
-import multer from "multer";
-import { ZodError } from "zod";
-import { logger } from "../lib/logger.js";
+import type { ErrorRequestHandler, Response } from 'express';
+import multer from 'multer';
+import { ZodError } from 'zod';
+import { AppError } from '../lib/errors.js';
+import { logger } from '../lib/logger.js';
+
+function send(res: Response, status: number, code: string, message: string, details?: unknown) {
+  res.status(status).json({ error: { code, message, details } });
+}
 
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+  if (err instanceof AppError) {
+    send(res, err.status, err.code, err.message, err.details);
+    return;
+  }
   if (err instanceof multer.MulterError) {
-    res
-      .status(err.code === "LIMIT_FILE_SIZE" ? 413 : 400)
-      .json({ error: err.code });
-    return;
-  }
-  if (err instanceof Error && err.message === "UNSUPPORTED_FILE_TYPE") {
-    res.status(415).json({ error: "UNSUPPORTED_FILE_TYPE" });
-    return;
-  }
-  // Prisma's foreign key error: the shipmentId points to nothing.
-  if (
-    typeof err === "object" &&
-    err !== null &&
-    (err as { code?: string }).code === "P2003"
-  ) {
-    res.status(404).json({ error: "SHIPMENT_NOT_FOUND" });
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      send(res, 413, 'FILE_TOO_LARGE', 'File is larger than 10 MB');
+    } else {
+      send(res, 400, 'UPLOAD_ERROR', err.message);
+    }
     return;
   }
   if (err instanceof ZodError) {
-    res.status(400).json({ error: "INVALID_INPUT", issues: err.issues });
+    const details = err.issues.map((issue) => ({
+      path: issue.path.join('.'),
+      message: issue.message,
+    }));
+    send(res, 400, 'VALIDATION_ERROR', 'Request validation failed', details);
+    return;
+  }
+  if ((err as { type?: string })?.type === 'entity.parse.failed') {
+    send(res, 400, 'INVALID_JSON', 'Request body is not valid JSON');
+    return;
+  }
+  // Prisma foreign key error: shipmentId points to nothing.
+  if ((err as { code?: string })?.code === 'P2003') {
+    send(res, 404, 'SHIPMENT_NOT_FOUND', 'Shipment does not exist');
     return;
   }
   logger.error(err);
-  res.status(500).json({ error: "INTERNAL_ERROR" });
+  send(res, 500, 'INTERNAL_ERROR', 'Something went wrong');
 };

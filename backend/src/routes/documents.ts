@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { upload } from '../middleware/upload.js';
 import { getDocument, listDocuments, saveDocument } from '../services/documents.js';
+import { AppError } from '../lib/errors.js';
 
 export const documentsRouter = Router();
 
@@ -14,7 +15,7 @@ const querySchema = z.object({
 documentsRouter.post('/', upload.single('file'), async (req, res, next) => {
   try {
     if (!req.file) {
-      res.status(400).json({ error: 'FILE_REQUIRED' });
+      throw new AppError(400, 'FILE_REQUIRED', 'Attach a file in the "file" field');
       return;
     }
     const { shipmentId } = bodySchema.parse(req.body ?? {});
@@ -39,7 +40,7 @@ documentsRouter.get('/:id', async (req, res, next) => {
     const { id } = idSchema.parse(req.params);
     const document = await getDocument(id);
     if (!document) {
-      res.status(404).json({ error: 'DOCUMENT_NOT_FOUND' });
+      throw new AppError(404, 'DOCUMENT_NOT_FOUND', 'Document does not exist');
       return;
     }
     res.json(document);

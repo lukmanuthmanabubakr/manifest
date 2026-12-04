@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { createShipment, getShipment, listShipments } from '../services/shipments.js';
+import { AppError } from '../lib/errors.js';
 
 export const shipmentsRouter = Router();
 
