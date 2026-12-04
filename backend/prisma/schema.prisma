@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ShipmentStatus {
+  PENDING
+  NEEDS_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum DocumentType {
+  COMMERCIAL_INVOICE
+  PACKING_LIST
+  BILL_OF_LADING
+  UNKNOWN
+}
+
+enum DocumentStatus {
+  UPLOADED
+  PROCESSING
+  EXTRACTED
+  FAILED
+}
+
+enum DiscrepancyType {
+  WEIGHT_MISMATCH
+  CONSIGNEE_SPELLING
+  QUANTITY_MISMATCH
+  INVALID_CONTAINER
+  TOTAL_MISMATCH
+}
+
+enum DiscrepancyStatus {
+  OPEN
+  ACCEPTED
+  REJECTED
+}
+
+enum ReviewActionType {
+  ACCEPT
+  REJECT
+  EDIT_FIELD
+  APPROVE_SHIPMENT
+  REJECT_SHIPMENT
+}
+
+model Shipment {
+  id            String         @id @default(uuid())
+  reference     String?
+  status        ShipmentStatus @default(PENDING)
+  sessionId     String?
+  expiresAt     DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  documents     Document[]
+  discrepancies Discrepancy[]
+  reviewActions ReviewAction[]
+
+  @@index([sessionId])
+  @@index([expiresAt])
+}
+
+model Document {
+  id           String           @id @default(uuid())
+  shipmentId   String?
+  shipment     Shipment?        @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  filename     String
+  mimeType     String
+  sizeBytes    Int
+  fileHash     String
+  content      Bytes
+  type         DocumentType     @default(UNKNOWN)
+  status       DocumentStatus   @default(UPLOADED)
+  errorMessage String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  fields       ExtractedField[]
+
+  @@index([shipmentId])
+  @@index([fileHash])
+}
+
+model ExtractedField {
+  id            String         @id @default(uuid())
+  documentId    String
+  document      Document       @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  name          String
+  rawValue      String
+  value         String?
+  confidence    Float
+  page          Int            @default(1)
+  bbox          Json?
+  discrepancies Discrepancy[]
+  reviewActions ReviewAction[]
+
+  @@unique([documentId, name])
+}
+
+model Discrepancy {
+  id            String            @id @default(uuid())
+  shipmentId    String
+  shipment      Shipment          @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  type          DiscrepancyType
+  status        DiscrepancyStatus @default(OPEN)
+  message       String
+  expected      String?
+  found         String?
+  fields        ExtractedField[]
+  reviewActions ReviewAction[]
+  createdAt     DateTime          @default(now())
+
+  @@index([shipmentId])
+}
+
+model ReviewAction {
+  id            String           @id @default(uuid())
+  shipmentId    String
+  shipment      Shipment         @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  discrepancyId String?
+  discrepancy   Discrepancy?     @relation(fields: [discrepancyId], references: [id], onDelete: SetNull)
+  fieldId       String?
+  field         ExtractedField?  @relation(fields: [fieldId], references: [id], onDelete: SetNull)
+  action        ReviewActionType
+  reviewer      String
+  note          String?
+  previousValue String?
+  newValue      String?
+  createdAt     DateTime         @default(now())
+
+  @@index([shipmentId])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  entity    String
+  entityId  String
+  action    String
+  actor     String
+  details   Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}
