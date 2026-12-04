@@ -23,6 +23,7 @@ enum DocumentType {
 
 enum DocumentStatus {
   UPLOADED
+  QUEUED
   PROCESSING
   EXTRACTED
   FAILED
