@@ -8,7 +8,16 @@ export const extractionWorker = new Worker<ExtractionJob>(
   EXTRACTION_QUEUE,
   async (job) => {
     const { documentId } = job.data;
-    await prisma.document.update({ where: { id: documentId }, data: { status: 'PROCESSING' } });
+    const document = await prisma.document.update({
+      where: { id: documentId },
+      data: { status: 'PROCESSING' },
+      select: { filename: true },
+    });
+
+    // Test hook so retries can be tried without the AI. Remove on Day 3.
+    if (document.filename.startsWith('fail-')) {
+      throw new Error('Simulated extraction failure');
+    }
 
     // Day 3: call the AI extraction provider here.
     await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -18,6 +27,14 @@ export const extractionWorker = new Worker<ExtractionJob>(
   { connection: redis, concurrency: 2 },
 );
 
-extractionWorker.on('failed', (job, err) => {
-  logger.error({ jobId: job?.id, err }, 'extraction job failed');
+extractionWorker.on('failed', async (job, err) => {
+  logger.error({ jobId: job?.id, attempt: job?.attemptsMade, err }, 'extraction attempt failed');
+
+  // Only mark the document failed once every retry has been used.
+  if (job && job.attemptsMade >= (job.opts.attempts ?? 1)) {
+    await prisma.document.update({
+      where: { id: job.data.documentId },
+      data: { status: 'FAILED', errorMessage: err.message },
+    });
+  }
 });

@@ -7,4 +7,12 @@ export interface ExtractionJob {
   documentId: string;
 }
 
-export const extractionQueue = new Queue<ExtractionJob>(EXTRACTION_QUEUE, { connection: redis });
+export const extractionQueue = new Queue<ExtractionJob>(EXTRACTION_QUEUE, {
+  connection: redis,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 1000 },
+    removeOnComplete: { count: 1000 },
+    removeOnFail: { count: 1000 },
+  },
+});
