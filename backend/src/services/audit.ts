@@ -1,12 +1,18 @@
 import { prisma } from '../lib/prisma.js';
-import type { DocumentStatus } from '../generated/prisma/enums.js';
+import type { DocumentStatus, DocumentType } from '../generated/prisma/enums.js';
+
+type StatusExtra = {
+  errorMessage?: string;
+  type?: DocumentType;
+  typeConfidence?: number;
+};
 
 // Changes a document's status and records who, what, when, before and after in one transaction.
 export function setDocumentStatus(
   documentId: string,
   to: DocumentStatus,
   actor: string,
-  extra: { errorMessage?: string } = {},
+  extra: StatusExtra = {},
 ) {
   return prisma.$transaction(async (tx) => {
     const before = await tx.document.findUniqueOrThrow({
