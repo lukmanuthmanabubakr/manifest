@@ -1,5 +1,6 @@
 import { env } from '../config/env.js';
 import { callGemini } from './gemini.js';
+import { InvalidAnswerError } from './errors.js';
 import type { ExtractionProvider } from './provider.js';
 import { extractionSchemaFor, FIELD_SPECS, type ExtractableType } from './schemas.js';
 
@@ -31,8 +32,11 @@ export const geminiProvider: ExtractionProvider = {
   name: 'gemini',
   async extract({ type, file }) {
     const { data, usage } = await callGemini(buildPrompt(type), file);
-    // Never trust the model: anything that does not fit the form throws here.
-    const extraction = extractionSchemaFor(type).parse(data);
-    return { extraction, usage, provider: 'gemini', model: env.GEMINI_MODEL };
+    // Never trust the model: anything that does not fit the form is rejected.
+    const parsed = extractionSchemaFor(type).safeParse(data);
+    if (!parsed.success) {
+      throw new InvalidAnswerError('Answer does not match the extraction schema');
+    }
+    return { extraction: parsed.data, usage, provider: 'gemini', model: env.GEMINI_MODEL };
   },
 };
