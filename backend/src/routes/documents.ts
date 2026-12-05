@@ -17,7 +17,7 @@ const bodySchema = z.object({ shipmentId: z.string().uuid().optional() });
 const idSchema = z.object({ id: z.string().uuid() });
 const querySchema = z.object({
   status: z
-    .enum(["UPLOADED", "QUEUED", "PROCESSING", "EXTRACTED", "FAILED"])
+    .enum(["UPLOADED", "QUEUED", "PROCESSING", "EXTRACTED", "NEEDS_REVIEW", "FAILED"])
     .optional(),
 });
 

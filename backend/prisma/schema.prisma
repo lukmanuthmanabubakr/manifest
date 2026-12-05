@@ -22,6 +22,7 @@ enum DocumentType {
 }
 
 enum DocumentStatus {
+  NEEDS_REVIEW
   UPLOADED
   QUEUED
   PROCESSING
@@ -77,6 +78,7 @@ model Document {
   fileHash     String
   content      Bytes
   type         DocumentType     @default(UNKNOWN)
+  typeConfidence Float?
   status       DocumentStatus   @default(UPLOADED)
   errorMessage String?
   createdAt    DateTime         @default(now())
