@@ -4,6 +4,7 @@ import { redis } from '../lib/redis.js';
 import { documentLogger, logger } from '../lib/logger.js';
 import { classifyDocument } from '../ai/classify.js';
 import { extractWithRetries } from '../ai/index.js';
+import { cached, cacheKey } from '../ai/cache.js';
 import { InvalidAnswerError } from '../ai/errors.js';
 import { setDocumentStatus } from '../services/audit.js';
 import { saveExtractedFields } from '../services/extraction.js';
@@ -19,7 +20,7 @@ export const extractionWorker = new Worker<ExtractionJob>(
 
     const document = await prisma.document.findUniqueOrThrow({
       where: { id: documentId },
-      select: { filename: true, mimeType: true, content: true },
+      select: { filename: true, mimeType: true, content: true, fileHash: true },
     });
     await setDocumentStatus(documentId, 'PROCESSING', ACTOR);
     log.info({ jobId: job.id, attempt: job.attemptsMade + 1 }, 'extraction started');
@@ -30,10 +31,19 @@ export const extractionWorker = new Worker<ExtractionJob>(
     }
 
     const file = { mimeType: document.mimeType, data: document.content };
-    const result = await classifyDocument(file);
+
+    const classified = await cached(document.fileHash, cacheKey('classify'), () =>
+      classifyDocument(file),
+    );
+    const result = classified.result;
     const classification = { type: result.type, typeConfidence: result.confidence };
     log.info(
-      { ...classification, flagged: result.flagged, tokens: result.usage?.totalTokenCount },
+      {
+        ...classification,
+        flagged: result.flagged,
+        cacheHit: classified.hit,
+        tokens: classified.hit ? 0 : result.usage?.totalTokenCount,
+      },
       'document classified',
     );
 
@@ -44,9 +54,12 @@ export const extractionWorker = new Worker<ExtractionJob>(
       return;
     }
 
-    let extracted: Awaited<ReturnType<typeof extractWithRetries>>;
+    const type = result.type;
+    let extracted: { result: Awaited<ReturnType<typeof extractWithRetries>>; hit: boolean };
     try {
-      extracted = await extractWithRetries({ type: result.type, file });
+      extracted = await cached(document.fileHash, cacheKey(`extract:${type}`), () =>
+        extractWithRetries({ type, file }),
+      );
     } catch (err) {
       // Outages are left to the queue's retries. Only malformed answers go to a human.
       if (!(err instanceof InvalidAnswerError)) throw err;
@@ -58,8 +71,15 @@ export const extractionWorker = new Worker<ExtractionJob>(
       return;
     }
 
-    const fields = await saveExtractedFields(documentId, extracted.extraction);
-    log.info({ fields, tokens: extracted.usage?.totalTokenCount }, 'fields saved');
+    const fields = await saveExtractedFields(documentId, extracted.result.extraction);
+    log.info(
+      {
+        fields,
+        cacheHit: extracted.hit,
+        tokens: extracted.hit ? 0 : extracted.result.usage?.totalTokenCount,
+      },
+      'fields saved',
+    );
 
     await setDocumentStatus(documentId, 'EXTRACTED', ACTOR, classification);
     log.info({ jobId: job.id }, 'extraction finished');
