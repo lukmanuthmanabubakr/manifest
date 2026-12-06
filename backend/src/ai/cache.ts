@@ -3,7 +3,7 @@ import { prisma } from '../lib/prisma.js';
 import type { Prisma } from '../generated/prisma/client.js';
 
 // Bump this when a prompt or schema changes, so old answers are never reused.
-const PROMPT_VERSION = 'v3';
+const PROMPT_VERSION = 'v4';
 
 export const cacheKey = (task: string) => `${env.GEMINI_MODEL}:${task}:${PROMPT_VERSION}`;
 
