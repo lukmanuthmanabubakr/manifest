@@ -22,6 +22,7 @@ Field names inside each item of "lines" (one item per row of the line items tabl
 Rules:
 - "raw" is the text exactly as printed in the document. Do not reformat, convert units or correct typos.
 - If a field is not in the document, set raw to null and confidence to 0. Never guess.
+- Only copy text that is printed. Never calculate, add up or infer a value. If a total is not printed, set raw to null.
 - "confidence" is how sure you are that raw is correct and complete. Lower it for blurry or ambiguous text.
 - "page" is the page number where you found the text, starting at 1.
 - Include every listed field name and no other keys.
