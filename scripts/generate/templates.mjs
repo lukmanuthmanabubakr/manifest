@@ -42,7 +42,7 @@ export function invoiceHtml(t, fmt = defaultFormat, extra = '') {
     </div>
     <div class="row block">
       <div><b>Consignee</b><br>${esc(t.consignee.name)}<br>${esc(t.consignee.address)}</div>
-      <div><b>Shipment</b><br>Port of loading: ${esc(t.portOfLoading)}<br>Port of discharge: ${esc(t.portOfDischarge)}<br>Currency: ${esc(t.currency)}</div>
+      <div><b>Shipment</b><br>Port of loading: ${esc(t.portOfLoading)}<br>Port of discharge: ${esc(t.portOfDischarge)}<br>Container: ${esc(t.containerNumber)}<br>Currency: ${esc(t.currency)}</div>
     </div>
     <table>
       <tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr>
@@ -75,7 +75,7 @@ export function packingListHtml(t, fmt = defaultFormat) {
     </div>
     <div class="row block">
       <div><b>Consignee</b><br>${esc(t.consignee.name)}<br>${esc(t.consignee.address)}</div>
-      <div><b>Shipment</b><br>Port of loading: ${esc(t.portOfLoading)}<br>Port of discharge: ${esc(t.portOfDischarge)}</div>
+      <div><b>Shipment</b><br>Port of loading: ${esc(t.portOfLoading)}<br>Port of discharge: ${esc(t.portOfDischarge)}<br>Container: ${esc(t.containerNumber)}</div>
     </div>
     <table>
       <tr><th>Description</th><th class="num">Packages</th><th class="num">Net weight</th><th class="num">Gross weight</th></tr>
