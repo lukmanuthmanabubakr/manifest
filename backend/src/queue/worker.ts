@@ -3,7 +3,10 @@ import { prisma } from '../lib/prisma.js';
 import { redis } from '../lib/redis.js';
 import { documentLogger, logger } from '../lib/logger.js';
 import { classifyDocument } from '../ai/classify.js';
+import { extractWithRetries } from '../ai/index.js';
+import { InvalidAnswerError } from '../ai/errors.js';
 import { setDocumentStatus } from '../services/audit.js';
+import { saveExtractedFields } from '../services/extraction.js';
 import { EXTRACTION_QUEUE, type ExtractionJob } from './queue.js';
 
 const ACTOR = 'system:worker';
@@ -26,10 +29,8 @@ export const extractionWorker = new Worker<ExtractionJob>(
       throw new Error('Simulated extraction failure');
     }
 
-    const result = await classifyDocument({
-      mimeType: document.mimeType,
-      data: document.content,
-    });
+    const file = { mimeType: document.mimeType, data: document.content };
+    const result = await classifyDocument(file);
     const classification = { type: result.type, typeConfidence: result.confidence };
     log.info(
       { ...classification, flagged: result.flagged, tokens: result.usage?.totalTokenCount },
@@ -37,13 +38,29 @@ export const extractionWorker = new Worker<ExtractionJob>(
     );
 
     // A file we cannot classify goes to a human instead of being guessed at.
-    if (result.flagged) {
+    if (result.type === 'UNKNOWN' || result.flagged) {
       await setDocumentStatus(documentId, 'NEEDS_REVIEW', ACTOR, classification);
       log.warn('document flagged for review');
       return;
     }
 
-    // Next task: extract the fields here.
+    let extracted: Awaited<ReturnType<typeof extractWithRetries>>;
+    try {
+      extracted = await extractWithRetries({ type: result.type, file });
+    } catch (err) {
+      // Outages are left to the queue's retries. Only malformed answers go to a human.
+      if (!(err instanceof InvalidAnswerError)) throw err;
+      await setDocumentStatus(documentId, 'NEEDS_REVIEW', ACTOR, {
+        ...classification,
+        errorMessage: 'The AI answers kept failing validation',
+      });
+      log.warn({ err }, 'extraction needs a human');
+      return;
+    }
+
+    const fields = await saveExtractedFields(documentId, extracted.extraction);
+    log.info({ fields, tokens: extracted.usage?.totalTokenCount }, 'fields saved');
+
     await setDocumentStatus(documentId, 'EXTRACTED', ACTOR, classification);
     log.info({ jobId: job.id }, 'extraction finished');
   },
