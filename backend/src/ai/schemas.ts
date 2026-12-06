@@ -19,7 +19,7 @@ export const FIELD_SPECS = {
   },
   BILL_OF_LADING: {
     fields: [
-      'blNumber', 'date', 'shipperName', 'consigneeName', 'consigneeAddress',
+      'blNumber', 'date', 'shipperName', 'shipperAddress', 'consigneeName', 'consigneeAddress',
       'portOfLoading', 'portOfDischarge', 'vessel', 'containerNumber',
       'totalQuantity', 'grossWeight',
     ],

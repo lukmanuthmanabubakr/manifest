@@ -7,6 +7,7 @@ import { renderPdfs, renderPng } from './render.mjs';
 import { toPhoto } from './photo.mjs';
 import { packingListEmail } from './email.mjs';
 import { buildInjectionDoc } from './injection.mjs';
+import { expectedFields } from './expected.mjs';
 
 
 const plainFormats = {
@@ -37,6 +38,7 @@ async function buildSet(id, seed, { withErrors = false, formats = plainFormats, 
 
   if (email) await writeFile(`${dir}/packing-list-email.txt`, packingListEmail(docs.packingList));
 
+  await writeFile(`${dir}/expected.json`, JSON.stringify(expectedFields(docs), null, 2));
   await writeFile(`${dir}/truth.json`, JSON.stringify(truth, null, 2));
   await writeFile(`${dir}/answer-key.json`, JSON.stringify({ shipment: id, errors }, null, 2));
   console.log(`Done: shipment ${id}`);

@@ -1,0 +1,100 @@
+{
+  "invoice": {
+    "fields": {
+      "invoiceNumber": "CI-2026-7314",
+      "invoiceDate": "2026-11-25",
+      "sellerName": "Klocko - Kilback Exports Ltd",
+      "sellerAddress": "42474 Juwan Freeway, Lagos, Nigeria",
+      "consigneeName": "Moore - Romaguera Trading GmbH",
+      "consigneeAddress": "748 Jones Camp, Antwerp, Belgium",
+      "currency": "USD",
+      "containerNumber": "LVIU4429997",
+      "totalQuantity": null,
+      "totalAmount": "25180.27"
+    },
+    "lines": [
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "273",
+        "unitPrice": "34.42",
+        "amount": "9396.66"
+      },
+      {
+        "description": "Roasted cocoa beans, 50kg bags",
+        "quantity": "41",
+        "unitPrice": "53.53",
+        "amount": "2194.73"
+      },
+      {
+        "description": "Shea butter, 20kg boxes",
+        "quantity": "236",
+        "unitPrice": "57.58",
+        "amount": "13588.88"
+      }
+    ]
+  },
+  "packing-list": {
+    "fields": {
+      "packingRef": "PL-2026-2441",
+      "date": "2026-11-25",
+      "consigneeName": "Moore - Romaguera Trading GmbH",
+      "containerNumber": "LVIU4429997",
+      "totalQuantity": "550",
+      "totalNetWeight": "13595",
+      "totalGrossWeight": "13870"
+    },
+    "lines": [
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "273",
+        "netWeight": "6825",
+        "grossWeight": "6961.5"
+      },
+      {
+        "description": "Roasted cocoa beans, 50kg bags",
+        "quantity": "41",
+        "netWeight": "2050",
+        "grossWeight": "2070.5"
+      },
+      {
+        "description": "Shea butter, 20kg boxes",
+        "quantity": "236",
+        "netWeight": "4720",
+        "grossWeight": "4838"
+      }
+    ]
+  },
+  "bill-of-lading": {
+    "fields": {
+      "blNumber": "GFKN424426198",
+      "date": "2026-11-25",
+      "shipperName": "Klocko - Kilback Exports Ltd",
+      "shipperAddress": "42474 Juwan Freeway, Lagos, Nigeria",
+      "consigneeName": "Moore - Romaguera Trading GmbH",
+      "consigneeAddress": "748 Jones Camp, Antwerp, Belgium",
+      "portOfLoading": "Apapa, Lagos",
+      "portOfDischarge": "Antwerp",
+      "vessel": "MV MEATY DRAFT",
+      "containerNumber": "LVIU4429997",
+      "totalQuantity": "550",
+      "grossWeight": "13870"
+    },
+    "lines": [
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "273",
+        "grossWeight": null
+      },
+      {
+        "description": "Roasted cocoa beans, 50kg bags",
+        "quantity": "41",
+        "grossWeight": null
+      },
+      {
+        "description": "Shea butter, 20kg boxes",
+        "quantity": "236",
+        "grossWeight": null
+      }
+    ]
+  }
+}
