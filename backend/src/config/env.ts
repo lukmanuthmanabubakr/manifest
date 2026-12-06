@@ -8,7 +8,8 @@ const schema = z.object({
   DATABASE_URL: z.string().min(1),
   REDIS_URL: z.string().min(1),
   GEMINI_API_KEY: z.string().min(1),
-  GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
+  AI_PROVIDER: z.enum(['gemini']).default('gemini'),
 });
 
 export const env = schema.parse(process.env);

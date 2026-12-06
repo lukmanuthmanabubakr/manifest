@@ -1,11 +1,13 @@
-import { env } from '../config/env.js';
 import { prisma } from '../lib/prisma.js';
+import { extractionProvider } from './index.js';
 import type { Prisma } from '../generated/prisma/client.js';
 
 // Bump this when a prompt or schema changes, so old answers are never reused.
-const PROMPT_VERSION = 'v4';
+const PROMPT_VERSION = 'v5';
 
-export const cacheKey = (task: string) => `${env.GEMINI_MODEL}:${task}:${PROMPT_VERSION}`;
+// The provider and model are part of the key, so switching AI never serves another AI's answers.
+export const cacheKey = (task: string) =>
+  `${extractionProvider.name}:${extractionProvider.model}:${task}:${PROMPT_VERSION}`;
 
 // Returns the stored answer for this file and task, or computes it once and stores it.
 export async function cached<T>(fileHash: string, key: string, compute: () => Promise<T>) {
