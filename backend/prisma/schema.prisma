@@ -150,3 +150,12 @@ model AuditLog {
 
   @@index([entity, entityId])
 }
+
+model AiCache {
+  fileHash  String
+  cacheKey  String
+  result    Json
+  createdAt DateTime @default(now())
+
+  @@id([fileHash, cacheKey])
+}
