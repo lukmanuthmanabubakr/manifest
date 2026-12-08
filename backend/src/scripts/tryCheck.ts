@@ -1,10 +1,10 @@
-import { prisma } from '../lib/prisma.js';
-import { checkShipment } from '../services/discrepancies.js';
+import { prisma } from "../lib/prisma.js";
+import { checkShipment } from "../services/discrepancies.js";
 
-const clean = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const clean = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 const fields = await prisma.extractedField.findMany({
-  where: { name: 'containerNumber' },
+  where: { name: "containerNumber" },
   select: { documentId: true, value: true, rawValue: true },
 });
 const groups = new Map<string, Set<string>>();
@@ -16,15 +16,26 @@ for (const f of fields) {
 
 for (const [key, ids] of groups) {
   const shipment = await prisma.shipment.create({ data: {} });
-  await prisma.document.updateMany({ where: { id: { in: [...ids] } }, data: { shipmentId: shipment.id } });
+  await prisma.document.updateMany({
+    where: { id: { in: [...ids] } },
+    data: { shipmentId: shipment.id },
+  });
 
   await checkShipment(shipment.id);
   const rows = await checkShipment(shipment.id); // second run must give the same count
-  const stored = await prisma.discrepancy.count({ where: { shipmentId: shipment.id } });
-  console.log(`\n${key}: ${rows.length} findings returned, ${stored} stored in the database`);
-  console.table(rows.map((r) => ({ type: r.type, severity: r.severity, status: r.status })));
+  const stored = await prisma.discrepancy.count({
+    where: { shipmentId: shipment.id },
+  });
+  console.log(
+    `\n${key}: ${rows.length} findings returned, ${stored} stored in the database`,
+  );
 
-  await prisma.document.updateMany({ where: { shipmentId: shipment.id }, data: { shipmentId: null } });
+  for (const r of rows) console.log(`- [${r.severity}] ${r.explanation}`);
+
+  await prisma.document.updateMany({
+    where: { shipmentId: shipment.id },
+    data: { shipmentId: null },
+  });
   await prisma.shipment.delete({ where: { id: shipment.id } });
 }
 await prisma.$disconnect();
