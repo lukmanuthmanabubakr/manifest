@@ -44,6 +44,12 @@ enum DiscrepancyStatus {
   REJECTED
 }
 
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
 enum ReviewActionType {
   ACCEPT
   REJECT
@@ -69,23 +75,23 @@ model Shipment {
 }
 
 model Document {
-  id           String           @id @default(uuid())
-  shipmentId   String?
-  shipment     Shipment?        @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
-  filename     String
-  mimeType     String
-  sizeBytes    Int
-  fileHash     String
-  content      Bytes
-  type         DocumentType     @default(UNKNOWN)
-  typeConfidence Float?
+  id                  String           @id @default(uuid())
+  shipmentId          String?
+  shipment            Shipment?        @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  filename            String
+  mimeType            String
+  sizeBytes           Int
+  fileHash            String
+  content             Bytes
+  type                DocumentType     @default(UNKNOWN)
+  typeConfidence      Float?
   suggestedShipmentId String?
   suggestionReason    String?
-  status       DocumentStatus   @default(UPLOADED)
-  errorMessage String?
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
-  fields       ExtractedField[]
+  status              DocumentStatus   @default(UPLOADED)
+  errorMessage        String?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  fields              ExtractedField[]
 
   @@index([shipmentId])
   @@index([fileHash])
@@ -114,6 +120,7 @@ model Discrepancy {
   type          DiscrepancyType
   status        DiscrepancyStatus @default(OPEN)
   message       String
+  severity      Severity          @default(MEDIUM)
   expected      String?
   found         String?
   fields        ExtractedField[]
