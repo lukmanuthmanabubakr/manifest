@@ -1,4 +1,5 @@
 import type { DiscrepancyType, DocumentType } from '../generated/prisma/enums.js';
+import type { RulesConfig } from './config.js';
 
 export type Severity = 'LOW' | 'MEDIUM' | 'HIGH';
 
@@ -28,9 +29,10 @@ export interface Finding {
   fields: FieldRef[]; // every field involved, so a reviewer can jump to them
 }
 
-// Everything a rule may look at. Config (tolerances) is added here in a later step.
+// Everything a rule may look at.
 export interface RuleContext {
   documents: ShipmentDocument[];
+  config: RulesConfig;
 }
 
 // A rule is a pure function: no database, no AI, no clock. Same input, same output.
