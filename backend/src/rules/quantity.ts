@@ -1,42 +1,67 @@
 import type { FieldRef, Finding, Rule } from './types.js';
-import { docOfType, lineItems, num } from './values.js';
+import { docOfType, editDistance, lineItems, normText, num } from './values.js';
+
+type Row = Record<string, FieldRef>;
+
+// Finds the line whose description is the same, or within a typo or two of it.
+function closestLine(description: string, lines: Row[], maxEdits: number): Row | undefined {
+  const target = normText(description);
+  let best: Row | undefined;
+  let bestDistance = Infinity;
+  for (const line of lines) {
+    const distance = editDistance(target, normText(line.description.value!));
+    if (distance < bestDistance) {
+      best = line;
+      bestDistance = distance;
+    }
+  }
+  return bestDistance <= maxEdits ? best : undefined;
+}
 
 // The packing list counts the physical goods, so the other documents are checked against it.
 export const quantityRule: Rule = ({ documents, config }) => {
-  const packing = docOfType(documents, 'PACKING_LIST')?.fields.totalQuantity;
-  const expected = num(packing);
-  if (!packing || expected === null) return [];
-
-  const candidates: { source: string; total: number; fields: FieldRef[] }[] = [];
-
-  // The invoice prints no total, so its line quantities are added up.
+  const findings: Finding[] = [];
+  const severity = config.severity.QUANTITY_MISMATCH;
   const invoice = docOfType(documents, 'COMMERCIAL_INVOICE');
-  if (invoice) {
-    const quantities = lineItems(invoice)
-      .map((row) => row.quantity)
-      .filter((f): f is FieldRef => !!f && num(f) !== null);
-    if (quantities.length) {
-      const total = quantities.reduce((sum, f) => sum + num(f)!, 0);
-      candidates.push({ source: 'the invoice line items add up to', total, fields: quantities });
+  const packing = docOfType(documents, 'PACKING_LIST');
+
+  if (invoice && packing) {
+    const packingLines = lineItems(packing).filter(
+      (row) => row.description?.value && num(row.quantity) !== null,
+    );
+    for (const row of lineItems(invoice)) {
+      const description = row.description?.value;
+      const invoiced = num(row.quantity);
+      if (!description || invoiced === null) continue;
+
+      const match = closestLine(description, packingLines, config.tolerances.nameMaxEdits);
+      const packed = match ? num(match.quantity) : null;
+      if (!match || packed === null || packed === invoiced) continue;
+
+      findings.push({
+        type: 'QUANTITY_MISMATCH',
+        severity,
+        message: `Quantity mismatch for "${description}": the invoice says ${invoiced} but the packing list says ${packed}`,
+        expected: String(packed),
+        found: String(invoiced),
+        fields: [match.quantity, row.quantity],
+      });
     }
   }
 
+  const packingTotal = packing?.fields.totalQuantity;
   const bill = docOfType(documents, 'BILL_OF_LADING')?.fields.totalQuantity;
-  if (bill && num(bill) !== null) {
-    candidates.push({ source: 'the bill of lading says', total: num(bill)!, fields: [bill] });
-  }
-
-  const findings: Finding[] = [];
-  for (const c of candidates) {
-    if (c.total === expected) continue;
-    findings.push({
-      type: 'QUANTITY_MISMATCH',
-      severity: config.severity.QUANTITY_MISMATCH,
-      message: `Quantity mismatch: the packing list says ${expected} units but ${c.source} ${c.total}`,
-      expected: String(expected),
-      found: String(c.total),
-      fields: [packing, ...c.fields],
-    });
+  if (packingTotal && bill && num(packingTotal) !== null && num(bill) !== null) {
+    if (num(packingTotal) !== num(bill)) {
+      findings.push({
+        type: 'QUANTITY_MISMATCH',
+        severity,
+        message: `Quantity mismatch: the packing list says ${num(packingTotal)} units but the bill of lading says ${num(bill)}`,
+        expected: String(num(packingTotal)),
+        found: String(num(bill)),
+        fields: [packingTotal, bill],
+      });
+    }
   }
   return findings;
 };
