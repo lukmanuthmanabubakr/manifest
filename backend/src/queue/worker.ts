@@ -1,16 +1,17 @@
-import { Worker } from 'bullmq';
-import { prisma } from '../lib/prisma.js';
-import { redis } from '../lib/redis.js';
-import { documentLogger, logger } from '../lib/logger.js';
-import { classifyDocument } from '../ai/classify.js';
-import { extractWithRetries } from '../ai/index.js';
-import { cached, cacheKey } from '../ai/cache.js';
-import { InvalidAnswerError } from '../ai/errors.js';
-import { setDocumentStatus } from '../services/audit.js';
-import { saveExtractedFields } from '../services/extraction.js';
-import { EXTRACTION_QUEUE, type ExtractionJob } from './queue.js';
+import { Worker } from "bullmq";
+import { prisma } from "../lib/prisma.js";
+import { redis } from "../lib/redis.js";
+import { documentLogger, logger } from "../lib/logger.js";
+import { classifyDocument } from "../ai/classify.js";
+import { extractWithRetries } from "../ai/index.js";
+import { cached, cacheKey } from "../ai/cache.js";
+import { InvalidAnswerError } from "../ai/errors.js";
+import { setDocumentStatus } from "../services/audit.js";
+import { saveExtractedFields } from "../services/extraction.js";
+import { suggestShipment } from "../services/suggestion.js";
+import { EXTRACTION_QUEUE, type ExtractionJob } from "./queue.js";
 
-const ACTOR = 'system:worker';
+const ACTOR = "system:worker";
 
 export const extractionWorker = new Worker<ExtractionJob>(
   EXTRACTION_QUEUE,
@@ -22,21 +23,29 @@ export const extractionWorker = new Worker<ExtractionJob>(
       where: { id: documentId },
       select: { filename: true, mimeType: true, content: true, fileHash: true },
     });
-    await setDocumentStatus(documentId, 'PROCESSING', ACTOR);
-    log.info({ jobId: job.id, attempt: job.attemptsMade + 1 }, 'extraction started');
+    await setDocumentStatus(documentId, "PROCESSING", ACTOR);
+    log.info(
+      { jobId: job.id, attempt: job.attemptsMade + 1 },
+      "extraction started",
+    );
 
     // Test hook so retries can be tried without the AI. Remove at the end of Day 3.
-    if (document.filename.startsWith('fail-')) {
-      throw new Error('Simulated extraction failure');
+    if (document.filename.startsWith("fail-")) {
+      throw new Error("Simulated extraction failure");
     }
 
     const file = { mimeType: document.mimeType, data: document.content };
 
-    const classified = await cached(document.fileHash, cacheKey('classify'), () =>
-      classifyDocument(file),
+    const classified = await cached(
+      document.fileHash,
+      cacheKey("classify"),
+      () => classifyDocument(file),
     );
     const result = classified.result;
-    const classification = { type: result.type, typeConfidence: result.confidence };
+    const classification = {
+      type: result.type,
+      typeConfidence: result.confidence,
+    };
     log.info(
       {
         ...classification,
@@ -44,56 +53,75 @@ export const extractionWorker = new Worker<ExtractionJob>(
         cacheHit: classified.hit,
         tokens: classified.hit ? 0 : result.usage?.totalTokenCount,
       },
-      'document classified',
+      "document classified",
     );
 
     // A file we cannot classify goes to a human instead of being guessed at.
-    if (result.type === 'UNKNOWN' || result.flagged) {
-      await setDocumentStatus(documentId, 'NEEDS_REVIEW', ACTOR, classification);
-      log.warn('document flagged for review');
+    if (result.type === "UNKNOWN" || result.flagged) {
+      await setDocumentStatus(
+        documentId,
+        "NEEDS_REVIEW",
+        ACTOR,
+        classification,
+      );
+      log.warn("document flagged for review");
       return;
     }
 
     const type = result.type;
-    let extracted: { result: Awaited<ReturnType<typeof extractWithRetries>>; hit: boolean };
+    let extracted: {
+      result: Awaited<ReturnType<typeof extractWithRetries>>;
+      hit: boolean;
+    };
     try {
-      extracted = await cached(document.fileHash, cacheKey(`extract:${type}`), () =>
-        extractWithRetries({ type, file }),
+      extracted = await cached(
+        document.fileHash,
+        cacheKey(`extract:${type}`),
+        () => extractWithRetries({ type, file }),
       );
     } catch (err) {
       // Outages are left to the queue's retries. Only malformed answers go to a human.
       if (!(err instanceof InvalidAnswerError)) throw err;
-      await setDocumentStatus(documentId, 'NEEDS_REVIEW', ACTOR, {
+      await setDocumentStatus(documentId, "NEEDS_REVIEW", ACTOR, {
         ...classification,
-        errorMessage: 'The AI answers kept failing validation',
+        errorMessage: "The AI answers kept failing validation",
       });
-      log.warn({ err }, 'extraction needs a human');
+      log.warn({ err }, "extraction needs a human");
       return;
     }
 
-    const fields = await saveExtractedFields(documentId, extracted.result.extraction);
+    const fields = await saveExtractedFields(
+      documentId,
+      extracted.result.extraction,
+    );
+    await suggestShipment(documentId);
     log.info(
       {
         fields,
         cacheHit: extracted.hit,
         tokens: extracted.hit ? 0 : extracted.result.usage?.totalTokenCount,
       },
-      'fields saved',
+      "fields saved",
     );
 
-    await setDocumentStatus(documentId, 'EXTRACTED', ACTOR, classification);
-    log.info({ jobId: job.id }, 'extraction finished');
+    await setDocumentStatus(documentId, "EXTRACTED", ACTOR, classification);
+    log.info({ jobId: job.id }, "extraction finished");
   },
   { connection: redis, concurrency: 2 },
 );
 
-extractionWorker.on('failed', async (job, err) => {
+extractionWorker.on("failed", async (job, err) => {
   const log = job ? documentLogger(job.data.documentId) : logger;
-  log.error({ jobId: job?.id, attempt: job?.attemptsMade, err }, 'extraction attempt failed');
+  log.error(
+    { jobId: job?.id, attempt: job?.attemptsMade, err },
+    "extraction attempt failed",
+  );
 
   // Only mark the document failed once every retry has been used.
   if (job && job.attemptsMade >= (job.opts.attempts ?? 1)) {
-    await setDocumentStatus(job.data.documentId, 'FAILED', ACTOR, { errorMessage: err.message });
-    log.error({ jobId: job.id }, 'extraction failed for good');
+    await setDocumentStatus(job.data.documentId, "FAILED", ACTOR, {
+      errorMessage: err.message,
+    });
+    log.error({ jobId: job.id }, "extraction failed for good");
   }
 });

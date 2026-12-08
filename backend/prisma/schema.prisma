@@ -79,6 +79,8 @@ model Document {
   content      Bytes
   type         DocumentType     @default(UNKNOWN)
   typeConfidence Float?
+  suggestedShipmentId String?
+  suggestionReason    String?
   status       DocumentStatus   @default(UPLOADED)
   errorMessage String?
   createdAt    DateTime         @default(now())

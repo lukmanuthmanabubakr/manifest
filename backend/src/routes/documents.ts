@@ -7,6 +7,7 @@ import {
   saveDocument,
 } from "../services/documents.js";
 import { AppError } from "../lib/errors.js";
+import { assignShipment } from "../services/assignment.js";
 import { verifyFile } from "../middleware/verifyFile.js";
 import { cleanFileName } from "../lib/fileName.js";
 import { documentLogger } from "../lib/logger.js";
@@ -69,6 +70,18 @@ documentsRouter.get("/:id", async (req, res, next) => {
       return;
     }
     res.json(document);
+  } catch (err) {
+    next(err);
+  }
+});
+
+documentsRouter.patch("/:id/shipment", async (req, res, next) => {
+  try {
+    const { id } = idSchema.parse(req.params);
+    const { shipmentId } = z
+      .object({ shipmentId: z.string().uuid().nullable() })
+      .parse(req.body);
+    res.json(await assignShipment(id, shipmentId, "user:api"));
   } catch (err) {
     next(err);
   }
