@@ -34,6 +34,9 @@ services:
       PORT: 5902
       DATABASE_URL: postgresql://manifest:manifest@postgres:5432/manifest
       REDIS_URL: redis://redis:6379
+      AI_PROVIDER: gemini
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
     depends_on:
       postgres:
         condition: service_healthy
