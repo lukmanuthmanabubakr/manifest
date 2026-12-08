@@ -29,11 +29,6 @@ export const extractionWorker = new Worker<ExtractionJob>(
       "extraction started",
     );
 
-    // Test hook so retries can be tried without the AI. Remove at the end of Day 3.
-    if (document.filename.startsWith("fail-")) {
-      throw new Error("Simulated extraction failure");
-    }
-
     const file = { mimeType: document.mimeType, data: document.content };
 
     const classified = await cached(
