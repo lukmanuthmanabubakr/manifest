@@ -123,6 +123,7 @@ model Discrepancy {
   severity      Severity          @default(MEDIUM)
   expected      String?
   found         String?
+  explanation   String?
   fields        ExtractedField[]
   reviewActions ReviewAction[]
   createdAt     DateTime          @default(now())
