@@ -22,10 +22,22 @@ export interface ClassificationResult {
   usage: Usage;
 }
 
-// Any AI that can classify a document and fill our forms can be plugged in here.
+export interface ExplainInput {
+  draft: string;
+  expected: string | null;
+  found: string | null;
+}
+
+export interface ExplainResult {
+  text: string;
+  usage: Usage;
+}
+
+// Any AI that can classify a document, fill our forms and word a finding can be plugged in here.
 export interface ExtractionProvider {
   readonly name: string;
   readonly model: string;
   classify(file: AiFile): Promise<ClassificationResult>;
   extract(input: ExtractionInput): Promise<ExtractionResult>;
+  explain(input: ExplainInput): Promise<ExplainResult>;
 }
