@@ -9,6 +9,8 @@ import {
 import { AppError } from "../lib/errors.js";
 import { assignShipment } from "../services/assignment.js";
 import { enqueueValidationIfReady } from "../services/validation.js";
+import { retryExtraction } from "../services/retry.js";
+import { reviewerOf } from "../lib/reviewer.js";
 import { verifyFile } from "../middleware/verifyFile.js";
 import { cleanFileName } from "../lib/fileName.js";
 import { documentLogger } from "../lib/logger.js";
@@ -92,6 +94,19 @@ documentsRouter.patch("/:id/shipment", async (req, res, next) => {
     const document = await assignShipment(id, shipmentId, "user:api");
     await enqueueValidationIfReady(shipmentId);
     res.json(document);
+  } catch (err) {
+    next(err);
+  }
+});
+
+
+documentsRouter.post("/:id/retry", async (req, res, next) => {
+  try {
+    const { id } = idSchema.parse(req.params);
+    const { reason } = z
+      .object({ reason: z.string().trim().min(3).max(500) })
+      .parse(req.body ?? {});
+    res.status(202).json(await retryExtraction(id, reason, reviewerOf(req)));
   } catch (err) {
     next(err);
   }
