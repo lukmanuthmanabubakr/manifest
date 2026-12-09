@@ -8,6 +8,7 @@ import {
 } from "../services/documents.js";
 import { AppError } from "../lib/errors.js";
 import { assignShipment } from "../services/assignment.js";
+import { enqueueValidationIfReady } from "../services/validation.js";
 import { verifyFile } from "../middleware/verifyFile.js";
 import { cleanFileName } from "../lib/fileName.js";
 import { documentLogger } from "../lib/logger.js";
@@ -18,7 +19,14 @@ const bodySchema = z.object({ shipmentId: z.string().uuid().optional() });
 const idSchema = z.object({ id: z.string().uuid() });
 const querySchema = z.object({
   status: z
-    .enum(["UPLOADED", "QUEUED", "PROCESSING", "EXTRACTED", "NEEDS_REVIEW", "FAILED"])
+    .enum([
+      "UPLOADED",
+      "QUEUED",
+      "PROCESSING",
+      "EXTRACTED",
+      "NEEDS_REVIEW",
+      "FAILED",
+    ])
     .optional(),
 });
 
@@ -81,7 +89,9 @@ documentsRouter.patch("/:id/shipment", async (req, res, next) => {
     const { shipmentId } = z
       .object({ shipmentId: z.string().uuid().nullable() })
       .parse(req.body);
-    res.json(await assignShipment(id, shipmentId, "user:api"));
+    const document = await assignShipment(id, shipmentId, "user:api");
+    await enqueueValidationIfReady(shipmentId);
+    res.json(document);
   } catch (err) {
     next(err);
   }

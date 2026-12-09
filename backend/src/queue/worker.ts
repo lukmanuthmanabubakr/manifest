@@ -9,6 +9,7 @@ import { InvalidAnswerError } from "../ai/errors.js";
 import { setDocumentStatus } from "../services/audit.js";
 import { saveExtractedFields } from "../services/extraction.js";
 import { suggestShipment } from "../services/suggestion.js";
+import { enqueueValidationIfReady } from "../services/validation.js";
 import { EXTRACTION_QUEUE, type ExtractionJob } from "./queue.js";
 
 const ACTOR = "system:worker";
@@ -21,7 +22,13 @@ export const extractionWorker = new Worker<ExtractionJob>(
 
     const document = await prisma.document.findUniqueOrThrow({
       where: { id: documentId },
-      select: { filename: true, mimeType: true, content: true, fileHash: true },
+      select: {
+        filename: true,
+        mimeType: true,
+        content: true,
+        fileHash: true,
+        shipmentId: true,
+      },
     });
     await setDocumentStatus(documentId, "PROCESSING", ACTOR);
     log.info(
@@ -100,6 +107,7 @@ export const extractionWorker = new Worker<ExtractionJob>(
     );
 
     await setDocumentStatus(documentId, "EXTRACTED", ACTOR, classification);
+    await enqueueValidationIfReady(document.shipmentId);
     log.info({ jobId: job.id }, "extraction finished");
   },
   { connection: redis, concurrency: 2 },
