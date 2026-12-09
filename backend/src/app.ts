@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
 import { healthRouter } from './routes/health.js';
 import { documentsRouter } from './routes/documents.js';
+import { fieldsRouter } from './routes/fields.js';
 import { shipmentsRouter } from './routes/shipments.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { openapi } from './docs/openapi.js';
@@ -17,6 +18,7 @@ app.get('/openapi.json', (_req, res) => {
 });
 app.use('/health', healthRouter);
 app.use('/documents', documentsRouter);
+app.use('/fields', fieldsRouter);
 app.use('/shipments', shipmentsRouter);
 app.use((_req, res) => {
   res.status(404).json({ error: { code: 'ROUTE_NOT_FOUND', message: 'No such route' } });
