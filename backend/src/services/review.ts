@@ -109,3 +109,73 @@ export async function dismissDiscrepancy(discrepancyId: string, reason: string, 
     return updated;
   });
 }
+
+
+// A reviewer approves a shipment. Open critical (HIGH) findings block
+// approval unless an override reason is given.
+export async function approveShipment(shipmentId: string, reviewer: string, overrideReason?: string) {
+  return prisma.$transaction(async (tx) => {
+    const shipment = await tx.shipment.findUnique({
+      where: { id: shipmentId },
+      select: { id: true, status: true },
+    });
+    if (!shipment) throw new AppError(404, 'SHIPMENT_NOT_FOUND', 'Shipment not found');
+    if (shipment.status === 'APPROVED') {
+      throw new AppError(409, 'ALREADY_APPROVED', 'This shipment is already approved');
+    }
+
+    const validated = await tx.auditLog.findFirst({
+      where: { entity: 'Shipment', entityId: shipmentId, action: 'RULES_RUN' },
+      select: { id: true },
+    });
+    if (!validated) {
+      throw new AppError(409, 'NOT_VALIDATED', 'The rules have not finished running yet');
+    }
+
+    const open = await tx.discrepancy.findMany({
+      where: { shipmentId, status: 'OPEN' },
+      select: { severity: true },
+    });
+    const critical = open.filter((d) => d.severity === 'HIGH').length;
+    if (critical > 0 && !overrideReason) {
+      throw new AppError(
+        409,
+        'CRITICAL_OPEN',
+        `${critical} critical finding(s) are still open. Resolve them or give an override reason`,
+      );
+    }
+
+    const updated = await tx.shipment.update({
+      where: { id: shipmentId },
+      data: { status: 'APPROVED' },
+      select: { id: true, status: true },
+    });
+
+    await tx.reviewAction.create({
+      data: {
+        shipmentId,
+        action: 'APPROVE_SHIPMENT',
+        reviewer,
+        note: overrideReason ?? null,
+        previousValue: shipment.status,
+        newValue: 'APPROVED',
+      },
+    });
+
+    await tx.auditLog.create({
+      data: {
+        entity: 'Shipment',
+        entityId: shipmentId,
+        action: 'SHIPMENT_APPROVED',
+        actor: `reviewer:${reviewer}`,
+        details: {
+          openFindings: open.length,
+          criticalOpen: critical,
+          overrideReason: overrideReason ?? null,
+        },
+      },
+    });
+
+    return { ...updated, openFindings: open.length, overridden: critical > 0 };
+  });
+}
