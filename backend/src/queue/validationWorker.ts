@@ -45,7 +45,7 @@ export const validationWorker = new Worker<ValidationJob>(
     }
     log.info({ findings: findings.length, open }, "shipment validated");
   },
-  { connection: redis, concurrency: 2 },
+  { connection: redis, concurrency: 1 },
 );
 
 validationWorker.on("failed", (job, err) => {

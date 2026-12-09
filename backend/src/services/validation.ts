@@ -15,6 +15,6 @@ export async function enqueueValidationIfReady(shipmentId: string | null) {
   if (!NEEDED.every((t) => types.has(t))) return false;
 
   // One job id per shipment, so two documents finishing together start one run, not two.
-  await validationQueue.add('validate', { shipmentId }, { jobId: `validate-${shipmentId}` });
+  await validationQueue.add('validate', { shipmentId }, { jobId: `validate-${shipmentId}-${Date.now()}` });
   return true;
 }
