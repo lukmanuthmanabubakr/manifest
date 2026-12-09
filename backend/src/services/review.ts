@@ -60,3 +60,52 @@ export async function editField(fieldId: string, newValue: string, reason: strin
     return { field: updated, shipmentId };
   });
 }
+
+
+// A reviewer dismisses a finding as a false alarm. The reason is required.
+export async function dismissDiscrepancy(discrepancyId: string, reason: string, reviewer: string) {
+  return prisma.$transaction(async (tx) => {
+    const found = await tx.discrepancy.findUnique({
+      where: { id: discrepancyId },
+      include: { shipment: { select: { status: true } } },
+    });
+    if (!found) throw new AppError(404, 'DISCREPANCY_NOT_FOUND', 'Discrepancy not found');
+
+    if (found.shipment.status === 'APPROVED') {
+      throw new AppError(409, 'SHIPMENT_LOCKED', 'An approved shipment cannot be changed');
+    }
+    if (found.status !== 'OPEN') {
+      throw new AppError(409, 'ALREADY_DECIDED', 'This finding has already been decided');
+    }
+
+    const updated = await tx.discrepancy.update({
+      where: { id: discrepancyId },
+      data: { status: 'REJECTED' },
+      select: { id: true, type: true, status: true, severity: true },
+    });
+
+    await tx.reviewAction.create({
+      data: {
+        shipmentId: found.shipmentId,
+        discrepancyId,
+        action: 'REJECT',
+        reviewer,
+        note: reason,
+        previousValue: 'OPEN',
+        newValue: 'REJECTED',
+      },
+    });
+
+    await tx.auditLog.create({
+      data: {
+        entity: 'Discrepancy',
+        entityId: discrepancyId,
+        action: 'DISCREPANCY_DISMISSED',
+        actor: `reviewer:${reviewer}`,
+        details: { shipmentId: found.shipmentId, type: found.type, reason },
+      },
+    });
+
+    return updated;
+  });
+}
