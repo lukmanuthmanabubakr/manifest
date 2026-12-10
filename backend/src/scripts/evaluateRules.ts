@@ -1,3 +1,4 @@
+import "./withKey.js";
 import { readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { prisma } from "../lib/prisma.js";

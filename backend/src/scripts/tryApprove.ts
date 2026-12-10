@@ -1,3 +1,4 @@
+import "./withKey.js";
 import { prisma } from "../lib/prisma.js";
 
 const API = "http://localhost:5902";
