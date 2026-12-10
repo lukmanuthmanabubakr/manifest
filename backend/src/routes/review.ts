@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { approveShipment } from "../services/review.js";
 import { getAuditTrail } from "../services/auditTrail.js";
+import { getShipment, listShipments } from "../services/shipmentViews.js";
 import { buildExport, toCsv } from "../services/exportShipment.js";
 import { sendWebhook } from "../lib/webhook.js";
 import { reviewerOf } from "../lib/reviewer.js";
@@ -45,20 +46,37 @@ shipmentReviewRouter.get("/:id/audit", async (req, res, next) => {
   }
 });
 
-
-shipmentReviewRouter.get('/:id/export', async (req, res, next) => {
+shipmentReviewRouter.get("/:id/export", async (req, res, next) => {
   try {
     const { id } = idSchema.parse(req.params);
     const { format } = z
-      .object({ format: z.enum(['json', 'csv']).default('json') })
+      .object({ format: z.enum(["json", "csv"]).default("json") })
       .parse(req.query);
     const data = await buildExport(id);
-    if (format === 'csv') {
+    if (format === "csv") {
       res.attachment(`shipment-${id}.csv`);
       res.send(toCsv(data));
       return;
     }
     res.json(data);
+  } catch (err) {
+    next(err);
+  }
+});
+
+
+shipmentReviewRouter.get('/', async (_req, res, next) => {
+  try {
+    res.json(await listShipments());
+  } catch (err) {
+    next(err);
+  }
+});
+
+shipmentReviewRouter.get('/:id', async (req, res, next) => {
+  try {
+    const { id } = idSchema.parse(req.params);
+    res.json(await getShipment(id));
   } catch (err) {
     next(err);
   }
