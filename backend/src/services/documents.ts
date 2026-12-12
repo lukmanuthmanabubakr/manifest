@@ -87,9 +87,12 @@ const documentSummary = {
   updatedAt: true,
 } as const;
 
-export function listDocuments(status?: DocumentStatus) {
+export function listDocuments(status?: DocumentStatus, demoOnly = false) {
   return prisma.document.findMany({
-    where: { status },
+    where: {
+      status,
+      ...(demoOnly && { shipment: { reference: { startsWith: "DEMO-" } } }),
+    },
     orderBy: { createdAt: "desc" },
     select: documentSummary,
   });

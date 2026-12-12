@@ -67,7 +67,7 @@ shipmentReviewRouter.get("/:id/export", async (req, res, next) => {
 
 shipmentReviewRouter.get('/', async (_req, res, next) => {
   try {
-    res.json(await listShipments());
+    res.json(await listShipments(res.locals.demoOnly === true));
   } catch (err) {
     next(err);
   }

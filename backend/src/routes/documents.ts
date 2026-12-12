@@ -65,7 +65,7 @@ documentsRouter.post(
 documentsRouter.get("/", async (req, res, next) => {
   try {
     const { status } = querySchema.parse(req.query);
-    res.json(await listDocuments(status));
+    res.json(await listDocuments(status, res.locals.demoOnly === true));
   } catch (err) {
     next(err);
   }

@@ -7,6 +7,7 @@ import { fieldsRouter } from './routes/fields.js';
 import { discrepanciesRouter } from './routes/discrepancies.js';
 import { shipmentReviewRouter } from './routes/review.js';
 import { requireApiKeyForWrites } from './middleware/apiKey.js';
+import { limitAnonymousReads } from "./middleware/demoScope.js";
 import { shipmentsRouter } from './routes/shipments.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { openapi } from './docs/openapi.js';
@@ -21,6 +22,7 @@ app.get('/openapi.json', (_req, res) => {
 });
 app.use('/health', healthRouter);
 app.use(requireApiKeyForWrites);
+app.use(limitAnonymousReads);
 app.use('/documents', documentsRouter);
 app.use('/fields', fieldsRouter);
 app.use('/discrepancies', discrepanciesRouter);

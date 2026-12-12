@@ -1,10 +1,11 @@
 import { prisma } from "../lib/prisma.js";
 import { AppError } from "../lib/errors.js";
 
-export async function listShipments() {
+export async function listShipments(demoOnly = false) {
   const rows = await prisma.shipment.findMany({
     orderBy: { createdAt: "desc" },
     take: 50,
+    where: demoOnly ? { reference: { startsWith: "DEMO-" } } : undefined,
     select: {
       id: true,
       reference: true,
