@@ -1,3 +1,4 @@
+import { reviewPaths } from "./paths/review.js";
 import { shipmentPaths } from "./paths/shipments.js";
 
 export const openapi = {
@@ -12,6 +13,7 @@ export const openapi = {
   tags: [
     { name: "System", description: "Service health" },
     { name: "Shipments", description: "Shipments and their findings" },
+    { name: "Review", description: "Edit, dismiss, approve, audit, export" },
   ],
   components: {
     securitySchemes: {
@@ -132,5 +134,6 @@ export const openapi = {
       },
     },
     ...shipmentPaths,
+    ...reviewPaths,
   },
 };
