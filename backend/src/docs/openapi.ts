@@ -1,3 +1,4 @@
+import { documentPaths } from "./paths/documents.js";
 import { reviewPaths } from "./paths/review.js";
 import { shipmentPaths } from "./paths/shipments.js";
 
@@ -13,6 +14,7 @@ export const openapi = {
   tags: [
     { name: "System", description: "Service health" },
     { name: "Shipments", description: "Shipments and their findings" },
+    { name: "Documents", description: "Upload and AI extraction" },
     { name: "Review", description: "Edit, dismiss, approve, audit, export" },
   ],
   components: {
@@ -134,6 +136,7 @@ export const openapi = {
       },
     },
     ...shipmentPaths,
+    ...documentPaths,
     ...reviewPaths,
   },
 };
