@@ -1,6 +1,7 @@
 import { documentPaths } from "./paths/documents.js";
 import { reviewPaths } from "./paths/review.js";
 import { shipmentPaths } from "./paths/shipments.js";
+import { documentAssignPaths } from "./paths/assign.js";
 
 export const openapi = {
   openapi: "3.0.3",
@@ -138,5 +139,6 @@ export const openapi = {
     ...shipmentPaths,
     ...documentPaths,
     ...reviewPaths,
+    ...documentAssignPaths,
   },
 };
