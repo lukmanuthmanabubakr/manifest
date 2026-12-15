@@ -17,7 +17,13 @@ import { documentLogger } from "../lib/logger.js";
 
 export const documentsRouter = Router();
 
-const bodySchema = z.object({ shipmentId: z.string().uuid().optional() });
+// Form tools send an empty box as "", which should mean "not provided".
+const bodySchema = z.object({
+  shipmentId: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z.string().uuid().optional(),
+  ),
+});
 const idSchema = z.object({ id: z.string().uuid() });
 const querySchema = z.object({
   status: z
