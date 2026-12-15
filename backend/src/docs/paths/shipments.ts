@@ -33,6 +33,29 @@ export const shipmentPaths = {
         },
       },
     },
+    post: {
+      tags: ["Shipments"],
+      summary: "Create a shipment",
+      description:
+        "Creates an empty shipment. The reference is optional. Documents can be attached later.",
+      security: [{ ApiKey: [] }],
+      requestBody: {
+        required: false,
+        content: {
+          "application/json": {
+            schema: {
+              type: "object",
+              properties: { reference: { type: "string", example: "SHP-1001" } },
+            },
+          },
+        },
+      },
+      responses: {
+        "201": { description: "The new shipment" },
+        "400": errorResponse,
+        "401": { description: "Missing or wrong API key" },
+      },
+    },
   },
   "/shipments/{id}": {
     get: {
