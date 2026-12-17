@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from "cors";
 import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
 import { healthRouter } from './routes/health.js';
@@ -14,6 +15,7 @@ import { openapi } from './docs/openapi.js';
 
 export const app = express();
 
+app.use(cors({ origin: process.env.CORS_ORIGIN ?? "http://localhost:5173" }));
 app.use(helmet());
 app.use(express.json());
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
