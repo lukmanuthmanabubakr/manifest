@@ -3,17 +3,28 @@
   "errors": [
     {
       "id": 1,
+      "type": "quantity_mismatch",
+      "documents": [
+        "invoice",
+        "packing-list"
+      ],
+      "field": "lines[0].qty (Cashew kernels W320, 25kg bags)",
+      "expected": 90,
+      "found": 100
+    },
+    {
+      "id": 2,
       "type": "weight_mismatch",
       "documents": [
         "packing-list",
         "bill-of-lading"
       ],
       "field": "grossWeightKg",
-      "expected": 9230.5,
-      "found": 9599.72
+      "expected": 9000.0,
+      "found": 9347.5
     },
     {
-      "id": 2,
+      "id": 3,
       "type": "consignee_spelling",
       "documents": [
         "invoice",
@@ -21,19 +32,8 @@
         "bill-of-lading"
       ],
       "field": "consignee.name",
-      "expected": "Douglas Group Trading GmbH",
-      "found": "Doulas Group Trading GmbH"
-    },
-    {
-      "id": 3,
-      "type": "quantity_mismatch",
-      "documents": [
-        "invoice",
-        "packing-list"
-      ],
-      "field": "lines[0].qty (Cashew nuts, 25kg bags)",
-      "expected": 87,
-      "found": 97
+      "expected": "Van der Meer Import B.V.",
+      "found": "Van der Mer Import B.V."
     },
     {
       "id": 4,
@@ -42,8 +42,8 @@
         "bill-of-lading"
       ],
       "field": "containerNumber",
-      "expected": "check digit 8",
-      "found": "VJDU8548899"
+      "expected": "check digit 3",
+      "found": "FBLU7302644"
     },
     {
       "id": 5,
@@ -52,8 +52,8 @@
         "invoice"
       ],
       "field": "totalAmount",
-      "expected": 23756.27,
-      "found": 24006.27
+      "expected": 23108.0,
+      "found": 23358.0
     }
   ]
 }

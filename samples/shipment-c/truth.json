@@ -1,50 +1,50 @@
 {
   "id": "C",
-  "invoiceNumber": "CI-2026-7314",
-  "packingRef": "PL-2026-2441",
-  "blNumber": "GFKN424426198",
-  "date": "2026-11-25",
+  "invoiceNumber": "CI-2026-4215",
+  "packingRef": "PL-2026-0447",
+  "blNumber": "NRTL447120790",
+  "date": "2026-12-11",
   "seller": {
-    "name": "Klocko - Kilback Exports Ltd",
-    "address": "42474 Juwan Freeway, Lagos, Nigeria"
+    "name": "Lekki Harvest Commodities Ltd",
+    "address": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria"
   },
   "consignee": {
-    "name": "Moore - Romaguera Trading GmbH",
-    "address": "748 Jones Camp, Antwerp, Belgium"
+    "name": "Ferrante Alimentari S.r.l.",
+    "address": "Via del Porto 44, 16126 Genoa, Italy"
   },
-  "portOfLoading": "Apapa, Lagos",
-  "portOfDischarge": "Antwerp",
-  "vessel": "MV MEATY DRAFT",
-  "containerNumber": "LVIU4429997",
+  "portOfLoading": "Lekki Deep Sea Port, Lagos",
+  "portOfDischarge": "Genoa",
+  "vessel": "MV NORTHERN TIDE",
+  "containerNumber": "ZKCU9153786",
   "currency": "USD",
   "lines": [
     {
-      "description": "Dried ginger, 25kg bags",
-      "qty": 273,
-      "unitPrice": 34.42,
-      "amount": 9396.66,
-      "netKg": 6825,
-      "grossKg": 6961.5
+      "description": "Dried hibiscus flower, 20kg bags",
+      "qty": 200,
+      "unitPrice": 41.8,
+      "amount": 8360.0,
+      "netKg": 4000,
+      "grossKg": 4100.0
     },
     {
-      "description": "Roasted cocoa beans, 50kg bags",
-      "qty": 41,
-      "unitPrice": 53.53,
-      "amount": 2194.73,
-      "netKg": 2050,
-      "grossKg": 2070.5
+      "description": "Cashew kernels W240, 25kg bags",
+      "qty": 140,
+      "unitPrice": 79.5,
+      "amount": 11130.0,
+      "netKg": 3500,
+      "grossKg": 3570.0
     },
     {
-      "description": "Shea butter, 20kg boxes",
-      "qty": 236,
-      "unitPrice": 57.58,
-      "amount": 13588.88,
-      "netKg": 4720,
-      "grossKg": 4838
+      "description": "Dried ginger, whole, 25kg bags",
+      "qty": 90,
+      "unitPrice": 33.9,
+      "amount": 3051.0,
+      "netKg": 2250,
+      "grossKg": 2295.0
     }
   ],
-  "totalAmount": 25180.27,
-  "totalQty": 550,
-  "totalNetKg": 13595,
-  "totalGrossKg": 13870
+  "totalAmount": 22541.0,
+  "totalQty": 430,
+  "totalNetKg": 9750,
+  "totalGrossKg": 9965.0
 }

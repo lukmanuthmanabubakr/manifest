@@ -1,0 +1,100 @@
+{
+  "invoice": {
+    "fields": {
+      "invoiceNumber": "CI-2026-3656",
+      "invoiceDate": "2026-11-21",
+      "sellerName": "Konopelski - Bauch Exports Ltd",
+      "sellerAddress": "4913 Elm Street, Lagos, Nigeria",
+      "consigneeName": "Douglas Group Trading GmbH",
+      "consigneeAddress": "888 Schroeder Fields, Hamburg, Germany",
+      "currency": "USD",
+      "containerNumber": "VJDU8548898",
+      "totalQuantity": null,
+      "totalAmount": "24006.27"
+    },
+    "lines": [
+      {
+        "description": "Cashew nuts, 25kg bags",
+        "quantity": "97",
+        "unitPrice": "70.45",
+        "amount": "6833.65"
+      },
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "74",
+        "unitPrice": "35.88",
+        "amount": "2655.12"
+      },
+      {
+        "description": "Shea butter, 20kg boxes",
+        "quantity": "250",
+        "unitPrice": "57.07",
+        "amount": "14267.5"
+      }
+    ]
+  },
+  "packing-list": {
+    "fields": {
+      "packingRef": "PL-2026-0301",
+      "date": "2026-11-21",
+      "consigneeName": "Douglas Group Trading GmbH",
+      "containerNumber": "VJDU8548898",
+      "totalQuantity": "411",
+      "totalNetWeight": "9025",
+      "totalGrossWeight": "9230.5"
+    },
+    "lines": [
+      {
+        "description": "Cashew nuts, 25kg bags",
+        "quantity": "87",
+        "netWeight": "2175",
+        "grossWeight": "2218.5"
+      },
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "74",
+        "netWeight": "1850",
+        "grossWeight": "1887"
+      },
+      {
+        "description": "Shea butter, 20kg boxes",
+        "quantity": "250",
+        "netWeight": "5000",
+        "grossWeight": "5125"
+      }
+    ]
+  },
+  "bill-of-lading": {
+    "fields": {
+      "blNumber": "IETJ219233086",
+      "date": "2026-11-21",
+      "shipperName": "Konopelski - Bauch Exports Ltd",
+      "shipperAddress": "4913 Elm Street, Lagos, Nigeria",
+      "consigneeName": "Doulas Group Trading GmbH",
+      "consigneeAddress": "888 Schroeder Fields, Hamburg, Germany",
+      "portOfLoading": "Apapa, Lagos",
+      "portOfDischarge": "Hamburg",
+      "vessel": "MV HIDDEN SAFE",
+      "containerNumber": "VJDU8548899",
+      "totalQuantity": "411",
+      "grossWeight": "9599.72"
+    },
+    "lines": [
+      {
+        "description": "Cashew nuts, 25kg bags",
+        "quantity": "87",
+        "grossWeight": null
+      },
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "74",
+        "grossWeight": null
+      },
+      {
+        "description": "Shea butter, 20kg boxes",
+        "quantity": "250",
+        "grossWeight": null
+      }
+    ]
+  }
+}

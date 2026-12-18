@@ -1,0 +1,100 @@
+{
+  "invoice": {
+    "fields": {
+      "invoiceNumber": "CI-2026-8049",
+      "invoiceDate": "2026-11-06",
+      "sellerName": "Upton, Huels and Kerluke Exports Ltd",
+      "sellerAddress": "1342 Grimes Junctions, Lagos, Nigeria",
+      "consigneeName": "Rowe - Ritchie Trading GmbH",
+      "consigneeAddress": "3753 Meta Mount, Rotterdam, Netherlands",
+      "currency": "USD",
+      "containerNumber": "XBLU8686161",
+      "totalQuantity": null,
+      "totalAmount": "14860.3"
+    },
+    "lines": [
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "46",
+        "unitPrice": "30.35",
+        "amount": "1396.1"
+      },
+      {
+        "description": "Roasted cocoa beans, 50kg bags",
+        "quantity": "132",
+        "unitPrice": "43.35",
+        "amount": "5722.2"
+      },
+      {
+        "description": "Dried hibiscus flower, 25kg bags",
+        "quantity": "200",
+        "unitPrice": "38.71",
+        "amount": "7742"
+      }
+    ]
+  },
+  "packing-list": {
+    "fields": {
+      "packingRef": "PL-2026-1441",
+      "date": "2026-11-06",
+      "consigneeName": "Rowe - Ritchie Trading GmbH",
+      "containerNumber": "XBLU8686161",
+      "totalQuantity": "378",
+      "totalNetWeight": "12750",
+      "totalGrossWeight": "12939"
+    },
+    "lines": [
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "46",
+        "netWeight": "1150",
+        "grossWeight": "1173"
+      },
+      {
+        "description": "Roasted cocoa beans, 50kg bags",
+        "quantity": "132",
+        "netWeight": "6600",
+        "grossWeight": "6666"
+      },
+      {
+        "description": "Dried hibiscus flower, 25kg bags",
+        "quantity": "200",
+        "netWeight": "5000",
+        "grossWeight": "5100"
+      }
+    ]
+  },
+  "bill-of-lading": {
+    "fields": {
+      "blNumber": "ZASZ362966182",
+      "date": "2026-11-06",
+      "shipperName": "Upton, Huels and Kerluke Exports Ltd",
+      "shipperAddress": "1342 Grimes Junctions, Lagos, Nigeria",
+      "consigneeName": "Rowe - Ritchie Trading GmbH",
+      "consigneeAddress": "3753 Meta Mount, Rotterdam, Netherlands",
+      "portOfLoading": "Apapa, Lagos",
+      "portOfDischarge": "Rotterdam",
+      "vessel": "MV UNLAWFUL DAUGHTER",
+      "containerNumber": "XBLU8686161",
+      "totalQuantity": "378",
+      "grossWeight": "12939"
+    },
+    "lines": [
+      {
+        "description": "Dried ginger, 25kg bags",
+        "quantity": "46",
+        "grossWeight": null
+      },
+      {
+        "description": "Roasted cocoa beans, 50kg bags",
+        "quantity": "132",
+        "grossWeight": null
+      },
+      {
+        "description": "Dried hibiscus flower, 25kg bags",
+        "quantity": "200",
+        "grossWeight": null
+      }
+    ]
+  }
+}

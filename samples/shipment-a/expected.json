@@ -1,98 +1,98 @@
 {
   "invoice": {
     "fields": {
-      "invoiceNumber": "CI-2026-8049",
-      "invoiceDate": "2026-11-06",
-      "sellerName": "Upton, Huels and Kerluke Exports Ltd",
-      "sellerAddress": "1342 Grimes Junctions, Lagos, Nigeria",
-      "consigneeName": "Rowe - Ritchie Trading GmbH",
-      "consigneeAddress": "3753 Meta Mount, Rotterdam, Netherlands",
+      "invoiceNumber": "CI-2026-4102",
+      "invoiceDate": "2026-12-04",
+      "sellerName": "Oyelaran Agro Exports Ltd",
+      "sellerAddress": "12 Marina Road, Apapa, Lagos, Nigeria",
+      "consigneeName": "Nordhafen Foods GmbH",
+      "consigneeAddress": "Am Kaiserkai 28, 20457 Hamburg, Germany",
       "currency": "USD",
-      "containerNumber": "XBLU8686161",
+      "containerNumber": "QTRU4829155",
       "totalQuantity": null,
-      "totalAmount": "14860.3"
+      "totalAmount": "27548"
     },
     "lines": [
       {
-        "description": "Dried ginger, 25kg bags",
-        "quantity": "46",
-        "unitPrice": "30.35",
-        "amount": "1396.1"
+        "description": "Sesame seeds, hulled, 25kg bags",
+        "quantity": "160",
+        "unitPrice": "58.9",
+        "amount": "9424"
       },
       {
-        "description": "Roasted cocoa beans, 50kg bags",
-        "quantity": "132",
-        "unitPrice": "43.35",
-        "amount": "5722.2"
+        "description": "Dried hibiscus flower, 20kg bags",
+        "quantity": "120",
+        "unitPrice": "42.5",
+        "amount": "5100"
       },
       {
-        "description": "Dried hibiscus flower, 25kg bags",
-        "quantity": "200",
-        "unitPrice": "38.71",
-        "amount": "7742"
+        "description": "Cocoa beans, grade 1, 50kg jute bags",
+        "quantity": "110",
+        "unitPrice": "118.4",
+        "amount": "13024"
       }
     ]
   },
   "packing-list": {
     "fields": {
-      "packingRef": "PL-2026-1441",
-      "date": "2026-11-06",
-      "consigneeName": "Rowe - Ritchie Trading GmbH",
-      "containerNumber": "XBLU8686161",
-      "totalQuantity": "378",
-      "totalNetWeight": "12750",
-      "totalGrossWeight": "12939"
+      "packingRef": "PL-2026-0418",
+      "date": "2026-12-04",
+      "consigneeName": "Nordhafen Foods GmbH",
+      "containerNumber": "QTRU4829155",
+      "totalQuantity": "390",
+      "totalNetWeight": "11900",
+      "totalGrossWeight": "12095"
     },
     "lines": [
       {
-        "description": "Dried ginger, 25kg bags",
-        "quantity": "46",
-        "netWeight": "1150",
-        "grossWeight": "1173"
+        "description": "Sesame seeds, hulled, 25kg bags",
+        "quantity": "160",
+        "netWeight": "4000",
+        "grossWeight": "4080"
       },
       {
-        "description": "Roasted cocoa beans, 50kg bags",
-        "quantity": "132",
-        "netWeight": "6600",
-        "grossWeight": "6666"
+        "description": "Dried hibiscus flower, 20kg bags",
+        "quantity": "120",
+        "netWeight": "2400",
+        "grossWeight": "2460"
       },
       {
-        "description": "Dried hibiscus flower, 25kg bags",
-        "quantity": "200",
-        "netWeight": "5000",
-        "grossWeight": "5100"
+        "description": "Cocoa beans, grade 1, 50kg jute bags",
+        "quantity": "110",
+        "netWeight": "5500",
+        "grossWeight": "5555"
       }
     ]
   },
   "bill-of-lading": {
     "fields": {
-      "blNumber": "ZASZ362966182",
-      "date": "2026-11-06",
-      "shipperName": "Upton, Huels and Kerluke Exports Ltd",
-      "shipperAddress": "1342 Grimes Junctions, Lagos, Nigeria",
-      "consigneeName": "Rowe - Ritchie Trading GmbH",
-      "consigneeAddress": "3753 Meta Mount, Rotterdam, Netherlands",
+      "blNumber": "NRTL447120518",
+      "date": "2026-12-04",
+      "shipperName": "Oyelaran Agro Exports Ltd",
+      "shipperAddress": "12 Marina Road, Apapa, Lagos, Nigeria",
+      "consigneeName": "Nordhafen Foods GmbH",
+      "consigneeAddress": "Am Kaiserkai 28, 20457 Hamburg, Germany",
       "portOfLoading": "Apapa, Lagos",
-      "portOfDischarge": "Rotterdam",
-      "vessel": "MV UNLAWFUL DAUGHTER",
-      "containerNumber": "XBLU8686161",
-      "totalQuantity": "378",
-      "grossWeight": "12939"
+      "portOfDischarge": "Hamburg",
+      "vessel": "MV ATLANTIC CREST",
+      "containerNumber": "QTRU4829155",
+      "totalQuantity": "390",
+      "grossWeight": "12095"
     },
     "lines": [
       {
-        "description": "Dried ginger, 25kg bags",
-        "quantity": "46",
+        "description": "Sesame seeds, hulled, 25kg bags",
+        "quantity": "160",
         "grossWeight": null
       },
       {
-        "description": "Roasted cocoa beans, 50kg bags",
-        "quantity": "132",
+        "description": "Dried hibiscus flower, 20kg bags",
+        "quantity": "120",
         "grossWeight": null
       },
       {
-        "description": "Dried hibiscus flower, 25kg bags",
-        "quantity": "200",
+        "description": "Cocoa beans, grade 1, 50kg jute bags",
+        "quantity": "110",
         "grossWeight": null
       }
     ]

@@ -1,98 +1,98 @@
 {
   "invoice": {
     "fields": {
-      "invoiceNumber": "CI-2026-7314",
-      "invoiceDate": "2026-11-25",
-      "sellerName": "Klocko - Kilback Exports Ltd",
-      "sellerAddress": "42474 Juwan Freeway, Lagos, Nigeria",
-      "consigneeName": "Moore - Romaguera Trading GmbH",
-      "consigneeAddress": "748 Jones Camp, Antwerp, Belgium",
+      "invoiceNumber": "CI-2026-4215",
+      "invoiceDate": "2026-12-11",
+      "sellerName": "Lekki Harvest Commodities Ltd",
+      "sellerAddress": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria",
+      "consigneeName": "Ferrante Alimentari S.r.l.",
+      "consigneeAddress": "Via del Porto 44, 16126 Genoa, Italy",
       "currency": "USD",
-      "containerNumber": "LVIU4429997",
+      "containerNumber": "ZKCU9153786",
       "totalQuantity": null,
-      "totalAmount": "25180.27"
+      "totalAmount": "22541"
     },
     "lines": [
       {
-        "description": "Dried ginger, 25kg bags",
-        "quantity": "273",
-        "unitPrice": "34.42",
-        "amount": "9396.66"
+        "description": "Dried hibiscus flower, 20kg bags",
+        "quantity": "200",
+        "unitPrice": "41.8",
+        "amount": "8360"
       },
       {
-        "description": "Roasted cocoa beans, 50kg bags",
-        "quantity": "41",
-        "unitPrice": "53.53",
-        "amount": "2194.73"
+        "description": "Cashew kernels W240, 25kg bags",
+        "quantity": "140",
+        "unitPrice": "79.5",
+        "amount": "11130"
       },
       {
-        "description": "Shea butter, 20kg boxes",
-        "quantity": "236",
-        "unitPrice": "57.58",
-        "amount": "13588.88"
+        "description": "Dried ginger, whole, 25kg bags",
+        "quantity": "90",
+        "unitPrice": "33.9",
+        "amount": "3051"
       }
     ]
   },
   "packing-list": {
     "fields": {
-      "packingRef": "PL-2026-2441",
-      "date": "2026-11-25",
-      "consigneeName": "Moore - Romaguera Trading GmbH",
-      "containerNumber": "LVIU4429997",
-      "totalQuantity": "550",
-      "totalNetWeight": "13595",
-      "totalGrossWeight": "13870"
+      "packingRef": "PL-2026-0447",
+      "date": "2026-12-11",
+      "consigneeName": "Ferrante Alimentari S.r.l.",
+      "containerNumber": "ZKCU9153786",
+      "totalQuantity": "430",
+      "totalNetWeight": "9750",
+      "totalGrossWeight": "9965"
     },
     "lines": [
       {
-        "description": "Dried ginger, 25kg bags",
-        "quantity": "273",
-        "netWeight": "6825",
-        "grossWeight": "6961.5"
+        "description": "Dried hibiscus flower, 20kg bags",
+        "quantity": "200",
+        "netWeight": "4000",
+        "grossWeight": "4100"
       },
       {
-        "description": "Roasted cocoa beans, 50kg bags",
-        "quantity": "41",
-        "netWeight": "2050",
-        "grossWeight": "2070.5"
+        "description": "Cashew kernels W240, 25kg bags",
+        "quantity": "140",
+        "netWeight": "3500",
+        "grossWeight": "3570"
       },
       {
-        "description": "Shea butter, 20kg boxes",
-        "quantity": "236",
-        "netWeight": "4720",
-        "grossWeight": "4838"
+        "description": "Dried ginger, whole, 25kg bags",
+        "quantity": "90",
+        "netWeight": "2250",
+        "grossWeight": "2295"
       }
     ]
   },
   "bill-of-lading": {
     "fields": {
-      "blNumber": "GFKN424426198",
-      "date": "2026-11-25",
-      "shipperName": "Klocko - Kilback Exports Ltd",
-      "shipperAddress": "42474 Juwan Freeway, Lagos, Nigeria",
-      "consigneeName": "Moore - Romaguera Trading GmbH",
-      "consigneeAddress": "748 Jones Camp, Antwerp, Belgium",
-      "portOfLoading": "Apapa, Lagos",
-      "portOfDischarge": "Antwerp",
-      "vessel": "MV MEATY DRAFT",
-      "containerNumber": "LVIU4429997",
-      "totalQuantity": "550",
-      "grossWeight": "13870"
+      "blNumber": "NRTL447120790",
+      "date": "2026-12-11",
+      "shipperName": "Lekki Harvest Commodities Ltd",
+      "shipperAddress": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria",
+      "consigneeName": "Ferrante Alimentari S.r.l.",
+      "consigneeAddress": "Via del Porto 44, 16126 Genoa, Italy",
+      "portOfLoading": "Lekki Deep Sea Port, Lagos",
+      "portOfDischarge": "Genoa",
+      "vessel": "MV NORTHERN TIDE",
+      "containerNumber": "ZKCU9153786",
+      "totalQuantity": "430",
+      "grossWeight": "9965"
     },
     "lines": [
       {
-        "description": "Dried ginger, 25kg bags",
-        "quantity": "273",
+        "description": "Dried hibiscus flower, 20kg bags",
+        "quantity": "200",
         "grossWeight": null
       },
       {
-        "description": "Roasted cocoa beans, 50kg bags",
-        "quantity": "41",
+        "description": "Cashew kernels W240, 25kg bags",
+        "quantity": "140",
         "grossWeight": null
       },
       {
-        "description": "Shea butter, 20kg boxes",
-        "quantity": "236",
+        "description": "Dried ginger, whole, 25kg bags",
+        "quantity": "90",
         "grossWeight": null
       }
     ]

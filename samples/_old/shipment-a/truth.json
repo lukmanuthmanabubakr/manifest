@@ -1,0 +1,50 @@
+{
+  "id": "A",
+  "invoiceNumber": "CI-2026-8049",
+  "packingRef": "PL-2026-1441",
+  "blNumber": "ZASZ362966182",
+  "date": "2026-11-06",
+  "seller": {
+    "name": "Upton, Huels and Kerluke Exports Ltd",
+    "address": "1342 Grimes Junctions, Lagos, Nigeria"
+  },
+  "consignee": {
+    "name": "Rowe - Ritchie Trading GmbH",
+    "address": "3753 Meta Mount, Rotterdam, Netherlands"
+  },
+  "portOfLoading": "Apapa, Lagos",
+  "portOfDischarge": "Rotterdam",
+  "vessel": "MV UNLAWFUL DAUGHTER",
+  "containerNumber": "XBLU8686161",
+  "currency": "USD",
+  "lines": [
+    {
+      "description": "Dried ginger, 25kg bags",
+      "qty": 46,
+      "unitPrice": 30.35,
+      "amount": 1396.1,
+      "netKg": 1150,
+      "grossKg": 1173
+    },
+    {
+      "description": "Roasted cocoa beans, 50kg bags",
+      "qty": 132,
+      "unitPrice": 43.35,
+      "amount": 5722.2,
+      "netKg": 6600,
+      "grossKg": 6666
+    },
+    {
+      "description": "Dried hibiscus flower, 25kg bags",
+      "qty": 200,
+      "unitPrice": 38.71,
+      "amount": 7742,
+      "netKg": 5000,
+      "grossKg": 5100
+    }
+  ],
+  "totalAmount": 14860.3,
+  "totalQty": 378,
+  "totalNetKg": 12750,
+  "totalGrossKg": 12939
+}

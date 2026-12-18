@@ -1,0 +1,50 @@
+{
+  "id": "B",
+  "invoiceNumber": "CI-2026-3656",
+  "packingRef": "PL-2026-0301",
+  "blNumber": "IETJ219233086",
+  "date": "2026-11-21",
+  "seller": {
+    "name": "Konopelski - Bauch Exports Ltd",
+    "address": "4913 Elm Street, Lagos, Nigeria"
+  },
+  "consignee": {
+    "name": "Douglas Group Trading GmbH",
+    "address": "888 Schroeder Fields, Hamburg, Germany"
+  },
+  "portOfLoading": "Apapa, Lagos",
+  "portOfDischarge": "Hamburg",
+  "vessel": "MV HIDDEN SAFE",
+  "containerNumber": "VJDU8548898",
+  "currency": "USD",
+  "lines": [
+    {
+      "description": "Cashew nuts, 25kg bags",
+      "qty": 87,
+      "unitPrice": 70.45,
+      "amount": 6129.15,
+      "netKg": 2175,
+      "grossKg": 2218.5
+    },
+    {
+      "description": "Dried ginger, 25kg bags",
+      "qty": 74,
+      "unitPrice": 35.88,
+      "amount": 2655.12,
+      "netKg": 1850,
+      "grossKg": 1887
+    },
+    {
+      "description": "Shea butter, 20kg boxes",
+      "qty": 250,
+      "unitPrice": 57.07,
+      "amount": 14267.5,
+      "netKg": 5000,
+      "grossKg": 5125
+    }
+  ],
+  "totalAmount": 23051.77,
+  "totalQty": 411,
+  "totalNetKg": 9025,
+  "totalGrossKg": 9230.5
+}
