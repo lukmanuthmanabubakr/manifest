@@ -1,30 +1,34 @@
 import { useQuery } from '@tanstack/react-query'
 import { api } from './lib/api'
-
-type Shipment = {
-  id: string
-  reference: string | null
-  status: string
-  documents: number
-  openFindings: number
-}
+import type { Shipment } from './lib/types'
+import { StatusPill } from './components/StatusPill'
 
 export default function App() {
   const { data, isPending, error } = useQuery({
     queryKey: ['shipments'],
     queryFn: () => api<Shipment[]>('/shipments'),
+    refetchInterval: 5000, // keeps statuses fresh while documents are read
   })
 
   return (
     <div className="min-h-screen bg-slate-950 p-10 text-white">
       <h1 className="text-3xl font-semibold">Manifest</h1>
-      {isPending && <p className="mt-4 text-slate-400">Loading...</p>}
-      {error && <p className="mt-4 text-red-400">{error.message}</p>}
-      <ul className="mt-6 space-y-2">
+      <p className="mt-1 text-slate-400">Freight documents, checked and ready for review.</p>
+
+      {isPending && <p className="mt-6 text-slate-400">Loading...</p>}
+      {error && <p className="mt-6 text-red-400">{error.message}</p>}
+
+      <ul className="mt-6 divide-y divide-slate-800 rounded-lg border border-slate-800">
         {data?.map((s) => (
-          <li key={s.id} className="rounded bg-slate-900 p-3">
-            {s.reference ?? 'No reference'} | {s.status} | {s.documents} docs |{' '}
-            {s.openFindings} open findings
+          <li key={s.id} className="flex items-center gap-4 p-4">
+            <span className="w-40 font-medium">{s.reference ?? 'No reference'}</span>
+            <StatusPill shipment={s} />
+            <span className="ml-auto text-sm text-slate-400">{s.documents} documents</span>
+            <span
+              className={`w-28 text-right text-sm ${s.openFindings > 0 ? 'text-orange-300' : 'text-slate-500'}`}
+            >
+              {s.openFindings} {s.openFindings === 1 ? 'finding' : 'findings'}
+            </span>
           </li>
         ))}
       </ul>
