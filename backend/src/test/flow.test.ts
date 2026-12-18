@@ -117,7 +117,7 @@ describe("full review flow", () => {
     const res = await request(app)
       .patch(`/fields/${field.id}`)
       .set(AUTH)
-      .send({ value: "9230.5", reason: "Checked the scan, weight was misread" });
+      .send({ value: "9000", reason: "Checked the scan, weight was misread" });
     expect(res.status).toBe(200);
 
     await waitForRuns(shipmentId, 2);
