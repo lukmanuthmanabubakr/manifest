@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from './lib/api'
 import type { Shipment } from './lib/types'
 import { StatusPill } from './components/StatusPill'
+import { UploadZone } from './components/UploadZone'
 
 export default function App() {
   const { data, isPending, error } = useQuery({
@@ -14,6 +15,8 @@ export default function App() {
     <div className="min-h-screen bg-slate-950 p-10 text-white">
       <h1 className="text-3xl font-semibold">Manifest</h1>
       <p className="mt-1 text-slate-400">Freight documents, checked and ready for review.</p>
+
+      <UploadZone />
 
       {isPending && <p className="mt-6 text-slate-400">Loading...</p>}
       {error && <p className="mt-6 text-red-400">{error.message}</p>}
