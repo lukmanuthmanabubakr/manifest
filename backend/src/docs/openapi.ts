@@ -55,6 +55,11 @@ export const openapi = {
           },
           createdAt: { type: "string", format: "date-time" },
           documents: { type: "integer", example: 3 },
+          processing: {
+            type: "integer",
+            example: 0,
+            description: "Documents still being read",
+          },
           openFindings: { type: "integer", example: 5 },
         },
       },
