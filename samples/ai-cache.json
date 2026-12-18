@@ -1,25 +1,162 @@
 [
   {
-    "fileHash": "5b9b75a19eae5beb7a49531dbc77aa3675e0ef16eebfbabc78ff580070c5931f",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "fileHash": "06005858cd3e171fc8b3286ae328fbf1e85a801ae0a7a3dad0ab736f9fa9aa4b",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
-      "text": "The consignee name 'Doulas Group Trading GmbH' does not match the expected 'Douglas Group Trading GmbH'. This discrepancy can hold up customs clearance. Please confirm the correct spelling and fix the document that is wrong.",
+      "type": "PACKING_LIST",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 245,
-        "promptTokenCount": 197,
+        "totalTokenCount": 664,
+        "promptTokenCount": 649,
         "promptTokensDetails": [
           {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
             "modality": "TEXT",
-            "tokenCount": 197
+            "tokenCount": 117
           }
         ],
-        "candidatesTokenCount": 48
+        "candidatesTokenCount": 15
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "06005858cd3e171fc8b3286ae328fbf1e85a801ae0a7a3dad0ab736f9fa9aa4b",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1615,
+        "promptTokenCount": 825,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 293
+          }
+        ],
+        "candidatesTokenCount": 790
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "200",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "4,000.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried hibiscus flower, 20kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "4,100.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "140",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "3,500.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Cashew kernels W240, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "3,570.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "2,250.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried ginger, whole, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "2,295.00",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-11",
+            "page": 1,
+            "confidence": 1
+          },
+          "packingRef": {
+            "raw": "PL-2026-0447",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Ferrante Alimentari S.r.l.",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "430",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalNetWeight": {
+            "raw": "9,750.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "ZKCU9153786",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalGrossWeight": {
+            "raw": "9,965.00",
+            "page": 1,
+            "confidence": 1
+          }
+        }
       }
     }
   },
   {
-    "fileHash": "5e768415d76161067ead7ccf30bcf677626cd50eefb865e199cf3ac95be621bc",
+    "fileHash": "079a5cda3dc724f344dac7394adeff6594a38961c664470b639c258a5e15fdc2",
     "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
       "type": "COMMERCIAL_INVOICE",
@@ -44,13 +181,13 @@
     }
   },
   {
-    "fileHash": "5e768415d76161067ead7ccf30bcf677626cd50eefb865e199cf3ac95be621bc",
+    "fileHash": "079a5cda3dc724f344dac7394adeff6594a38961c664470b639c258a5e15fdc2",
     "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
     "result": {
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1713,
+        "totalTokenCount": 1777,
         "promptTokenCount": 832,
         "promptTokensDetails": [
           {
@@ -62,73 +199,73 @@
             "tokenCount": 300
           }
         ],
-        "candidatesTokenCount": 881
+        "candidatesTokenCount": 945
       },
       "provider": "gemini",
       "extraction": {
         "lines": [
           {
             "amount": {
-              "raw": "9396.66",
+              "raw": "7,230.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "273",
+              "raw": "100",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "34.42",
+              "raw": "72.30",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried ginger, 25kg bags",
+              "raw": "Cashew kernels W320, 25kg bags",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "amount": {
-              "raw": "2194.73",
+              "raw": "2,534.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "41",
+              "raw": "70",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "53.53",
+              "raw": "36.20",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Roasted cocoa beans, 50kg bags",
+              "raw": "Dried ginger, split, 25kg bags",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "amount": {
-              "raw": "13588.88",
+              "raw": "13,344.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "236",
+              "raw": "240",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "57.58",
+              "raw": "55.60",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Shea butter, 20kg boxes",
+              "raw": "Shea butter, refined, 20kg boxes",
               "page": 1,
               "confidence": 1
             }
@@ -141,32 +278,32 @@
             "confidence": 1
           },
           "sellerName": {
-            "raw": "Klocko - Kilback Exports Ltd",
+            "raw": "Adebisi Naturals Nigeria Ltd",
             "page": 1,
             "confidence": 1
           },
           "invoiceDate": {
-            "raw": "25 Nov 2026",
+            "raw": "2026-12-09",
             "page": 1,
             "confidence": 1
           },
           "totalAmount": {
-            "raw": "25180.27",
+            "raw": "23,358.00",
             "page": 1,
             "confidence": 1
           },
           "consigneeName": {
-            "raw": "Moore - Romaguera Trading GmbH",
+            "raw": "Van der Meer Import B.V.",
             "page": 1,
             "confidence": 1
           },
           "invoiceNumber": {
-            "raw": "CI-2026-7314",
+            "raw": "CI-2026-4177",
             "page": 1,
             "confidence": 1
           },
           "sellerAddress": {
-            "raw": "42474 Juwan Freeway, Lagos, Nigeria",
+            "raw": "27 Creek Road, Apapa, Lagos, Nigeria",
             "page": 1,
             "confidence": 1
           },
@@ -176,12 +313,718 @@
             "confidence": 0
           },
           "containerNumber": {
-            "raw": "LVIU4429997",
+            "raw": "FBLU7302643",
             "page": 1,
             "confidence": 1
           },
           "consigneeAddress": {
-            "raw": "748 Jones Camp, Antwerp, Belgium",
+            "raw": "Keilestraat 40, 3029 BP Rotterdam, Netherlands",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "290912006a0459f84ac8a19e294e43693cc1e2801e3c7d2ce6525851f0698be9",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "BILL_OF_LADING",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 669,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 20
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "290912006a0459f84ac8a19e294e43693cc1e2801e3c7d2ce6525851f0698be9",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1689,
+        "promptTokenCount": 839,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 307
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 850
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Cashew kernels W320, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          },
+          {
+            "quantity": {
+              "raw": "70",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried ginger, split, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          },
+          {
+            "quantity": {
+              "raw": "240",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Shea butter, refined, 20kg boxes",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-09",
+            "page": 1,
+            "confidence": 1
+          },
+          "vessel": {
+            "raw": "MV CORAL HARBOUR",
+            "page": 1,
+            "confidence": 1
+          },
+          "blNumber": {
+            "raw": "NRTL447120642",
+            "page": 1,
+            "confidence": 1
+          },
+          "grossWeight": {
+            "raw": "9,347.50 KG",
+            "page": 1,
+            "confidence": 1
+          },
+          "shipperName": {
+            "raw": "Adebisi Naturals Nigeria Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Van der Mer Import B.V.",
+            "page": 1,
+            "confidence": 1
+          },
+          "portOfLoading": {
+            "raw": "Tin Can Island, Lagos",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "400",
+            "page": 1,
+            "confidence": 1
+          },
+          "shipperAddress": {
+            "raw": "27 Creek Road, Apapa, Lagos, Nigeria",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "FBLU7302644",
+            "page": 1,
+            "confidence": 1
+          },
+          "portOfDischarge": {
+            "raw": "Rotterdam",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeAddress": {
+            "raw": "Keilestraat 40, 3029 BP Rotterdam, Netherlands",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "2f78489038b71b888e55566efaeb03d8bf5df21ba66d2d92658a3bfaa232ebc7",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "PACKING_LIST",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 664,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 15
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "2f78489038b71b888e55566efaeb03d8bf5df21ba66d2d92658a3bfaa232ebc7",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1614,
+        "promptTokenCount": 825,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 293
+          }
+        ],
+        "candidatesTokenCount": 789
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "2,250.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Cashew kernels W320, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "2,295.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "70",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "1,750.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried ginger, split, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "1,785.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "240",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "4,800.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Shea butter, refined, 20kg boxes",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "4,920.00",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-09",
+            "page": 1,
+            "confidence": 1
+          },
+          "packingRef": {
+            "raw": "PL-2026-0431",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Van der Meer Import B.V.",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "400",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalNetWeight": {
+            "raw": "8,800.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "FBLU7302643",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalGrossWeight": {
+            "raw": "9,000.00",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "3fae6b0aecaf7430e2dac34d1d2cc80849cb4392da3fe10100bbfddd365adfe1",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "Container number FBLU7302644 fails the check digit test and should end in 3. This is usually a typing mistake, and the container cannot be tracked or released until it is corrected. Please check the container number against the physical equipment or source documents.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 273,
+        "promptTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 211
+          }
+        ],
+        "candidatesTokenCount": 62
+      }
+    }
+  },
+  {
+    "fileHash": "5b9b75a19eae5beb7a49531dbc77aa3675e0ef16eebfbabc78ff580070c5931f",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The consignee name 'Doulas Group Trading GmbH' does not match the expected 'Douglas Group Trading GmbH'. This discrepancy can hold up customs clearance. Please confirm the correct spelling and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 245,
+        "promptTokenCount": 197,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 197
+          }
+        ],
+        "candidatesTokenCount": 48
+      }
+    }
+  },
+  {
+    "fileHash": "5e597882fd57f20b7da554dbce76383eaf1a5ff6f0f63abd5991c17408fa41fb",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The consignee name 'Van der Mer Import B.V.' does not match 'Van der Meer Import B.V.'. A misspelt consignee name can hold up customs clearance. Confirm the correct spelling and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 264,
+        "promptTokenCount": 210,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 210
+          }
+        ],
+        "candidatesTokenCount": 54
+      }
+    }
+  },
+  {
+    "fileHash": "60124b98ac2479af9909b138739a6a7f48fc4aff36fcbe1a8af0e861fd0ed58e",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "COMMERCIAL_INVOICE",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 670,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          }
+        ],
+        "candidatesTokenCount": 21
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "60124b98ac2479af9909b138739a6a7f48fc4aff36fcbe1a8af0e861fd0ed58e",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1460,
+        "promptTokenCount": 832,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 300
+          }
+        ],
+        "candidatesTokenCount": 628
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "amount": {
+              "raw": "8,360.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "200",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "41.80",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried hibiscus flower, 20kg bags",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "amount": {
+              "raw": "11,130.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "140",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "79.50",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Cashew kernels W240, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "amount": {
+              "raw": "3,051.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "33.90",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried ginger, whole, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "currency": {
+            "raw": "USD",
+            "page": 1,
+            "confidence": 1
+          },
+          "sellerName": {
+            "raw": "Lekki Harvest Commodities Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "invoiceDate": {
+            "raw": "2026-12-11",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalAmount": {
+            "raw": "22,541.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Ferrante Alimentari S.r.l.",
+            "page": 1,
+            "confidence": 1
+          },
+          "invoiceNumber": {
+            "raw": "CI-2026-4215",
+            "page": 1,
+            "confidence": 1
+          },
+          "sellerAddress": {
+            "raw": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": null,
+            "page": 1,
+            "confidence": 0
+          },
+          "containerNumber": {
+            "raw": "ZKCU9153786",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeAddress": {
+            "raw": "Via del Porto 44, 16126 Genoa, Italy",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "60ebe99699fc84bb20062f4e82bd291db4de65a267e6779d45e0332c1a985bf7",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "PACKING_LIST",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 670,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 21
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "60ebe99699fc84bb20062f4e82bd291db4de65a267e6779d45e0332c1a985bf7",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1618,
+        "promptTokenCount": 825,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 293
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 793
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "160",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "4,000.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Sesame seeds, hulled, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "4,080.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "120",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "2,400.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried hibiscus flower, 20kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "2,460.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "110",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "5,500.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Cocoa beans, grade 1, 50kg jute bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "5,555.00",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-04",
+            "page": 1,
+            "confidence": 1
+          },
+          "packingRef": {
+            "raw": "PL-2026-0418",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Nordhafen Foods GmbH",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "390",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalNetWeight": {
+            "raw": "11,900.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "QTRU4829155",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalGrossWeight": {
+            "raw": "12,095.00",
             "page": 1,
             "confidence": 1
           }
@@ -209,641 +1052,7 @@
     }
   },
   {
-    "fileHash": "7784bf0010ab0c52b9765428bf7acad329152c0ac476d3709b80569f9c43bbd7",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "BILL_OF_LADING",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 673,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 24
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "7784bf0010ab0c52b9765428bf7acad329152c0ac476d3709b80569f9c43bbd7",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1683,
-        "promptTokenCount": 839,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 307
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 844
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "46 packages",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          },
-          {
-            "quantity": {
-              "raw": "132 packages",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Roasted cocoa beans, 50kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          },
-          {
-            "quantity": {
-              "raw": "200 packages",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried hibiscus flower, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-11-06",
-            "page": 1,
-            "confidence": 1
-          },
-          "vessel": {
-            "raw": "MV UNLAWFUL DAUGHTER",
-            "page": 1,
-            "confidence": 1
-          },
-          "blNumber": {
-            "raw": "ZASZ362966182",
-            "page": 1,
-            "confidence": 1
-          },
-          "grossWeight": {
-            "raw": "12,939 kg",
-            "page": 1,
-            "confidence": 1
-          },
-          "shipperName": {
-            "raw": "Upton, Huels and Kerluke Exports Ltd",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Rowe - Ritchie Trading GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "portOfLoading": {
-            "raw": "Apapa, Lagos",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "378",
-            "page": 1,
-            "confidence": 1
-          },
-          "shipperAddress": {
-            "raw": "1342 Grimes Junctions, Lagos, Nigeria",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "XBLU8686161",
-            "page": 1,
-            "confidence": 1
-          },
-          "portOfDischarge": {
-            "raw": "Rotterdam",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeAddress": {
-            "raw": "3753 Meta Mount, Rotterdam, Netherlands",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "8d38ad65a01a1e9d769fd9855e48c94b4635f3d7d58fc7f3094c26fe33977e24",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "PACKING_LIST",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 664,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 15
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "8d38ad65a01a1e9d769fd9855e48c94b4635f3d7d58fc7f3094c26fe33977e24",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1590,
-        "promptTokenCount": 825,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 293
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 765
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "87",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "2,175 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cashew nuts, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "2,218.5 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "74",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "1,850 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "1,887 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "250",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "5,000 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Shea butter, 20kg boxes",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "5,125 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-11-21",
-            "page": 1,
-            "confidence": 1
-          },
-          "packingRef": {
-            "raw": "PL-2026-0301",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Douglas Group Trading GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "411",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalNetWeight": {
-            "raw": "9,025 kg",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "VJDU8548898",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalGrossWeight": {
-            "raw": "9,230.5 kg",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "b077728c88797e06dcec65eb954d803cf3e7619c6492778f3b620685e308c8c0",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "PACKING_LIST",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 664,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 15
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "b077728c88797e06dcec65eb954d803cf3e7619c6492778f3b620685e308c8c0",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1589,
-        "promptTokenCount": 825,
-        "promptTokensDetails": [
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 293
-          }
-        ],
-        "candidatesTokenCount": 764
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "273",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "6825 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "6961.5 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "41",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "2050 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Roasted cocoa beans, 50kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "2070.5 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "236",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "4720 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Shea butter, 20kg boxes",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "4838 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-11-25",
-            "page": 1,
-            "confidence": 1
-          },
-          "packingRef": {
-            "raw": "PL-2026-2441",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Moore - Romaguera Trading GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "550",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalNetWeight": {
-            "raw": "13595 kg",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "LVIU4429997",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalGrossWeight": {
-            "raw": "13870 kg",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "b52e7772cdf9cc97ab10a7d315fa663eb547eeda565825426fa357627639f8c8",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "PACKING_LIST",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 664,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          }
-        ],
-        "candidatesTokenCount": 15
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "b52e7772cdf9cc97ab10a7d315fa663eb547eeda565825426fa357627639f8c8",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1593,
-        "promptTokenCount": 825,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 293
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 768
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "46",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "1,150 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "1,173 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "132",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "6,600 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Roasted cocoa beans, 50kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "6,666 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "200",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "5,000 kg",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried hibiscus flower, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "5,100 kg",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-11-06",
-            "page": 1,
-            "confidence": 1
-          },
-          "packingRef": {
-            "raw": "PL-2026-1441",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Rowe - Ritchie Trading GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "378",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalNetWeight": {
-            "raw": "12,750 kg",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "XBLU8686161",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalGrossWeight": {
-            "raw": "12,939 kg",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "b568c1c95c5779ec05821ade71368b69dbc13a126a2c8f903156b481211328d4",
+    "fileHash": "65442570647c406798dbb9c6855a8190bfb5746e173348ac4a521f1072523c11",
     "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
       "type": "COMMERCIAL_INVOICE",
@@ -853,12 +1062,12 @@
         "promptTokenCount": 649,
         "promptTokensDetails": [
           {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
             "modality": "IMAGE",
             "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
           }
         ],
         "candidatesTokenCount": 15
@@ -868,13 +1077,13 @@
     }
   },
   {
-    "fileHash": "b568c1c95c5779ec05821ade71368b69dbc13a126a2c8f903156b481211328d4",
+    "fileHash": "65442570647c406798dbb9c6855a8190bfb5746e173348ac4a521f1072523c11",
     "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
     "result": {
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1723,
+        "totalTokenCount": 1734,
         "promptTokenCount": 832,
         "promptTokensDetails": [
           {
@@ -886,73 +1095,73 @@
             "tokenCount": 532
           }
         ],
-        "candidatesTokenCount": 891
+        "candidatesTokenCount": 902
       },
       "provider": "gemini",
       "extraction": {
         "lines": [
           {
             "amount": {
-              "raw": "1,396.10",
+              "raw": "9,424.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "46",
+              "raw": "160",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "30.35",
+              "raw": "58.90",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried ginger, 25kg bags",
+              "raw": "Sesame seeds, hulled, 25kg bags",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "amount": {
-              "raw": "5,722.20",
+              "raw": "5,100.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "132",
+              "raw": "120",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "43.35",
+              "raw": "42.50",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Roasted cocoa beans, 50kg bags",
+              "raw": "Dried hibiscus flower, 20kg bags",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "amount": {
-              "raw": "7,742.00",
+              "raw": "13,024.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "200",
+              "raw": "110",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "38.71",
+              "raw": "118.40",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried hibiscus flower, 25kg bags",
+              "raw": "Cocoa beans, grade 1, 50kg jute bags",
               "page": 1,
               "confidence": 1
             }
@@ -965,32 +1174,32 @@
             "confidence": 1
           },
           "sellerName": {
-            "raw": "Upton, Huels and Kerluke Exports Ltd",
+            "raw": "Oyelaran Agro Exports Ltd",
             "page": 1,
             "confidence": 1
           },
           "invoiceDate": {
-            "raw": "2026-11-06",
+            "raw": "2026-12-04",
             "page": 1,
             "confidence": 1
           },
           "totalAmount": {
-            "raw": "USD 14,860.30",
+            "raw": "27,548.00",
             "page": 1,
             "confidence": 1
           },
           "consigneeName": {
-            "raw": "Rowe - Ritchie Trading GmbH",
+            "raw": "Nordhafen Foods GmbH",
             "page": 1,
             "confidence": 1
           },
           "invoiceNumber": {
-            "raw": "CI-2026-8049",
+            "raw": "CI-2026-4102",
             "page": 1,
             "confidence": 1
           },
           "sellerAddress": {
-            "raw": "1342 Grimes Junctions, Lagos, Nigeria",
+            "raw": "12 Marina Road, Apapa, Lagos, Nigeria",
             "page": 1,
             "confidence": 1
           },
@@ -1000,12 +1209,12 @@
             "confidence": 0
           },
           "containerNumber": {
-            "raw": "XBLU8686161",
+            "raw": "QTRU4829155",
             "page": 1,
             "confidence": 1
           },
           "consigneeAddress": {
-            "raw": "3753 Meta Mount, Rotterdam, Netherlands",
+            "raw": "Am Kaiserkai 28, 20457 Hamburg, Germany",
             "page": 1,
             "confidence": 1
           }
@@ -1014,7 +1223,211 @@
     }
   },
   {
-    "fileHash": "c65573dbeabf019896e45ab05fc0ded391a006c47d2340a6cb6866115a9aa574",
+    "fileHash": "8f013afb92321513a525f12eaaebe42693b76cc831208393f156304cdfeeb6bc",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "BILL_OF_LADING",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 667,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 18
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "8f013afb92321513a525f12eaaebe42693b76cc831208393f156304cdfeeb6bc",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1426,
+        "promptTokenCount": 839,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 307
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 587
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "160",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Sesame seeds, hulled, 25kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          },
+          {
+            "quantity": {
+              "raw": "120",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Dried hibiscus flower, 20kg bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          },
+          {
+            "quantity": {
+              "raw": "110",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Cocoa beans, grade 1, 50kg jute bags",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-04",
+            "page": 1,
+            "confidence": 1
+          },
+          "vessel": {
+            "raw": "MV ATLANTIC CREST",
+            "page": 1,
+            "confidence": 1
+          },
+          "blNumber": {
+            "raw": "NRTL447120518",
+            "page": 1,
+            "confidence": 1
+          },
+          "grossWeight": {
+            "raw": "12,095.00 KG",
+            "page": 1,
+            "confidence": 1
+          },
+          "shipperName": {
+            "raw": "Oyelaran Agro Exports Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Nordhafen Foods GmbH",
+            "page": 1,
+            "confidence": 1
+          },
+          "portOfLoading": {
+            "raw": "Apapa, Lagos",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "390",
+            "page": 1,
+            "confidence": 1
+          },
+          "shipperAddress": {
+            "raw": "12 Marina Road, Apapa, Lagos, Nigeria",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "QTRU4829155",
+            "page": 1,
+            "confidence": 1
+          },
+          "portOfDischarge": {
+            "raw": "Hamburg",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeAddress": {
+            "raw": "Am Kaiserkai 28, 20457 Hamburg, Germany",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "aa8749183f94b55e9648b0199c593965325cf4c2cb52b319d27db1c16dafa849",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The invoice states 100 bags of Cashew kernels W320, 25kg bags, while the packing list shows 90. Duties and delivery checks depend on the quantity, so please confirm the true count before the goods ship.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 253,
+        "promptTokenCount": 196,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 196
+          }
+        ],
+        "candidatesTokenCount": 57
+      }
+    }
+  },
+  {
+    "fileHash": "ad8c939cd67a0f7addfd55b471100e1c89d16fcc05dbf7e3f9689b19a148551d",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The invoice total of 23358.00 does not equal the sum of its lines, which is 23108.00. This 250.00 difference matters because customs duties and payment are based on the invoice total, which must equal the sum of its lines. Please ask the seller for a corrected invoice.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 299,
+        "promptTokenCount": 220,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 220
+          }
+        ],
+        "candidatesTokenCount": 79
+      }
+    }
+  },
+  {
+    "fileHash": "af3ad42962ffe11361aeb9ae2581b7449f192e3eb28315fa5dfd35c66cecd38d",
     "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
       "type": "BILL_OF_LADING",
@@ -1039,37 +1452,37 @@
     }
   },
   {
-    "fileHash": "c65573dbeabf019896e45ab05fc0ded391a006c47d2340a6cb6866115a9aa574",
+    "fileHash": "af3ad42962ffe11361aeb9ae2581b7449f192e3eb28315fa5dfd35c66cecd38d",
     "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
     "result": {
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1675,
+        "totalTokenCount": 1468,
         "promptTokenCount": 839,
         "promptTokensDetails": [
           {
-            "modality": "TEXT",
-            "tokenCount": 307
-          },
-          {
             "modality": "IMAGE",
             "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 307
           }
         ],
-        "candidatesTokenCount": 836
+        "candidatesTokenCount": 629
       },
       "provider": "gemini",
       "extraction": {
         "lines": [
           {
             "quantity": {
-              "raw": "273 packages",
+              "raw": "200",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried ginger, 25kg bags",
+              "raw": "Dried hibiscus flower, 20kg bags",
               "page": 1,
               "confidence": 1
             },
@@ -1081,12 +1494,12 @@
           },
           {
             "quantity": {
-              "raw": "41 packages",
+              "raw": "140",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Roasted cocoa beans, 50kg bags",
+              "raw": "Cashew kernels W240, 25kg bags",
               "page": 1,
               "confidence": 1
             },
@@ -1098,12 +1511,12 @@
           },
           {
             "quantity": {
-              "raw": "236 packages",
+              "raw": "90",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Shea butter, 20kg boxes",
+              "raw": "Dried ginger, whole, 25kg bags",
               "page": 1,
               "confidence": 1
             },
@@ -1116,66 +1529,85 @@
         ],
         "fields": {
           "date": {
-            "raw": "25 November 2026",
+            "raw": "2026-12-11",
             "page": 1,
             "confidence": 1
           },
           "vessel": {
-            "raw": "MV MEATY DRAFT",
+            "raw": "MV NORTHERN TIDE",
             "page": 1,
             "confidence": 1
           },
           "blNumber": {
-            "raw": "GFKN424426198",
+            "raw": "NRTL447120790",
             "page": 1,
             "confidence": 1
           },
           "grossWeight": {
-            "raw": "30,578 lb",
+            "raw": "9,965.00 KG",
             "page": 1,
             "confidence": 1
           },
           "shipperName": {
-            "raw": "Klocko - Kilback Exports Ltd",
+            "raw": "Lekki Harvest Commodities Ltd",
             "page": 1,
             "confidence": 1
           },
           "consigneeName": {
-            "raw": "Moore - Romaguera Trading GmbH",
+            "raw": "Ferrante Alimentari S.r.l.",
             "page": 1,
             "confidence": 1
           },
           "portOfLoading": {
-            "raw": "Apapa, Lagos",
+            "raw": "Lekki Deep Sea Port, Lagos",
             "page": 1,
             "confidence": 1
           },
           "totalQuantity": {
-            "raw": "550",
+            "raw": "430",
             "page": 1,
             "confidence": 1
           },
           "shipperAddress": {
-            "raw": "42474 Juwan Freeway, Lagos, Nigeria",
+            "raw": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria",
             "page": 1,
             "confidence": 1
           },
           "containerNumber": {
-            "raw": "LVIU4429997",
+            "raw": "ZKCU9153786",
             "page": 1,
             "confidence": 1
           },
           "portOfDischarge": {
-            "raw": "Antwerp",
+            "raw": "Genoa",
             "page": 1,
             "confidence": 1
           },
           "consigneeAddress": {
-            "raw": "748 Jones Camp, Antwerp, Belgium",
+            "raw": "Via del Porto 44, 16126 Genoa, Italy",
             "page": 1,
             "confidence": 1
           }
         }
+      }
+    }
+  },
+  {
+    "fileHash": "c651d7facd83adb13627964cd4231bd3a768e5a53787c9975cdb5fa5041ec3ba",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The gross weight on the packing list (9000 kg) differs by 3.9% from the bill of lading (9347.5 kg). Carriers and customs rely on the declared weight, so confirm the correct figure and fix the incorrect document.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 262,
+        "promptTokenCount": 202,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 202
+          }
+        ],
+        "candidatesTokenCount": 60
       }
     }
   },
@@ -1233,343 +1665,6 @@
           }
         ],
         "candidatesTokenCount": 67
-      }
-    }
-  },
-  {
-    "fileHash": "e8ac8b458d16999bfa0a4d3363e223f65752f4353f3785c66f82fbf8ba12b213",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "BILL_OF_LADING",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 667,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 18
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "e8ac8b458d16999bfa0a4d3363e223f65752f4353f3785c66f82fbf8ba12b213",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1671,
-        "promptTokenCount": 839,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 307
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 832
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "87 packages",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cashew nuts, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          },
-          {
-            "quantity": {
-              "raw": "74 packages",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          },
-          {
-            "quantity": {
-              "raw": "250 packages",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Shea butter, 20kg boxes",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-11-21",
-            "page": 1,
-            "confidence": 1
-          },
-          "vessel": {
-            "raw": "MV HIDDEN SAFE",
-            "page": 1,
-            "confidence": 1
-          },
-          "blNumber": {
-            "raw": "IETJ219233086",
-            "page": 1,
-            "confidence": 1
-          },
-          "grossWeight": {
-            "raw": "9,599.72 kg",
-            "page": 1,
-            "confidence": 1
-          },
-          "shipperName": {
-            "raw": "Konopelski - Bauch Exports Ltd",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Doulas Group Trading GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "portOfLoading": {
-            "raw": "Apapa, Lagos",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "411",
-            "page": 1,
-            "confidence": 1
-          },
-          "shipperAddress": {
-            "raw": "4913 Elm Street, Lagos, Nigeria",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "VJDU8548899",
-            "page": 1,
-            "confidence": 1
-          },
-          "portOfDischarge": {
-            "raw": "Hamburg",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeAddress": {
-            "raw": "888 Schroeder Fields, Hamburg, Germany",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "ed3a65bba5731c0b01206d5aec3384fa8b8c4d50a7c4c00df8362f889259f91d",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "COMMERCIAL_INVOICE",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 664,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          }
-        ],
-        "candidatesTokenCount": 15
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "ed3a65bba5731c0b01206d5aec3384fa8b8c4d50a7c4c00df8362f889259f91d",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1712,
-        "promptTokenCount": 832,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 300
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 880
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "amount": {
-              "raw": "6,833.65",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "97",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "70.45",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cashew nuts, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "amount": {
-              "raw": "2,655.12",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "74",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "35.88",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "amount": {
-              "raw": "14,267.50",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "250",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "57.07",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Shea butter, 20kg boxes",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "currency": {
-            "raw": "USD",
-            "page": 1,
-            "confidence": 1
-          },
-          "sellerName": {
-            "raw": "Konopelski - Bauch Exports Ltd",
-            "page": 1,
-            "confidence": 1
-          },
-          "invoiceDate": {
-            "raw": "2026-11-21",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalAmount": {
-            "raw": "24,006.27",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Douglas Group Trading GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "invoiceNumber": {
-            "raw": "CI-2026-3656",
-            "page": 1,
-            "confidence": 1
-          },
-          "sellerAddress": {
-            "raw": "4913 Elm Street, Lagos, Nigeria",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": null,
-            "page": 1,
-            "confidence": 0
-          },
-          "containerNumber": {
-            "raw": "VJDU8548898",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeAddress": {
-            "raw": "888 Schroeder Fields, Hamburg, Germany",
-            "page": 1,
-            "confidence": 1
-          }
-        }
       }
     }
   }

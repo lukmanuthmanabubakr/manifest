@@ -1,3 +1,4 @@
+import "./withKey.js";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { env } from "../config/env.js";
