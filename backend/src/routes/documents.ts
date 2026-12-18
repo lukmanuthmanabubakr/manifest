@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { getDocumentFile } from "../services/documentFile.js";
 import { upload } from "../middleware/upload.js";
 import {
   getDocument,
@@ -105,6 +106,21 @@ documentsRouter.patch("/:id/shipment", async (req, res, next) => {
   }
 });
 
+documentsRouter.get("/:id/file", async (req, res, next) => {
+  try {
+    const { id } = idSchema.parse(req.params);
+    const file = await getDocumentFile(id);
+    res.setHeader("Content-Type", file.mimeType);
+    // inline means show it in the browser instead of downloading
+    res.setHeader(
+      "Content-Disposition",
+      `inline; filename="${file.filename.replace(/"/g, "")}"`,
+    );
+    res.send(Buffer.from(file.content));
+  } catch (err) {
+    next(err);
+  }
+});
 
 documentsRouter.post("/:id/retry", async (req, res, next) => {
   try {
