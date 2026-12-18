@@ -1,6 +1,9 @@
 import { prisma } from "../lib/prisma.js";
 import { AppError } from "../lib/errors.js";
 
+// Documents in these states are still being read.
+const BUSY = ["UPLOADED", "QUEUED", "PROCESSING"];
+
 export async function listShipments(demoOnly = false) {
   const rows = await prisma.shipment.findMany({
     orderBy: { createdAt: "desc" },
@@ -11,17 +14,16 @@ export async function listShipments(demoOnly = false) {
       reference: true,
       status: true,
       createdAt: true,
+      documents: { select: { status: true } },
       _count: {
-        select: {
-          documents: true,
-          discrepancies: { where: { status: "OPEN" } },
-        },
+        select: { discrepancies: { where: { status: "OPEN" } } },
       },
     },
   });
-  return rows.map(({ _count, ...shipment }) => ({
+  return rows.map(({ documents, _count, ...shipment }) => ({
     ...shipment,
-    documents: _count.documents,
+    documents: documents.length,
+    processing: documents.filter((d) => BUSY.includes(d.status)).length,
     openFindings: _count.discrepancies,
   }));
 }
@@ -61,6 +63,7 @@ export async function getShipment(id: string) {
       },
     },
   });
-  if (!shipment) throw new AppError(404, "SHIPMENT_NOT_FOUND", "Shipment not found");
+  if (!shipment)
+    throw new AppError(404, "SHIPMENT_NOT_FOUND", "Shipment not found");
   return shipment;
 }
