@@ -7,3 +7,37 @@ export type Shipment = {
   processing: number
   openFindings: number
 }
+
+export type Field = {
+  id: string
+  name: string
+  value: string | null
+  confidence: number | null
+}
+
+export type DocumentDetail = {
+  id: string
+  filename: string
+  type: string
+  status: string
+  fields: Field[]
+}
+
+export type Finding = {
+  id: string
+  type: string
+  severity: string
+  status: string
+  expected: string | null
+  found: string | null
+  explanation: string | null
+}
+
+export type ShipmentDetail = {
+  id: string
+  reference: string | null
+  status: Shipment['status']
+  createdAt: string
+  documents: DocumentDetail[]
+  discrepancies: Finding[]
+}
