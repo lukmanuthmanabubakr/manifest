@@ -6,6 +6,7 @@ export type Shipment = {
   documents: number
   processing: number
   openFindings: number
+  containerNumber?: string | null
 }
 
 export type Field = {

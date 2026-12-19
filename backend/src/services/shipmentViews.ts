@@ -14,7 +14,15 @@ export async function listShipments(demoOnly = false) {
       reference: true,
       status: true,
       createdAt: true,
-      documents: { select: { status: true } },
+      documents: {
+        select: {
+          status: true,
+          fields: {
+            where: { name: "containerNumber" },
+            select: { value: true },
+          },
+        },
+      },
       _count: {
         select: { discrepancies: { where: { status: "OPEN" } } },
       },
@@ -22,6 +30,9 @@ export async function listShipments(demoOnly = false) {
   });
   return rows.map(({ documents, _count, ...shipment }) => ({
     ...shipment,
+    // First container number any of the papers gave us.
+    containerNumber:
+      documents.flatMap((d) => d.fields).find((f) => f.value)?.value ?? null,
     documents: documents.length,
     processing: documents.filter((d) => BUSY.includes(d.status)).length,
     openFindings: _count.discrepancies,
