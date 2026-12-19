@@ -111,7 +111,7 @@ export default function ShipmentPage() {
             </div>
           ))}
         </div>
-        <div className="max-h-[75vh] overflow-y-auto pr-2">
+        <div>
           {doc && <FieldsPanel key={doc.id} fields={doc.fields} currency={currency} />}
         </div>
       </div>

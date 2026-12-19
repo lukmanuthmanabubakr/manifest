@@ -38,7 +38,7 @@ export function FieldsPanel({ fields, currency }: { fields: Field[]; currency?: 
       {lines.length > 0 && (
         <>
           <h3 className="mb-2 mt-6 text-sm font-medium text-slate-300">Items</h3>
-          <div className="overflow-x-auto rounded-lg border border-slate-800">
+          <div className="overflow-hidden rounded-lg border border-slate-800">
             <table className="w-full text-sm">
               <thead className="bg-slate-900 text-left text-xs text-slate-400">
                 <tr>

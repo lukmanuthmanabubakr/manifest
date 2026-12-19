@@ -44,7 +44,7 @@ export function DocumentViewer({ id }: { id: string }) {
   }
   return (
     <iframe
-      src={file.url}
+      src={`${file.url}#toolbar=0&navpanes=0&view=FitH`}
       title="Document"
       className="h-full w-full rounded-lg border border-slate-800 bg-white"
     />
