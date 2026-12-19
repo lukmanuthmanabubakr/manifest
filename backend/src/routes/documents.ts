@@ -11,6 +11,7 @@ import { AppError } from "../lib/errors.js";
 import { assignShipment } from "../services/assignment.js";
 import { enqueueValidationIfReady } from "../services/validation.js";
 import { retryExtraction } from "../services/retry.js";
+import { correctType, CHOOSABLE_TYPES } from "../services/typeCorrection.js";
 import { reviewerOf } from "../lib/reviewer.js";
 import { verifyFile } from "../middleware/verifyFile.js";
 import { cleanFileName } from "../lib/fileName.js";
@@ -129,6 +130,18 @@ documentsRouter.post("/:id/retry", async (req, res, next) => {
       .object({ reason: z.string().trim().min(3).max(500) })
       .parse(req.body ?? {});
     res.status(202).json(await retryExtraction(id, reason, reviewerOf(req)));
+  } catch (err) {
+    next(err);
+  }
+});
+
+documentsRouter.patch("/:id/type", async (req, res, next) => {
+  try {
+    const { id } = idSchema.parse(req.params);
+    const { type } = z
+      .object({ type: z.enum(CHOOSABLE_TYPES) })
+      .parse(req.body ?? {});
+    res.status(202).json(await correctType(id, type, reviewerOf(req)));
   } catch (err) {
     next(err);
   }

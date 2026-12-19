@@ -5,6 +5,8 @@ export const EXTRACTION_QUEUE = 'extraction';
 
 export interface ExtractionJob {
   documentId: string;
+  // Set when a person chose the type, so the AI does not guess it again.
+  forceType?: 'COMMERCIAL_INVOICE' | 'PACKING_LIST' | 'BILL_OF_LADING';
 }
 
 export const extractionQueue = new Queue<ExtractionJob>(EXTRACTION_QUEUE, {

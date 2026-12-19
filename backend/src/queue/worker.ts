@@ -17,7 +17,7 @@ const ACTOR = "system:worker";
 export const extractionWorker = new Worker<ExtractionJob>(
   EXTRACTION_QUEUE,
   async (job) => {
-    const { documentId } = job.data;
+    const { documentId, forceType } = job.data;
     const log = documentLogger(documentId);
 
     const document = await prisma.document.findUniqueOrThrow({
@@ -43,7 +43,10 @@ export const extractionWorker = new Worker<ExtractionJob>(
       cacheKey("classify"),
       () => classifyDocument(file),
     );
-    const result = classified.result;
+    // A person's choice beats the AI's guess.
+    const result = forceType
+      ? { ...classified.result, type: forceType, confidence: 1, flagged: false }
+      : classified.result;
     const classification = {
       type: result.type,
       typeConfidence: result.confidence,
