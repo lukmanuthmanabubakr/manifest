@@ -6,6 +6,7 @@ import type { Shipment, ShipmentDetail } from '../lib/types'
 import { StatusPill } from '../components/StatusPill'
 import { DocumentViewer } from '../components/DocumentViewer'
 import { FieldsPanel } from '../components/FieldsPanel'
+import { DocumentControls } from '../components/DocumentControls'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -58,9 +59,8 @@ export default function ShipmentPage() {
         {data.discrepancies.map((f) => (
           <li
             key={f.id}
-            className={`rounded-lg border border-l-4 border-slate-800 p-3 ${
-              f.severity === 'HIGH' ? 'border-l-red-500' : 'border-l-amber-500'
-            }`}
+            className={`rounded-lg border border-l-4 border-slate-800 p-3 ${f.severity === 'HIGH' ? 'border-l-red-500' : 'border-l-amber-500'
+              }`}
           >
             <div className="flex items-center gap-3">
               <span className="font-medium">{nice(f.type)}</span>
@@ -87,25 +87,32 @@ export default function ShipmentPage() {
             key={d.id}
             type="button"
             onClick={() => setPicked(d.id)}
-            className={`rounded-lg px-4 py-1.5 text-sm transition-colors duration-200 ${
-              d.id === doc?.id
+            className={`rounded-lg px-4 py-1.5 text-sm transition-colors duration-200 ${d.id === doc?.id
                 ? 'bg-slate-700 text-white shadow'
                 : 'text-slate-400 hover:text-white'
-            }`}
+              }`}
           >
             {nice(d.type)}
           </button>
         ))}
       </div>
 
+      {doc && (
+        <DocumentControls
+          key={doc.id}
+          documentId={doc.id}
+          type={doc.type}
+          shipmentId={data.id}
+        />
+      )}
+
       <div className="mt-4 grid gap-6 lg:grid-cols-2">
         <div className="relative h-[75vh]">
           {data.documents.map((d) => (
             <div
               key={d.id}
-              className={`absolute inset-0 transition-opacity duration-200 ${
-                d.id === doc?.id ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
-              }`}
+              className={`absolute inset-0 transition-opacity duration-200 ${d.id === doc?.id ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
+                }`}
             >
               <DocumentViewer id={d.id} />
             </div>
