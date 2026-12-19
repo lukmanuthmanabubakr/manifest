@@ -4,6 +4,8 @@ import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import type { Shipment, ShipmentDetail } from '../lib/types'
 import { StatusPill } from '../components/StatusPill'
+import { DocumentViewer } from '../components/DocumentViewer'
+import { FieldsPanel } from '../components/FieldsPanel'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -22,7 +24,6 @@ export default function ShipmentPage() {
   if (isPending || !data) return <p className="text-slate-400">Loading...</p>
 
   const open = data.discrepancies.filter((d) => d.status === 'OPEN')
-  // The pill reads the same counts the list uses.
   const summary: Shipment = {
     id: data.id,
     reference: data.reference,
@@ -33,33 +34,37 @@ export default function ShipmentPage() {
     openFindings: open.length,
   }
   const doc = data.documents.find((d) => d.id === picked) ?? data.documents[0]
+  const currency = doc?.fields.find((f) => f.name === 'currency')?.value ?? undefined
 
   return (
     <div>
       <Link to="/" className="text-sm text-slate-400 hover:text-white">
-        Back to shipments
+        ← All shipments
       </Link>
       <div className="mt-4 flex items-center gap-4">
         <h1 className="text-3xl font-semibold">{data.reference ?? 'No reference'}</h1>
         <StatusPill shipment={summary} />
       </div>
 
-      <h2 className="mt-8 text-lg font-medium">Findings ({open.length} open)</h2>
+      <h2 className="mt-8 text-lg font-medium">
+        {open.length === 0
+          ? 'All clear'
+          : `${open.length} ${open.length === 1 ? 'thing' : 'things'} to check`}
+      </h2>
       {data.discrepancies.length === 0 && (
         <p className="mt-2 text-slate-400">The three papers agree. Nothing to review.</p>
       )}
       <ul className="mt-3 space-y-2">
         {data.discrepancies.map((f) => (
-          <li key={f.id} className="rounded-lg border border-slate-800 p-3">
+          <li
+            key={f.id}
+            className={`rounded-lg border border-l-4 border-slate-800 p-3 ${
+              f.severity === 'HIGH' ? 'border-l-red-500' : 'border-l-amber-500'
+            }`}
+          >
             <div className="flex items-center gap-3">
-              <span
-                className={`rounded px-2 py-0.5 text-xs font-medium ${
-                  f.severity === 'HIGH' ? 'bg-red-500/20 text-red-300' : 'bg-amber-500/20 text-amber-300'
-                }`}
-              >
-                {nice(f.severity)}
-              </span>
               <span className="font-medium">{nice(f.type)}</span>
+              <span className="text-xs text-slate-500">{nice(f.severity)} priority</span>
               {f.status !== 'OPEN' && (
                 <span className="ml-auto text-xs text-slate-500">{nice(f.status)}</span>
               )}
@@ -72,38 +77,44 @@ export default function ShipmentPage() {
         ))}
       </ul>
 
-      <h2 className="mt-8 text-lg font-medium">What the AI read</h2>
-      <div className="mt-3 flex gap-2">
+      <h2 className="mt-10 text-lg font-medium">The papers</h2>
+      <p className="mt-1 text-sm text-slate-400">
+        The original on the left, what Manifest read on the right.
+      </p>
+      <div className="mt-4 inline-flex rounded-xl bg-slate-900 p-1">
         {data.documents.map((d) => (
           <button
             key={d.id}
             type="button"
             onClick={() => setPicked(d.id)}
-            className={`rounded-full px-3 py-1 text-sm ${
-              d.id === doc?.id ? 'bg-sky-500/20 text-sky-200' : 'bg-slate-800 text-slate-300'
+            className={`rounded-lg px-4 py-1.5 text-sm transition-colors duration-200 ${
+              d.id === doc?.id
+                ? 'bg-slate-700 text-white shadow'
+                : 'text-slate-400 hover:text-white'
             }`}
           >
             {nice(d.type)}
           </button>
         ))}
       </div>
-      <table className="mt-3 w-full text-sm">
-        <tbody>
-          {doc?.fields.map((f) => (
-            <tr key={f.id} className="border-b border-slate-800">
-              <td className="w-56 py-1.5 text-slate-400">{f.name}</td>
-              <td className="py-1.5">{f.value ?? <em className="text-slate-500">not found</em>}</td>
-              <td
-                className={`w-16 py-1.5 text-right ${
-                  f.confidence !== null && f.confidence < 0.7 ? 'text-amber-300' : 'text-slate-500'
-                }`}
-              >
-                {f.confidence !== null ? `${Math.round(f.confidence * 100)}%` : ''}
-              </td>
-            </tr>
+
+      <div className="mt-4 grid gap-6 lg:grid-cols-2">
+        <div className="relative h-[75vh]">
+          {data.documents.map((d) => (
+            <div
+              key={d.id}
+              className={`absolute inset-0 transition-opacity duration-200 ${
+                d.id === doc?.id ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
+              }`}
+            >
+              <DocumentViewer id={d.id} />
+            </div>
           ))}
-        </tbody>
-      </table>
+        </div>
+        <div className="max-h-[75vh] overflow-y-auto pr-2">
+          {doc && <FieldsPanel key={doc.id} fields={doc.fields} currency={currency} />}
+        </div>
+      </div>
     </div>
   )
 }
