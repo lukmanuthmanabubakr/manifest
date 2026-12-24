@@ -5,9 +5,9 @@ import { FieldEditor } from './FieldEditor'
 
 const MONEY = ['unitPrice', 'amount']
 
-type Props = { fields: Field[]; currency?: string; focusId?: string | null }
+type Props = { fields: Field[]; currency?: string; focusId?: string | null; locked?: boolean }
 
-export function FieldsPanel({ fields, currency, focusId }: Props) {
+export function FieldsPanel({ fields, currency, focusId, locked }: Props) {
   const { head, lines, cols } = split(fields)
   const low = head.filter(isLow)
   const ordered = [...low, ...head.filter((f) => !isLow(f))]
@@ -32,9 +32,8 @@ export function FieldsPanel({ fields, currency, focusId }: Props) {
           <div
             key={f.id}
             id={`field-${f.id}`}
-            className={`flex items-baseline justify-between gap-4 py-2 transition-colors ${
-              f.id === focusId ? 'rounded bg-yellow-400/15 px-2 ring-1 ring-yellow-400/60' : ''
-            }`}
+            className={`flex items-baseline justify-between gap-4 py-2 transition-colors ${f.id === focusId ? 'rounded bg-yellow-400/15 px-2 ring-1 ring-yellow-400/60' : ''
+              }`}
           >
             <dt className="text-sm text-slate-400">{label(f.name)}</dt>
             <dd className={`text-right ${isLow(f) ? 'text-amber-300' : 'text-white'}`}>
@@ -50,7 +49,7 @@ export function FieldsPanel({ fields, currency, focusId }: Props) {
               {f.value && isLow(f) && f.confidence !== null && (
                 <span className="ml-2 text-xs">({Math.round(f.confidence * 100)}% sure)</span>
               )}
-              <FieldEditor fieldId={f.id} value={f.value} />
+              {!locked && <FieldEditor fieldId={f.id} value={f.value} />}
             </dd>
           </div>
         ))}
@@ -80,9 +79,8 @@ export function FieldsPanel({ fields, currency, focusId }: Props) {
                         <td
                           key={c}
                           id={f ? `field-${f.id}` : undefined}
-                          className={`px-3 py-2 ${c === 'description' ? '' : 'text-right tabular-nums'} ${
-                            f && isLow(f) ? 'text-amber-300' : ''
-                          } ${f && f.id === focusId ? 'bg-yellow-400/20' : ''}`}
+                          className={`px-3 py-2 ${c === 'description' ? '' : 'text-right tabular-nums'} ${f && isLow(f) ? 'text-amber-300' : ''
+                            } ${f && f.id === focusId ? 'bg-yellow-400/20' : ''}`}
                         >
                           {f?.value ? show(c, f.value) : '-'}
                         </td>

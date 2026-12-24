@@ -11,6 +11,7 @@ import { UploadZone } from '../components/UploadZone'
 import { PapersChecklist, isComplete } from '../components/PapersChecklist'
 import { ReviewerName } from '../components/ReviewerName'
 import { FindingActions } from '../components/FindingActions'
+import { ApproveBar } from '../components/ApproveBar'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -126,13 +127,19 @@ export default function ShipmentPage() {
                   })}
               </div>
             )}
-            {f.status === 'OPEN' && <FindingActions findingId={f.id} />}
+            {f.status === 'OPEN' && data.status !== 'APPROVED' && <FindingActions findingId={f.id} />}
           </li>
         ))}
       </ul>
 
-      <h2 className="mt-10 text-lg font-medium">Add more papers</h2>
-      <UploadZone shipmentId={data.id} />
+      <ApproveBar shipmentId={data.id} status={data.status} ready={Boolean(checked)} />
+
+      {data.status !== 'APPROVED' && (
+        <>
+          <h2 className="mt-10 text-lg font-medium">Add more papers</h2>
+          <UploadZone shipmentId={data.id} />
+        </>
+      )}
 
       <h2 className="mt-10 text-lg font-medium">The papers</h2>
       <p className="mt-1 text-sm text-slate-400">
@@ -154,7 +161,7 @@ export default function ShipmentPage() {
         ))}
       </div>
 
-      {doc && (
+      {doc && data.status !== 'APPROVED' && (
         <DocumentControls
           key={doc.id}
           documentId={doc.id}
@@ -177,7 +184,8 @@ export default function ShipmentPage() {
           ))}
         </div>
         <div>
-          {doc && <FieldsPanel key={doc.id} fields={doc.fields} currency={currency} focusId={focusId} />}
+          {doc && <FieldsPanel
+            locked={data.status === 'APPROVED'} key={doc.id} fields={doc.fields} currency={currency} focusId={focusId} />}
         </div>
       </div>
     </div>
