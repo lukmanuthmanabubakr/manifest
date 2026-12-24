@@ -12,6 +12,7 @@ import { PapersChecklist, isComplete } from '../components/PapersChecklist'
 import { ReviewerName } from '../components/ReviewerName'
 import { FindingActions } from '../components/FindingActions'
 import { ApproveBar } from '../components/ApproveBar'
+import { AuditDrawer } from '../components/AuditDrawer'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -62,8 +63,9 @@ export default function ShipmentPage() {
         <StatusPill shipment={summary} />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-4">
         <ReviewerName />
+        <AuditDrawer shipmentId={data.id} />
       </div>
 
       <PapersChecklist documents={data.documents} />
