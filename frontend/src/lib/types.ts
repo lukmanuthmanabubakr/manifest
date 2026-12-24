@@ -41,4 +41,5 @@ export type ShipmentDetail = {
   createdAt: string
   documents: DocumentDetail[]
   discrepancies: Finding[]
+  checkedAt: string | null
 }

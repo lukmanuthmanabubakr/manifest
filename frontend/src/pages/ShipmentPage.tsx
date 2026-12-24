@@ -39,6 +39,7 @@ export default function ShipmentPage() {
   const doc = data.documents.find((d) => d.id === picked) ?? data.documents[0]
   const currency = doc?.fields.find((f) => f.name === 'currency')?.value ?? undefined
   const complete = isComplete(data.documents)
+  const checked = complete && !!data.checkedAt
 
   return (
     <div>
@@ -54,15 +55,24 @@ export default function ShipmentPage() {
 
       <h2 className="mt-8 text-lg font-medium">
         {open.length === 0
-          ? complete ? 'All clear' : 'Not checked yet'
+          ? checked ? 'All clear' : complete ? 'Checking now...' : 'Not checked yet'
           : `${open.length} ${open.length === 1 ? 'thing' : 'things'} to check`}
       </h2>
+      {checked && data.checkedAt && (
+        <p className="mt-1 text-sm text-slate-500">
+          Last checked{' '}
+          {new Date(data.checkedAt).toLocaleString('en-GB', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+          })}
+        </p>
+      )}
       {!complete && (
         <p className="mt-2 text-slate-400">
           Manifest compares the papers once all three are in and read.
         </p>
       )}
-      {data.discrepancies.length === 0 && complete && (
+      {data.discrepancies.length === 0 && checked && (
         <p className="mt-2 text-slate-400">The three papers agree. Nothing to review.</p>
       )}
       <ul className="mt-3 space-y-2">
