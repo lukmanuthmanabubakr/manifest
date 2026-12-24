@@ -10,6 +10,7 @@ import { DocumentControls } from '../components/DocumentControls'
 import { UploadZone } from '../components/UploadZone'
 import { PapersChecklist, isComplete } from '../components/PapersChecklist'
 import { ReviewerName } from '../components/ReviewerName'
+import { FindingActions } from '../components/FindingActions'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -93,36 +94,39 @@ export default function ShipmentPage() {
           <li
             key={f.id}
             className={`rounded-lg border border-l-4 border-slate-800 p-3 ${f.severity === 'HIGH' ? 'border-l-red-500' : 'border-l-amber-500'
-              }`}
+              } ${f.status !== 'OPEN' ? 'opacity-50' : ''}`}
           >
             <div className="flex items-center gap-3">
               <span className="font-medium">{nice(f.type)}</span>
               <span className="text-xs text-slate-500">{nice(f.severity)} priority</span>
               {f.status !== 'OPEN' && (
-                <span className="ml-auto text-xs text-slate-500">{nice(f.status)}</span>
+                <span className="ml-auto text-xs text-slate-500">{f.status === 'REJECTED' ? 'Dismissed' : nice(f.status)}</span>
               )}
             </div>
             <p className="mt-2 text-sm text-slate-300">
               Expected {f.expected ?? 'n/a'}, found {f.found ?? 'n/a'}
             </p>
             {f.explanation && <p className="mt-1 text-sm text-slate-400">{f.explanation}</p>}
-            {f.fields.length > 0 && (
+            {f.status === 'OPEN' && f.fields.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
-                {f.fields.map((fl) => {
-                  const d = data.documents.find((x) => x.id === fl.documentId)
-                  return (
-                    <button
-                      key={fl.id}
-                      type="button"
-                      onClick={() => showField(fl.id, fl.documentId)}
-                      className="rounded-lg bg-slate-800 px-3 py-1 text-xs text-slate-200 hover:bg-slate-700"
-                    >
-                      Show me in the {d ? nice(d.type).toLowerCase() : 'document'}
-                    </button>
-                  )
-                })}
+                {f.fields
+                  .filter((fl, i, all) => all.findIndex((x) => x.documentId === fl.documentId) === i)
+                  .map((fl) => {
+                    const d = data.documents.find((x) => x.id === fl.documentId)
+                    return (
+                      <button
+                        key={fl.id}
+                        type="button"
+                        onClick={() => showField(fl.id, fl.documentId)}
+                        className="rounded-lg bg-slate-800 px-3 py-1 text-xs text-slate-200 hover:bg-slate-700"
+                      >
+                        Show me in the {d ? nice(d.type).toLowerCase() : 'document'}
+                      </button>
+                    )
+                  })}
               </div>
             )}
+            {f.status === 'OPEN' && <FindingActions findingId={f.id} />}
           </li>
         ))}
       </ul>
