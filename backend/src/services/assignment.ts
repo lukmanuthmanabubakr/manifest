@@ -16,6 +16,14 @@ export async function assignShipment(documentId: string, shipmentId: string | nu
       if (!shipment) throw new AppError(404, 'SHIPMENT_NOT_FOUND', 'Shipment not found');
     }
 
+    // Neither the shipment it leaves nor the one it joins may be approved.
+    const involved = [before.shipmentId, shipmentId].filter((x): x is string => Boolean(x));
+    const locked = await tx.shipment.findFirst({
+      where: { id: { in: involved }, status: 'APPROVED' },
+      select: { id: true },
+    });
+    if (locked) throw new AppError(409, 'SHIPMENT_LOCKED', 'An approved shipment cannot be changed');
+
     const updated = await tx.document.update({
       where: { id: documentId },
       data: { shipmentId, suggestedShipmentId: null, suggestionReason: null },

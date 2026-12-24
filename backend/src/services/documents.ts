@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { prisma } from "../lib/prisma.js";
 import { extractionQueue } from "../queue/queue.js";
 import { setDocumentStatus } from "./audit.js";
+import { AppError } from "../lib/errors.js";
 import type { DocumentStatus } from "../generated/prisma/enums.js";
 
 const ACTOR = "system:api";
@@ -23,6 +24,20 @@ export async function saveDocument(
   file: Express.Multer.File,
   shipmentId?: string,
 ) {
+  if (shipmentId) {
+    const target = await prisma.shipment.findUnique({
+      where: { id: shipmentId },
+      select: { status: true },
+    });
+    if (target?.status === "APPROVED") {
+      throw new AppError(
+        409,
+        "SHIPMENT_LOCKED",
+        "An approved shipment cannot be changed",
+      );
+    }
+  }
+
   const fileHash = createHash("sha256").update(file.buffer).digest("hex");
 
   // Same file in the same shipment is a duplicate. A FAILED one can be retried.
