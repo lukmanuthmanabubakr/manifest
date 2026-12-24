@@ -26,6 +26,11 @@ export const validationWorker = new Worker<ValidationJob>(
       data: { status: open > 0 ? "NEEDS_REVIEW" : "PENDING" },
     });
     await polishShipmentExplanations(shipmentId);
+    // Proof that the check really ran, even when it found nothing.
+    await prisma.shipment.update({
+      where: { id: shipmentId },
+      data: { checkedAt: new Date() },
+    });
 
     // Tell the reviewer once, when the shipment first needs review.
     if (open > 0 && previous?.status === "PENDING") {

@@ -47,6 +47,7 @@ export async function getShipment(id: string) {
       reference: true,
       status: true,
       createdAt: true,
+      checkedAt: true,
       documents: {
         orderBy: { createdAt: "asc" },
         select: {

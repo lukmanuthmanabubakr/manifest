@@ -62,6 +62,7 @@ model Shipment {
   id            String         @id @default(uuid())
   reference     String?
   status        ShipmentStatus @default(PENDING)
+  checkedAt     DateTime?
   sessionId     String?
   expiresAt     DateTime?
   createdAt     DateTime       @default(now())
