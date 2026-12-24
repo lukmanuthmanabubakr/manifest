@@ -12,9 +12,9 @@ const TYPES = [
 const select =
   'rounded-lg border border-slate-800 bg-slate-900 px-2 py-1.5 text-sm focus:border-sky-500 focus:outline-none disabled:opacity-50'
 
-type Props = { documentId: string; type: string; shipmentId: string }
+type Props = { documentId: string; type: string; shipmentId: string; status: string }
 
-export function DocumentControls({ documentId, type, shipmentId }: Props) {
+export function DocumentControls({ documentId, type, shipmentId, status }: Props) {
   const qc = useQueryClient()
   const [message, setMessage] = useState<{ text: string; bad: boolean } | null>(null)
   const { data: shipments } = useQuery({
@@ -50,8 +50,21 @@ export function DocumentControls({ documentId, type, shipmentId }: Props) {
     onError: (e) => setMessage({ text: e.message, bad: true }),
   })
 
+  const retry = useMutation({
+    mutationFn: () =>
+      api(`/documents/${documentId}/retry`, {
+        method: 'POST',
+        body: JSON.stringify({ reason: 'Retried from the dashboard' }),
+      }),
+    onSuccess: () => {
+      setMessage({ text: 'Reading the document again...', bad: false })
+      refresh()
+    },
+    onError: (e) => setMessage({ text: e.message, bad: true }),
+  })
+
   const others = (shipments ?? []).filter((s) => s.id !== shipmentId)
-  const busy = changeType.isPending || move.isPending
+  const busy = changeType.isPending || move.isPending || retry.isPending
 
   return (
     <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
@@ -89,6 +102,25 @@ export function DocumentControls({ documentId, type, shipmentId }: Props) {
           </option>
         ))}
       </select>
+
+      {status === 'FAILED' && (
+        <span className="flex items-center gap-3 text-red-300">
+          Reading this document failed.
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => retry.mutate()}
+            className="rounded-lg bg-red-500/20 px-3 py-1.5 text-red-200 hover:bg-red-500/30 disabled:opacity-50"
+          >
+            Retry extraction
+          </button>
+        </span>
+      )}
+      {status === 'NEEDS_REVIEW' && (
+        <span className="text-amber-300">
+          Manifest could not tell what this is. Pick the right type to read it.
+        </span>
+      )}
 
       {message && (
         <span className={message.bad ? 'text-red-400' : 'text-emerald-300'}>{message.text}</span>

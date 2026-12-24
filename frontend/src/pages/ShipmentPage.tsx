@@ -7,6 +7,7 @@ import { StatusPill } from '../components/StatusPill'
 import { DocumentViewer } from '../components/DocumentViewer'
 import { FieldsPanel } from '../components/FieldsPanel'
 import { DocumentControls } from '../components/DocumentControls'
+import { UploadZone } from '../components/UploadZone'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -77,6 +78,9 @@ export default function ShipmentPage() {
         ))}
       </ul>
 
+      <h2 className="mt-10 text-lg font-medium">Add more papers</h2>
+      <UploadZone shipmentId={data.id} />
+
       <h2 className="mt-10 text-lg font-medium">The papers</h2>
       <p className="mt-1 text-sm text-slate-400">
         The original on the left, what Manifest read on the right.
@@ -88,8 +92,8 @@ export default function ShipmentPage() {
             type="button"
             onClick={() => setPicked(d.id)}
             className={`rounded-lg px-4 py-1.5 text-sm transition-colors duration-200 ${d.id === doc?.id
-                ? 'bg-slate-700 text-white shadow'
-                : 'text-slate-400 hover:text-white'
+              ? 'bg-slate-700 text-white shadow'
+              : 'text-slate-400 hover:text-white'
               }`}
           >
             {nice(d.type)}
@@ -102,6 +106,7 @@ export default function ShipmentPage() {
           key={doc.id}
           documentId={doc.id}
           type={doc.type}
+          status={doc.status}
           shipmentId={data.id}
         />
       )}
