@@ -12,6 +12,11 @@ function pillFor(s: Shipment): { label: string; style: string } {
     return { label: 'Needs review', style: 'bg-orange-500/15 text-orange-300 ring-orange-500/30' }
   if (s.documents === 0)
     return { label: 'No documents', style: 'bg-slate-500/15 text-slate-300 ring-slate-500/30' }
+  if (s.documents < 3)
+    return {
+      label: `Waiting for papers (${s.documents} of 3)`,
+      style: 'bg-slate-500/15 text-slate-300 ring-slate-500/30',
+    }
   return { label: 'Ready to approve', style: 'bg-sky-500/15 text-sky-300 ring-sky-500/30' }
 }
 

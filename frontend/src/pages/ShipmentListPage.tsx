@@ -6,7 +6,7 @@ import type { Shipment } from '../lib/types'
 import { StatusPill } from '../components/StatusPill'
 import { UploadZone } from '../components/UploadZone'
 
-type Bucket = 'processing' | 'review' | 'ready' | 'approved' | 'rejected'
+type Bucket = 'processing' | 'review' | 'waiting' | 'ready' | 'approved' | 'rejected'
 type Filter = 'all' | Bucket
 
 // Same order of rules as the status pill, so the two always agree.
@@ -15,6 +15,7 @@ function bucketOf(s: Shipment): Bucket {
   if (s.status === 'REJECTED') return 'rejected'
   if (s.processing > 0) return 'processing'
   if (s.status === 'NEEDS_REVIEW') return 'review'
+  if (s.documents < 3) return 'waiting'
   return 'ready'
 }
 
@@ -22,6 +23,7 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'processing', label: 'Processing' },
   { key: 'review', label: 'Needs review' },
+  { key: 'waiting', label: 'Waiting for papers' },
   { key: 'ready', label: 'Ready to approve' },
   { key: 'approved', label: 'Approved' },
 ]
@@ -66,11 +68,10 @@ export default function ShipmentListPage() {
               key={f.key}
               type="button"
               onClick={() => setFilter(f.key)}
-              className={`rounded-full px-3 py-1 text-sm transition-colors duration-200 ${
-                filter === f.key
-                  ? 'bg-sky-500/20 text-sky-200'
-                  : 'bg-slate-900 text-slate-400 hover:text-white'
-              }`}
+              className={`rounded-full px-3 py-1 text-sm transition-colors duration-200 ${filter === f.key
+                ? 'bg-sky-500/20 text-sky-200'
+                : 'bg-slate-900 text-slate-400 hover:text-white'
+                }`}
             >
               {f.label} <span className="text-xs opacity-60">{count(f.key)}</span>
             </button>
