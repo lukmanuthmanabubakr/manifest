@@ -131,3 +131,4 @@ extractionWorker.on("failed", async (job, err) => {
     log.error({ jobId: job.id }, "extraction failed for good");
   }
 });
+
