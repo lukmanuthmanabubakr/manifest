@@ -70,6 +70,7 @@ export async function getShipment(id: string) {
           status: true,
           expected: true,
           found: true,
+          fields: { select: { id: true, name: true, documentId: true } },
           explanation: true,
         },
       },

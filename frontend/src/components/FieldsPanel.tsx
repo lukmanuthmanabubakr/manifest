@@ -1,12 +1,23 @@
+import { useEffect } from 'react'
 import type { Field } from '../lib/types'
 import { isLow, label, show, split } from '../lib/format'
 
 const MONEY = ['unitPrice', 'amount']
 
-export function FieldsPanel({ fields, currency }: { fields: Field[]; currency?: string }) {
+type Props = { fields: Field[]; currency?: string; focusId?: string | null }
+
+export function FieldsPanel({ fields, currency, focusId }: Props) {
   const { head, lines, cols } = split(fields)
   const low = head.filter(isLow)
   const ordered = [...low, ...head.filter((f) => !isLow(f))]
+
+  // "Show me" jumps here and the field lights up.
+  useEffect(() => {
+    if (!focusId) return
+    document
+      .getElementById(`field-${focusId}`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }, [focusId])
 
   return (
     <div>
@@ -17,7 +28,13 @@ export function FieldsPanel({ fields, currency }: { fields: Field[]; currency?: 
       )}
       <dl className="divide-y divide-slate-800">
         {ordered.map((f) => (
-          <div key={f.id} className="flex items-baseline justify-between gap-4 py-2">
+          <div
+            key={f.id}
+            id={`field-${f.id}`}
+            className={`flex items-baseline justify-between gap-4 py-2 transition-colors ${
+              f.id === focusId ? 'rounded bg-yellow-400/15 px-2 ring-1 ring-yellow-400/60' : ''
+            }`}
+          >
             <dt className="text-sm text-slate-400">{label(f.name)}</dt>
             <dd className={`text-right ${isLow(f) ? 'text-amber-300' : 'text-white'}`}>
               {f.value ? (
@@ -60,8 +77,10 @@ export function FieldsPanel({ fields, currency }: { fields: Field[]; currency?: 
                       return (
                         <td
                           key={c}
-                          className={`px-3 py-2 ${c === 'description' ? '' : 'text-right tabular-nums'} ${f && isLow(f) ? 'text-amber-300' : ''
-                            }`}
+                          id={f ? `field-${f.id}` : undefined}
+                          className={`px-3 py-2 ${c === 'description' ? '' : 'text-right tabular-nums'} ${
+                            f && isLow(f) ? 'text-amber-300' : ''
+                          } ${f && f.id === focusId ? 'bg-yellow-400/20' : ''}`}
                         >
                           {f?.value ? show(c, f.value) : '-'}
                         </td>

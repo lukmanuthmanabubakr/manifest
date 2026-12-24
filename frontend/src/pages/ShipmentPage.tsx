@@ -17,6 +17,7 @@ const nice = (s: string) =>
 export default function ShipmentPage() {
   const { id } = useParams()
   const [picked, setPicked] = useState<string | null>(null)
+  const [focusId, setFocusId] = useState<string | null>(null)
   const { data, isPending, error } = useQuery({
     queryKey: ['shipment', id],
     queryFn: () => api<ShipmentDetail>(`/shipments/${id}`),
@@ -40,6 +41,13 @@ export default function ShipmentPage() {
   const currency = doc?.fields.find((f) => f.name === 'currency')?.value ?? undefined
   const complete = isComplete(data.documents)
   const checked = complete && !!data.checkedAt
+
+  // Switch to the right paper, then light up the field for a few seconds.
+  const showField = (fieldId: string, documentId: string) => {
+    setPicked(documentId)
+    setFocusId(fieldId)
+    setTimeout(() => setFocusId(null), 3500)
+  }
 
   return (
     <div>
@@ -93,6 +101,23 @@ export default function ShipmentPage() {
               Expected {f.expected ?? 'n/a'}, found {f.found ?? 'n/a'}
             </p>
             {f.explanation && <p className="mt-1 text-sm text-slate-400">{f.explanation}</p>}
+            {f.fields.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {f.fields.map((fl) => {
+                  const d = data.documents.find((x) => x.id === fl.documentId)
+                  return (
+                    <button
+                      key={fl.id}
+                      type="button"
+                      onClick={() => showField(fl.id, fl.documentId)}
+                      className="rounded-lg bg-slate-800 px-3 py-1 text-xs text-slate-200 hover:bg-slate-700"
+                    >
+                      Show me in the {d ? nice(d.type).toLowerCase() : 'document'}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -143,7 +168,7 @@ export default function ShipmentPage() {
           ))}
         </div>
         <div>
-          {doc && <FieldsPanel key={doc.id} fields={doc.fields} currency={currency} />}
+          {doc && <FieldsPanel key={doc.id} fields={doc.fields} currency={currency} focusId={focusId} />}
         </div>
       </div>
     </div>
