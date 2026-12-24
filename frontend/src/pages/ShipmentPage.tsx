@@ -9,6 +9,7 @@ import { FieldsPanel } from '../components/FieldsPanel'
 import { DocumentControls } from '../components/DocumentControls'
 import { UploadZone } from '../components/UploadZone'
 import { PapersChecklist, isComplete } from '../components/PapersChecklist'
+import { ReviewerName } from '../components/ReviewerName'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -57,6 +58,10 @@ export default function ShipmentPage() {
       <div className="mt-4 flex items-center gap-4">
         <h1 className="text-3xl font-semibold">{data.reference ?? 'No reference'}</h1>
         <StatusPill shipment={summary} />
+      </div>
+
+      <div className="mt-4">
+        <ReviewerName />
       </div>
 
       <PapersChecklist documents={data.documents} />

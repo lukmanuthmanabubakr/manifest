@@ -15,6 +15,13 @@ export class ApiError extends Error {
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (API_KEY) headers.set("X-API-Key", API_KEY);
+  // Who is acting, so the audit trail can name them.
+  try {
+    const reviewer = localStorage.getItem("manifest.reviewer");
+    if (reviewer) headers.set("X-Reviewer", reviewer);
+  } catch {
+    // Storage can be blocked, then the backend uses its default name.
+  }
   // A FormData body sets its own content type, so only set it for JSON.
   if (init.body && !(init.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
