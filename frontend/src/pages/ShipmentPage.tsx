@@ -8,6 +8,7 @@ import { DocumentViewer } from '../components/DocumentViewer'
 import { FieldsPanel } from '../components/FieldsPanel'
 import { DocumentControls } from '../components/DocumentControls'
 import { UploadZone } from '../components/UploadZone'
+import { PapersChecklist, isComplete } from '../components/PapersChecklist'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -37,6 +38,7 @@ export default function ShipmentPage() {
   }
   const doc = data.documents.find((d) => d.id === picked) ?? data.documents[0]
   const currency = doc?.fields.find((f) => f.name === 'currency')?.value ?? undefined
+  const complete = isComplete(data.documents)
 
   return (
     <div>
@@ -48,12 +50,19 @@ export default function ShipmentPage() {
         <StatusPill shipment={summary} />
       </div>
 
+      <PapersChecklist documents={data.documents} />
+
       <h2 className="mt-8 text-lg font-medium">
         {open.length === 0
-          ? 'All clear'
+          ? complete ? 'All clear' : 'Not checked yet'
           : `${open.length} ${open.length === 1 ? 'thing' : 'things'} to check`}
       </h2>
-      {data.discrepancies.length === 0 && (
+      {!complete && (
+        <p className="mt-2 text-slate-400">
+          Manifest compares the papers once all three are in and read.
+        </p>
+      )}
+      {data.discrepancies.length === 0 && complete && (
         <p className="mt-2 text-slate-400">The three papers agree. Nothing to review.</p>
       )}
       <ul className="mt-3 space-y-2">
