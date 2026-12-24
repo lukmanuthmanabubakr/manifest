@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import type { Field } from '../lib/types'
 import { isLow, label, show, split } from '../lib/format'
+import { FieldEditor } from './FieldEditor'
 
 const MONEY = ['unitPrice', 'amount']
 
@@ -49,6 +50,7 @@ export function FieldsPanel({ fields, currency, focusId }: Props) {
               {f.value && isLow(f) && f.confidence !== null && (
                 <span className="ml-2 text-xs">({Math.round(f.confidence * 100)}% sure)</span>
               )}
+              <FieldEditor fieldId={f.id} value={f.value} />
             </dd>
           </div>
         ))}
