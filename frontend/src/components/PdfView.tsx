@@ -33,6 +33,7 @@ export function PdfView({ url, highlight }: { url: string; highlight?: string | 
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const [pages, setPages] = useState(0)
+  const [missing, setMissing] = useState(false)
 
   // Draw each page as wide as the panel, whatever the screen size.
   useEffect(() => {
@@ -57,15 +58,24 @@ export function PdfView({ url, highlight }: { url: string; highlight?: string | 
 
   // Bring the first match into view once the text layer has redrawn.
   useEffect(() => {
+    setMissing(false)
     if (!highlight) return
     const timer = setTimeout(() => {
-      box.current?.querySelector('mark[data-hit]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, 400)
+      const hit = box.current?.querySelector('mark[data-hit]')
+      hit?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      setMissing(!hit)
+    }, 600)
     return () => clearTimeout(timer)
   }, [highlight])
 
   return (
     <div ref={box} className="h-full overflow-auto rounded-lg border border-slate-800 bg-white">
+      {missing && (
+        <div className="sticky top-0 z-10 bg-amber-100 px-3 py-2 text-xs text-amber-900">
+          Could not find this value in the paper's text. Scanned papers and photos cannot be
+          searched, so check the field on the right.
+        </div>
+      )}
       <Document
         file={url}
         suspense={false}
