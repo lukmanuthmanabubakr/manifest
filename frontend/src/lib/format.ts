@@ -12,8 +12,13 @@ export function label(key: string) {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
+// Fields that many real papers simply do not carry.
+const OPTIONAL = ['totalQuantity']
+
 export function isLow(f: Field) {
-  return f.value === null || f.value === '' || (f.confidence !== null && f.confidence < 0.7)
+  const empty = f.value === null || f.value === ''
+  if (empty && OPTIONAL.includes(f.name)) return false
+  return empty || (f.confidence !== null && f.confidence < 0.7)
 }
 
 export function show(key: string, value: string, currency?: string) {

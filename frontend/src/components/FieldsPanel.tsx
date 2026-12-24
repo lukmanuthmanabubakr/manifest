@@ -25,7 +25,9 @@ export function FieldsPanel({ fields, currency }: { fields: Field[]; currency?: 
                   {show(f.name, f.value, currency)}
                 </span>
               ) : (
-                <em className="text-amber-300/80">Not found</em>
+                <em className={isLow(f) ? 'opacity-80' : 'text-slate-500'}>
+                  {isLow(f) ? 'Not found' : 'Not on this paper'}
+                </em>
               )}
               {f.value && isLow(f) && f.confidence !== null && (
                 <span className="ml-2 text-xs">({Math.round(f.confidence * 100)}% sure)</span>
@@ -58,9 +60,8 @@ export function FieldsPanel({ fields, currency }: { fields: Field[]; currency?: 
                       return (
                         <td
                           key={c}
-                          className={`px-3 py-2 ${c === 'description' ? '' : 'text-right tabular-nums'} ${
-                            f && isLow(f) ? 'text-amber-300' : ''
-                          }`}
+                          className={`px-3 py-2 ${c === 'description' ? '' : 'text-right tabular-nums'} ${f && isLow(f) ? 'text-amber-300' : ''
+                            }`}
                         >
                           {f?.value ? show(c, f.value) : '-'}
                         </td>
