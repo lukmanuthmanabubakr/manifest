@@ -68,3 +68,17 @@ export function split(fields: Field[]) {
   const cols = [...new Set(lines.flatMap((r) => Object.keys(r)))].sort((a, b) => rank(a) - rank(b))
   return { head, lines, cols }
 }
+
+// Numbers in a finding read easily: 23108.00 becomes 23,108.00.
+export function tidy(type: string, value: string | null, currency?: string) {
+  if (value === null || value === '') return 'n/a'
+  if (!/^-?\d+(\.\d+)?$/.test(value)) return value
+  const dec = value.includes('.') ? value.split('.')[1].length : 0
+  const text = Number(value).toLocaleString('en-US', {
+    minimumFractionDigits: dec,
+    maximumFractionDigits: dec,
+  })
+  if (type.includes('WEIGHT')) return `${text} kg`
+  if (type.includes('TOTAL') && currency) return `${currency} ${text}`
+  return text
+}

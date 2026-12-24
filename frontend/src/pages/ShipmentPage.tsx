@@ -13,6 +13,7 @@ import { ReviewerName } from '../components/ReviewerName'
 import { FindingActions } from '../components/FindingActions'
 import { ApproveBar } from '../components/ApproveBar'
 import { AuditDrawer } from '../components/AuditDrawer'
+import { tidy } from '../lib/format'
 
 const BUSY = ['UPLOADED', 'QUEUED', 'PROCESSING']
 const nice = (s: string) =>
@@ -107,7 +108,7 @@ export default function ShipmentPage() {
               )}
             </div>
             <p className="mt-2 text-sm text-slate-300">
-              Expected {f.expected ?? 'n/a'}, found {f.found ?? 'n/a'}
+              Expected {tidy(f.type, f.expected, currency)}, found {tidy(f.type, f.found, currency)}
             </p>
             {f.explanation && <p className="mt-1 text-sm text-slate-400">{f.explanation}</p>}
             {f.status === 'OPEN' && f.fields.length > 0 && (
@@ -181,7 +182,12 @@ export default function ShipmentPage() {
               className={`absolute inset-0 transition-opacity duration-200 ${d.id === doc?.id ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'
                 }`}
             >
-              <DocumentViewer id={d.id} />
+              <DocumentViewer
+                id={d.id}
+                highlight={
+                  d.id === doc?.id ? (doc?.fields.find((f) => f.id === focusId)?.value ?? null) : null
+                }
+              />
             </div>
           ))}
         </div>

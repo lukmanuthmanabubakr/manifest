@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { PdfView } from './PdfView'
 
 type Loaded = { url: string; type: string }
 
-export function DocumentViewer({ id }: { id: string }) {
+export function DocumentViewer({ id, highlight }: { id: string; highlight?: string | null }) {
   const [file, setFile] = useState<Loaded | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -42,11 +43,5 @@ export function DocumentViewer({ id }: { id: string }) {
       </div>
     )
   }
-  return (
-    <iframe
-      src={`${file.url}#toolbar=0&navpanes=0&view=FitH`}
-      title="Document"
-      className="h-full w-full rounded-lg border border-slate-800 bg-white"
-    />
-  )
+  return <PdfView url={file.url} highlight={highlight} />
 }
