@@ -1,98 +1,98 @@
 {
   "invoice": {
     "fields": {
-      "invoiceNumber": "CI-2026-4102",
-      "invoiceDate": "2026-12-04",
-      "sellerName": "Oyelaran Agro Exports Ltd",
-      "sellerAddress": "12 Marina Road, Apapa, Lagos, Nigeria",
-      "consigneeName": "Nordhafen Foods GmbH",
-      "consigneeAddress": "Am Kaiserkai 28, 20457 Hamburg, Germany",
+      "invoiceNumber": "HD-INV-26-0917",
+      "invoiceDate": "2026-12-08",
+      "sellerName": "Guangzhou Huadu Auto Parts Co., Ltd",
+      "sellerAddress": "18 Industrial Avenue, Huadu District, Guangzhou, Guangdong, China",
+      "consigneeName": "Okonkwo Motor Spares Ltd",
+      "consigneeAddress": "22 Ladipo Market Road, Mushin, Lagos, Nigeria",
       "currency": "USD",
-      "containerNumber": "QTRU4829155",
+      "containerNumber": "ZQNU6047180",
       "totalQuantity": null,
-      "totalAmount": "27548"
+      "totalAmount": "127440"
     },
     "lines": [
       {
-        "description": "Sesame seeds, hulled, 25kg bags",
-        "quantity": "160",
-        "unitPrice": "58.9",
-        "amount": "9424"
+        "description": "Brake pads, ceramic, front axle, 20-set cartons",
+        "quantity": "180",
+        "unitPrice": "412",
+        "amount": "74160"
       },
       {
-        "description": "Dried hibiscus flower, 20kg bags",
-        "quantity": "120",
-        "unitPrice": "42.5",
-        "amount": "5100"
+        "description": "Oil filters, spin-on, 60-piece cartons",
+        "quantity": "150",
+        "unitPrice": "168",
+        "amount": "25200"
       },
       {
-        "description": "Cocoa beans, grade 1, 50kg jute bags",
-        "quantity": "110",
-        "unitPrice": "118.4",
-        "amount": "13024"
+        "description": "Spark plugs, iridium, 200-piece cartons",
+        "quantity": "90",
+        "unitPrice": "312",
+        "amount": "28080"
       }
     ]
   },
   "packing-list": {
     "fields": {
-      "packingRef": "PL-2026-0418",
-      "date": "2026-12-04",
-      "consigneeName": "Nordhafen Foods GmbH",
-      "containerNumber": "QTRU4829155",
-      "totalQuantity": "390",
-      "totalNetWeight": "11900",
-      "totalGrossWeight": "12095"
+      "packingRef": "HD-PL-26-0917",
+      "date": "2026-12-08",
+      "consigneeName": "Okonkwo Motor Spares Ltd",
+      "containerNumber": "ZQNU6047180",
+      "totalQuantity": "420",
+      "totalNetWeight": "6150",
+      "totalGrossWeight": "6360"
     },
     "lines": [
       {
-        "description": "Sesame seeds, hulled, 25kg bags",
-        "quantity": "160",
-        "netWeight": "4000",
-        "grossWeight": "4080"
+        "description": "Brake pads, ceramic, front axle, 20-set cartons",
+        "quantity": "180",
+        "netWeight": "3240",
+        "grossWeight": "3330"
       },
       {
-        "description": "Dried hibiscus flower, 20kg bags",
-        "quantity": "120",
-        "netWeight": "2400",
-        "grossWeight": "2460"
+        "description": "Oil filters, spin-on, 60-piece cartons",
+        "quantity": "150",
+        "netWeight": "2100",
+        "grossWeight": "2175"
       },
       {
-        "description": "Cocoa beans, grade 1, 50kg jute bags",
-        "quantity": "110",
-        "netWeight": "5500",
-        "grossWeight": "5555"
+        "description": "Spark plugs, iridium, 200-piece cartons",
+        "quantity": "90",
+        "netWeight": "810",
+        "grossWeight": "855"
       }
     ]
   },
   "bill-of-lading": {
     "fields": {
-      "blNumber": "NRTL447120518",
-      "date": "2026-12-04",
-      "shipperName": "Oyelaran Agro Exports Ltd",
-      "shipperAddress": "12 Marina Road, Apapa, Lagos, Nigeria",
-      "consigneeName": "Nordhafen Foods GmbH",
-      "consigneeAddress": "Am Kaiserkai 28, 20457 Hamburg, Germany",
-      "portOfLoading": "Apapa, Lagos",
-      "portOfDischarge": "Hamburg",
-      "vessel": "MV ATLANTIC CREST",
-      "containerNumber": "QTRU4829155",
-      "totalQuantity": "390",
-      "grossWeight": "12095"
+      "blNumber": "OMLN2026118204",
+      "date": "2026-12-08",
+      "shipperName": "Guangzhou Huadu Auto Parts Co., Ltd",
+      "shipperAddress": "18 Industrial Avenue, Huadu District, Guangzhou, Guangdong, China",
+      "consigneeName": "Okonkwo Motor Spares Ltd",
+      "consigneeAddress": "22 Ladipo Market Road, Mushin, Lagos, Nigeria",
+      "portOfLoading": "Nansha, Guangzhou",
+      "portOfDischarge": "Apapa, Lagos",
+      "vessel": "MV PEARL RIVER STAR",
+      "containerNumber": "ZQNU6047180",
+      "totalQuantity": "420",
+      "grossWeight": "6360"
     },
     "lines": [
       {
-        "description": "Sesame seeds, hulled, 25kg bags",
-        "quantity": "160",
+        "description": "Brake pads, ceramic, front axle, 20-set cartons",
+        "quantity": "180",
         "grossWeight": null
       },
       {
-        "description": "Dried hibiscus flower, 20kg bags",
-        "quantity": "120",
+        "description": "Oil filters, spin-on, 60-piece cartons",
+        "quantity": "150",
         "grossWeight": null
       },
       {
-        "description": "Cocoa beans, grade 1, 50kg jute bags",
-        "quantity": "110",
+        "description": "Spark plugs, iridium, 200-piece cartons",
+        "quantity": "90",
         "grossWeight": null
       }
     ]

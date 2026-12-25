@@ -1,50 +1,50 @@
 {
   "id": "A",
-  "invoiceNumber": "CI-2026-4102",
-  "packingRef": "PL-2026-0418",
-  "blNumber": "NRTL447120518",
-  "date": "2026-12-04",
+  "invoiceNumber": "HD-INV-26-0917",
+  "packingRef": "HD-PL-26-0917",
+  "blNumber": "OMLN2026118204",
+  "date": "2026-12-08",
   "seller": {
-    "name": "Oyelaran Agro Exports Ltd",
-    "address": "12 Marina Road, Apapa, Lagos, Nigeria"
+    "name": "Guangzhou Huadu Auto Parts Co., Ltd",
+    "address": "18 Industrial Avenue, Huadu District, Guangzhou, Guangdong, China"
   },
   "consignee": {
-    "name": "Nordhafen Foods GmbH",
-    "address": "Am Kaiserkai 28, 20457 Hamburg, Germany"
+    "name": "Okonkwo Motor Spares Ltd",
+    "address": "22 Ladipo Market Road, Mushin, Lagos, Nigeria"
   },
-  "portOfLoading": "Apapa, Lagos",
-  "portOfDischarge": "Hamburg",
-  "vessel": "MV ATLANTIC CREST",
-  "containerNumber": "QTRU4829155",
+  "portOfLoading": "Nansha, Guangzhou",
+  "portOfDischarge": "Apapa, Lagos",
+  "vessel": "MV PEARL RIVER STAR",
+  "containerNumber": "ZQNU6047180",
   "currency": "USD",
   "lines": [
     {
-      "description": "Sesame seeds, hulled, 25kg bags",
-      "qty": 160,
-      "unitPrice": 58.9,
-      "amount": 9424.0,
-      "netKg": 4000,
-      "grossKg": 4080.0
+      "description": "Brake pads, ceramic, front axle, 20-set cartons",
+      "qty": 180,
+      "unitPrice": 412.0,
+      "amount": 74160.0,
+      "netKg": 3240,
+      "grossKg": 3330.0
     },
     {
-      "description": "Dried hibiscus flower, 20kg bags",
-      "qty": 120,
-      "unitPrice": 42.5,
-      "amount": 5100.0,
-      "netKg": 2400,
-      "grossKg": 2460.0
+      "description": "Oil filters, spin-on, 60-piece cartons",
+      "qty": 150,
+      "unitPrice": 168.0,
+      "amount": 25200.0,
+      "netKg": 2100,
+      "grossKg": 2175.0
     },
     {
-      "description": "Cocoa beans, grade 1, 50kg jute bags",
-      "qty": 110,
-      "unitPrice": 118.4,
-      "amount": 13024.0,
-      "netKg": 5500,
-      "grossKg": 5555.0
+      "description": "Spark plugs, iridium, 200-piece cartons",
+      "qty": 90,
+      "unitPrice": 312.0,
+      "amount": 28080.0,
+      "netKg": 810,
+      "grossKg": 855.0
     }
   ],
-  "totalAmount": 27548.0,
-  "totalQty": 390,
-  "totalNetKg": 11900,
-  "totalGrossKg": 12095.0
+  "totalAmount": 127440.0,
+  "totalQty": 420,
+  "totalNetKg": 6150,
+  "totalGrossKg": 6360.0
 }

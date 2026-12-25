@@ -1,50 +1,50 @@
 {
   "id": "C",
-  "invoiceNumber": "CI-2026-4215",
-  "packingRef": "PL-2026-0447",
-  "blNumber": "NRTL447120790",
-  "date": "2026-12-11",
+  "invoiceNumber": "LM-INV-26-1458",
+  "packingRef": "LM-PL-26-1458",
+  "blNumber": "OMLN2026118590",
+  "date": "2026-12-12",
   "seller": {
-    "name": "Lekki Harvest Commodities Ltd",
-    "address": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria"
+    "name": "Shenzhen Lumina Electronics Co., Ltd",
+    "address": "Building 3, Guangming Science Park, Shenzhen, Guangdong, China"
   },
   "consignee": {
-    "name": "Ferrante Alimentari S.r.l.",
-    "address": "Via del Porto 44, 16126 Genoa, Italy"
+    "name": "Zenox Mobile and Home Electronics Ltd",
+    "address": "14 Allen Avenue, Ikeja, Lagos, Nigeria"
   },
-  "portOfLoading": "Lekki Deep Sea Port, Lagos",
-  "portOfDischarge": "Genoa",
-  "vessel": "MV NORTHERN TIDE",
-  "containerNumber": "ZKCU9153786",
+  "portOfLoading": "Yantian, Shenzhen",
+  "portOfDischarge": "Lekki Deep Sea Port, Lagos",
+  "vessel": "MV EASTERN SPRING",
+  "containerNumber": "KDPU7318529",
   "currency": "USD",
   "lines": [
     {
-      "description": "Dried hibiscus flower, 20kg bags",
-      "qty": 200,
-      "unitPrice": 41.8,
-      "amount": 8360.0,
-      "netKg": 4000,
-      "grossKg": 4100.0
+      "description": "LED television 43 inch, 11kg cartons",
+      "qty": 220,
+      "unitPrice": 118.0,
+      "amount": 25960.0,
+      "netKg": 2420,
+      "grossKg": 2530.0
     },
     {
-      "description": "Cashew kernels W240, 25kg bags",
-      "qty": 140,
-      "unitPrice": 79.5,
-      "amount": 11130.0,
-      "netKg": 3500,
-      "grossKg": 3570.0
+      "description": "Smartphones 6.7 inch, 40-unit cartons",
+      "qty": 60,
+      "unitPrice": 2800.0,
+      "amount": 168000.0,
+      "netKg": 840,
+      "grossKg": 870.0
     },
     {
-      "description": "Dried ginger, whole, 25kg bags",
+      "description": "Power banks 20000mAh, 50-unit cartons",
       "qty": 90,
-      "unitPrice": 33.9,
-      "amount": 3051.0,
-      "netKg": 2250,
-      "grossKg": 2295.0
+      "unitPrice": 395.0,
+      "amount": 35550.0,
+      "netKg": 1530,
+      "grossKg": 1575.0
     }
   ],
-  "totalAmount": 22541.0,
-  "totalQty": 430,
-  "totalNetKg": 9750,
-  "totalGrossKg": 9965.0
+  "totalAmount": 229510.0,
+  "totalQty": 370,
+  "totalNetKg": 4790,
+  "totalGrossKg": 4975.0
 }

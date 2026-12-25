@@ -8,9 +8,9 @@
         "invoice",
         "packing-list"
       ],
-      "field": "lines[0].qty (Cashew kernels W320, 25kg bags)",
-      "expected": 90,
-      "found": 100
+      "field": "lines[0].qty (Monocrystalline solar panels 550W, 30kg cartons)",
+      "expected": 300,
+      "found": 320
     },
     {
       "id": 2,
@@ -20,8 +20,8 @@
         "bill-of-lading"
       ],
       "field": "grossWeightKg",
-      "expected": 9000.0,
-      "found": 9347.5
+      "expected": 15100.0,
+      "found": 15688.5
     },
     {
       "id": 3,
@@ -32,8 +32,8 @@
         "bill-of-lading"
       ],
       "field": "consignee.name",
-      "expected": "Van der Meer Import B.V.",
-      "found": "Van der Mer Import B.V."
+      "expected": "Eko Solar and Power Solutions Ltd",
+      "found": "Eko Solar and Power Solutons Ltd"
     },
     {
       "id": 4,
@@ -42,8 +42,8 @@
         "bill-of-lading"
       ],
       "field": "containerNumber",
-      "expected": "check digit 3",
-      "found": "FBLU7302644"
+      "expected": "check digit 4",
+      "found": "XVMU2590365"
     },
     {
       "id": 5,
@@ -52,8 +52,8 @@
         "invoice"
       ],
       "field": "totalAmount",
-      "expected": 23108.0,
-      "found": 23358.0
+      "expected": 164320.0,
+      "found": 165470.0
     }
   ]
 }

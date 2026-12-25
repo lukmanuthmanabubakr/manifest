@@ -1,98 +1,98 @@
 {
   "invoice": {
     "fields": {
-      "invoiceNumber": "CI-2026-4177",
-      "invoiceDate": "2026-12-09",
-      "sellerName": "Adebisi Naturals Nigeria Ltd",
-      "sellerAddress": "27 Creek Road, Apapa, Lagos, Nigeria",
-      "consigneeName": "Van der Meer Import B.V.",
-      "consigneeAddress": "Keilestraat 40, 3029 BP Rotterdam, Netherlands",
+      "invoiceNumber": "BV-INV-26-2203",
+      "invoiceDate": "2026-12-10",
+      "sellerName": "Ningbo Brightvolt Energy Technology Co., Ltd",
+      "sellerAddress": "Block 6, Beilun Industrial Zone, Ningbo, Zhejiang, China",
+      "consigneeName": "Eko Solar and Power Solutions Ltd",
+      "consigneeAddress": "5 Agege Motor Road, Mushin, Lagos, Nigeria",
       "currency": "USD",
-      "containerNumber": "FBLU7302643",
+      "containerNumber": "XVMU2590364",
       "totalQuantity": null,
-      "totalAmount": "23358"
+      "totalAmount": "165470"
     },
     "lines": [
       {
-        "description": "Cashew kernels W320, 25kg bags",
-        "quantity": "100",
-        "unitPrice": "72.3",
-        "amount": "7230"
+        "description": "Monocrystalline solar panels 550W, 30kg cartons",
+        "quantity": "320",
+        "unitPrice": "98.5",
+        "amount": "31520"
       },
       {
-        "description": "Dried ginger, split, 25kg bags",
-        "quantity": "70",
-        "unitPrice": "36.2",
-        "amount": "2534"
+        "description": "Hybrid solar inverters 5kW, 38kg cartons",
+        "quantity": "60",
+        "unitPrice": "640",
+        "amount": "38400"
       },
       {
-        "description": "Shea butter, refined, 20kg boxes",
-        "quantity": "240",
-        "unitPrice": "55.6",
-        "amount": "13344"
+        "description": "Lithium iron phosphate battery packs 48V 100Ah, 45kg cartons",
+        "quantity": "80",
+        "unitPrice": "1180",
+        "amount": "94400"
       }
     ]
   },
   "packing-list": {
     "fields": {
-      "packingRef": "PL-2026-0431",
-      "date": "2026-12-09",
-      "consigneeName": "Van der Meer Import B.V.",
-      "containerNumber": "FBLU7302643",
-      "totalQuantity": "400",
-      "totalNetWeight": "8800",
-      "totalGrossWeight": "9000"
+      "packingRef": "BV-PL-26-2203",
+      "date": "2026-12-10",
+      "consigneeName": "Eko Solar and Power Solutions Ltd",
+      "containerNumber": "XVMU2590364",
+      "totalQuantity": "440",
+      "totalNetWeight": "14880",
+      "totalGrossWeight": "15100"
     },
     "lines": [
       {
-        "description": "Cashew kernels W320, 25kg bags",
-        "quantity": "90",
-        "netWeight": "2250",
-        "grossWeight": "2295"
+        "description": "Monocrystalline solar panels 550W, 30kg cartons",
+        "quantity": "300",
+        "netWeight": "9000",
+        "grossWeight": "9150"
       },
       {
-        "description": "Dried ginger, split, 25kg bags",
-        "quantity": "70",
-        "netWeight": "1750",
-        "grossWeight": "1785"
+        "description": "Hybrid solar inverters 5kW, 38kg cartons",
+        "quantity": "60",
+        "netWeight": "2280",
+        "grossWeight": "2310"
       },
       {
-        "description": "Shea butter, refined, 20kg boxes",
-        "quantity": "240",
-        "netWeight": "4800",
-        "grossWeight": "4920"
+        "description": "Lithium iron phosphate battery packs 48V 100Ah, 45kg cartons",
+        "quantity": "80",
+        "netWeight": "3600",
+        "grossWeight": "3640"
       }
     ]
   },
   "bill-of-lading": {
     "fields": {
-      "blNumber": "NRTL447120642",
-      "date": "2026-12-09",
-      "shipperName": "Adebisi Naturals Nigeria Ltd",
-      "shipperAddress": "27 Creek Road, Apapa, Lagos, Nigeria",
-      "consigneeName": "Van der Mer Import B.V.",
-      "consigneeAddress": "Keilestraat 40, 3029 BP Rotterdam, Netherlands",
-      "portOfLoading": "Tin Can Island, Lagos",
-      "portOfDischarge": "Rotterdam",
-      "vessel": "MV CORAL HARBOUR",
-      "containerNumber": "FBLU7302644",
-      "totalQuantity": "400",
-      "grossWeight": "9347.5"
+      "blNumber": "OMLN2026118377",
+      "date": "2026-12-10",
+      "shipperName": "Ningbo Brightvolt Energy Technology Co., Ltd",
+      "shipperAddress": "Block 6, Beilun Industrial Zone, Ningbo, Zhejiang, China",
+      "consigneeName": "Eko Solar and Power Solutons Ltd",
+      "consigneeAddress": "5 Agege Motor Road, Mushin, Lagos, Nigeria",
+      "portOfLoading": "Ningbo",
+      "portOfDischarge": "Tin Can Island, Lagos",
+      "vessel": "MV ORIENT HARMONY",
+      "containerNumber": "XVMU2590365",
+      "totalQuantity": "440",
+      "grossWeight": "15688.5"
     },
     "lines": [
       {
-        "description": "Cashew kernels W320, 25kg bags",
-        "quantity": "90",
+        "description": "Monocrystalline solar panels 550W, 30kg cartons",
+        "quantity": "300",
         "grossWeight": null
       },
       {
-        "description": "Dried ginger, split, 25kg bags",
-        "quantity": "70",
+        "description": "Hybrid solar inverters 5kW, 38kg cartons",
+        "quantity": "60",
         "grossWeight": null
       },
       {
-        "description": "Shea butter, refined, 20kg boxes",
-        "quantity": "240",
+        "description": "Lithium iron phosphate battery packs 48V 100Ah, 45kg cartons",
+        "quantity": "80",
         "grossWeight": null
       }
     ]

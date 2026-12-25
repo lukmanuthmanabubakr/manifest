@@ -1,6 +1,44 @@
 [
   {
-    "fileHash": "06005858cd3e171fc8b3286ae328fbf1e85a801ae0a7a3dad0ab736f9fa9aa4b",
+    "fileHash": "01f5a4932d7683df64c65e074e789aea3c58f64478b8f1e3fe9c0aa3fb3f7eec",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The consignee names do not match, showing \"Van der Meer Import B.V.\" expected and \"Nordhafen Foods GmbH\" found. A misspelt consignee name can hold up customs clearance. Please confirm the correct spelling and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 258,
+        "promptTokenCount": 199,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 199
+          }
+        ],
+        "candidatesTokenCount": 59
+      }
+    }
+  },
+  {
+    "fileHash": "0272e9dd686ad7f1bb2a1684d078513dd92a80f2ce508f6cd50d6225871aa9b6",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The consignee name 'Eko Solar and Power Solutons Ltd' does not match the expected 'Eko Solar and Power Solutions Ltd'. This misspelling can hold up customs clearance. Please confirm the correct spelling and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 267,
+        "promptTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 211
+          }
+        ],
+        "candidatesTokenCount": 56
+      }
+    }
+  },
+  {
+    "fileHash": "0ffb4f37cf1403ad742818eef6493ec6ced266e47cd0ff501fc12c132db99f50",
     "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
       "type": "PACKING_LIST",
@@ -10,12 +48,12 @@
         "promptTokenCount": 649,
         "promptTokensDetails": [
           {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
             "modality": "TEXT",
             "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
           }
         ],
         "candidatesTokenCount": 15
@@ -25,13 +63,13 @@
     }
   },
   {
-    "fileHash": "06005858cd3e171fc8b3286ae328fbf1e85a801ae0a7a3dad0ab736f9fa9aa4b",
+    "fileHash": "0ffb4f37cf1403ad742818eef6493ec6ced266e47cd0ff501fc12c132db99f50",
     "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
     "result": {
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1615,
+        "totalTokenCount": 1633,
         "promptTokenCount": 825,
         "promptTokensDetails": [
           {
@@ -43,73 +81,73 @@
             "tokenCount": 293
           }
         ],
-        "candidatesTokenCount": 790
+        "candidatesTokenCount": 808
       },
       "provider": "gemini",
       "extraction": {
         "lines": [
           {
             "quantity": {
-              "raw": "200",
+              "raw": "300",
               "page": 1,
               "confidence": 1
             },
             "netWeight": {
-              "raw": "4,000.00",
+              "raw": "9,000.00",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried hibiscus flower, 20kg bags",
+              "raw": "Monocrystalline solar panels 550W, 30kg cartons",
               "page": 1,
               "confidence": 1
             },
             "grossWeight": {
-              "raw": "4,100.00",
+              "raw": "9,150.00",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "quantity": {
-              "raw": "140",
+              "raw": "60",
               "page": 1,
               "confidence": 1
             },
             "netWeight": {
-              "raw": "3,500.00",
+              "raw": "2,280.00",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Cashew kernels W240, 25kg bags",
+              "raw": "Hybrid solar inverters 5kW, 38kg cartons",
               "page": 1,
               "confidence": 1
             },
             "grossWeight": {
-              "raw": "3,570.00",
+              "raw": "2,310.00",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "quantity": {
-              "raw": "90",
+              "raw": "80",
               "page": 1,
               "confidence": 1
             },
             "netWeight": {
-              "raw": "2,250.00",
+              "raw": "3,600.00",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried ginger, whole, 25kg bags",
+              "raw": "Lithium iron phosphate battery packs 48V 100Ah,\n45kg cartons",
               "page": 1,
               "confidence": 1
             },
             "grossWeight": {
-              "raw": "2,295.00",
+              "raw": "3,640.00",
               "page": 1,
               "confidence": 1
             }
@@ -117,37 +155,37 @@
         ],
         "fields": {
           "date": {
-            "raw": "2026-12-11",
+            "raw": "2026-12-10",
             "page": 1,
             "confidence": 1
           },
           "packingRef": {
-            "raw": "PL-2026-0447",
+            "raw": "BV-PL-26-2203",
             "page": 1,
             "confidence": 1
           },
           "consigneeName": {
-            "raw": "Ferrante Alimentari S.r.l.",
+            "raw": "Eko Solar and Power Solutions Ltd",
             "page": 1,
             "confidence": 1
           },
           "totalQuantity": {
-            "raw": "430",
+            "raw": "440",
             "page": 1,
             "confidence": 1
           },
           "totalNetWeight": {
-            "raw": "9,750.00",
+            "raw": "14,880.00",
             "page": 1,
             "confidence": 1
           },
           "containerNumber": {
-            "raw": "ZKCU9153786",
+            "raw": "XVMU2590364",
             "page": 1,
             "confidence": 1
           },
           "totalGrossWeight": {
-            "raw": "9,965.00",
+            "raw": "15,100.00",
             "page": 1,
             "confidence": 1
           }
@@ -156,7 +194,7 @@
     }
   },
   {
-    "fileHash": "079a5cda3dc724f344dac7394adeff6594a38961c664470b639c258a5e15fdc2",
+    "fileHash": "3e10f3acef30e60562ae5cf3917b8746a7913875cd1165773a33ba55140f1f0a",
     "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
       "type": "COMMERCIAL_INVOICE",
@@ -166,12 +204,12 @@
         "promptTokenCount": 649,
         "promptTokensDetails": [
           {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
             "modality": "TEXT",
             "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
           }
         ],
         "candidatesTokenCount": 21
@@ -181,13 +219,13 @@
     }
   },
   {
-    "fileHash": "079a5cda3dc724f344dac7394adeff6594a38961c664470b639c258a5e15fdc2",
+    "fileHash": "3e10f3acef30e60562ae5cf3917b8746a7913875cd1165773a33ba55140f1f0a",
     "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
     "result": {
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1777,
+        "totalTokenCount": 1748,
         "promptTokenCount": 832,
         "promptTokensDetails": [
           {
@@ -199,73 +237,73 @@
             "tokenCount": 300
           }
         ],
-        "candidatesTokenCount": 945
+        "candidatesTokenCount": 916
       },
       "provider": "gemini",
       "extraction": {
         "lines": [
           {
             "amount": {
-              "raw": "7,230.00",
+              "raw": "74,160.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "100",
+              "raw": "180",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "72.30",
+              "raw": "412.00",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Cashew kernels W320, 25kg bags",
+              "raw": "Brake pads, ceramic, front axle, 20-set cartons",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "amount": {
-              "raw": "2,534.00",
+              "raw": "25,200.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "70",
+              "raw": "150",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "36.20",
+              "raw": "168.00",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried ginger, split, 25kg bags",
+              "raw": "Oil filters, spin-on, 60-piece cartons",
               "page": 1,
               "confidence": 1
             }
           },
           {
             "amount": {
-              "raw": "13,344.00",
+              "raw": "28,080.00",
               "page": 1,
               "confidence": 1
             },
             "quantity": {
-              "raw": "240",
+              "raw": "90",
               "page": 1,
               "confidence": 1
             },
             "unitPrice": {
-              "raw": "55.60",
+              "raw": "312.00",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Shea butter, refined, 20kg boxes",
+              "raw": "Spark plugs, iridium, 200-piece cartons",
               "page": 1,
               "confidence": 1
             }
@@ -278,32 +316,32 @@
             "confidence": 1
           },
           "sellerName": {
-            "raw": "Adebisi Naturals Nigeria Ltd",
+            "raw": "Guangzhou Huadu Auto Parts Co., Ltd",
             "page": 1,
             "confidence": 1
           },
           "invoiceDate": {
-            "raw": "2026-12-09",
+            "raw": "2026-12-08",
             "page": 1,
             "confidence": 1
           },
           "totalAmount": {
-            "raw": "23,358.00",
+            "raw": "127,440.00",
             "page": 1,
             "confidence": 1
           },
           "consigneeName": {
-            "raw": "Van der Meer Import B.V.",
+            "raw": "Okonkwo Motor Spares Ltd",
             "page": 1,
             "confidence": 1
           },
           "invoiceNumber": {
-            "raw": "CI-2026-4177",
+            "raw": "HD-INV-26-0917",
             "page": 1,
             "confidence": 1
           },
           "sellerAddress": {
-            "raw": "27 Creek Road, Apapa, Lagos, Nigeria",
+            "raw": "18 Industrial Avenue, Huadu District, Guangzhou, Guangdong, China",
             "page": 1,
             "confidence": 1
           },
@@ -313,334 +351,12 @@
             "confidence": 0
           },
           "containerNumber": {
-            "raw": "FBLU7302643",
+            "raw": "ZQNU6047180",
             "page": 1,
             "confidence": 1
           },
           "consigneeAddress": {
-            "raw": "Keilestraat 40, 3029 BP Rotterdam, Netherlands",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "290912006a0459f84ac8a19e294e43693cc1e2801e3c7d2ce6525851f0698be9",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "BILL_OF_LADING",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 669,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 20
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "290912006a0459f84ac8a19e294e43693cc1e2801e3c7d2ce6525851f0698be9",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1689,
-        "promptTokenCount": 839,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 307
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 850
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "90",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cashew kernels W320, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          },
-          {
-            "quantity": {
-              "raw": "70",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, split, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          },
-          {
-            "quantity": {
-              "raw": "240",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Shea butter, refined, 20kg boxes",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": null,
-              "page": 1,
-              "confidence": 0
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-12-09",
-            "page": 1,
-            "confidence": 1
-          },
-          "vessel": {
-            "raw": "MV CORAL HARBOUR",
-            "page": 1,
-            "confidence": 1
-          },
-          "blNumber": {
-            "raw": "NRTL447120642",
-            "page": 1,
-            "confidence": 1
-          },
-          "grossWeight": {
-            "raw": "9,347.50 KG",
-            "page": 1,
-            "confidence": 1
-          },
-          "shipperName": {
-            "raw": "Adebisi Naturals Nigeria Ltd",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Van der Mer Import B.V.",
-            "page": 1,
-            "confidence": 1
-          },
-          "portOfLoading": {
-            "raw": "Tin Can Island, Lagos",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "400",
-            "page": 1,
-            "confidence": 1
-          },
-          "shipperAddress": {
-            "raw": "27 Creek Road, Apapa, Lagos, Nigeria",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "FBLU7302644",
-            "page": 1,
-            "confidence": 1
-          },
-          "portOfDischarge": {
-            "raw": "Rotterdam",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeAddress": {
-            "raw": "Keilestraat 40, 3029 BP Rotterdam, Netherlands",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "2f78489038b71b888e55566efaeb03d8bf5df21ba66d2d92658a3bfaa232ebc7",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "PACKING_LIST",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 664,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 15
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "2f78489038b71b888e55566efaeb03d8bf5df21ba66d2d92658a3bfaa232ebc7",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1614,
-        "promptTokenCount": 825,
-        "promptTokensDetails": [
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 293
-          }
-        ],
-        "candidatesTokenCount": 789
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "90",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "2,250.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cashew kernels W320, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "2,295.00",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "70",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "1,750.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, split, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "1,785.00",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "240",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "4,800.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Shea butter, refined, 20kg boxes",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "4,920.00",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-12-09",
-            "page": 1,
-            "confidence": 1
-          },
-          "packingRef": {
-            "raw": "PL-2026-0431",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Van der Meer Import B.V.",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "400",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalNetWeight": {
-            "raw": "8,800.00",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "FBLU7302643",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalGrossWeight": {
-            "raw": "9,000.00",
+            "raw": "22 Ladipo Market Road, Mushin, Lagos, Nigeria",
             "page": 1,
             "confidence": 1
           }
@@ -687,6 +403,25 @@
     }
   },
   {
+    "fileHash": "5c9a2efca025ccfe61b86807511b5524027e31993dfd18e873b5d5acdd84c792",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "Container number XVMU2590365 fails the check digit test and should end in 4 instead of 5. This mismatch is usually a typing error that prevents the container from being tracked or released. Please verify the correct number against the shipping documents.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 271,
+        "promptTokenCount": 211,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 211
+          }
+        ],
+        "candidatesTokenCount": 60
+      }
+    }
+  },
+  {
     "fileHash": "5e597882fd57f20b7da554dbce76383eaf1a5ff6f0f63abd5991c17408fa41fb",
     "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
     "result": {
@@ -702,333 +437,6 @@
           }
         ],
         "candidatesTokenCount": 54
-      }
-    }
-  },
-  {
-    "fileHash": "60124b98ac2479af9909b138739a6a7f48fc4aff36fcbe1a8af0e861fd0ed58e",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "COMMERCIAL_INVOICE",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 670,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          }
-        ],
-        "candidatesTokenCount": 21
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "60124b98ac2479af9909b138739a6a7f48fc4aff36fcbe1a8af0e861fd0ed58e",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1460,
-        "promptTokenCount": 832,
-        "promptTokensDetails": [
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 300
-          }
-        ],
-        "candidatesTokenCount": 628
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "amount": {
-              "raw": "8,360.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "200",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "41.80",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried hibiscus flower, 20kg bags",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "amount": {
-              "raw": "11,130.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "140",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "79.50",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cashew kernels W240, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "amount": {
-              "raw": "3,051.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "90",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "33.90",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried ginger, whole, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "currency": {
-            "raw": "USD",
-            "page": 1,
-            "confidence": 1
-          },
-          "sellerName": {
-            "raw": "Lekki Harvest Commodities Ltd",
-            "page": 1,
-            "confidence": 1
-          },
-          "invoiceDate": {
-            "raw": "2026-12-11",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalAmount": {
-            "raw": "22,541.00",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Ferrante Alimentari S.r.l.",
-            "page": 1,
-            "confidence": 1
-          },
-          "invoiceNumber": {
-            "raw": "CI-2026-4215",
-            "page": 1,
-            "confidence": 1
-          },
-          "sellerAddress": {
-            "raw": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": null,
-            "page": 1,
-            "confidence": 0
-          },
-          "containerNumber": {
-            "raw": "ZKCU9153786",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeAddress": {
-            "raw": "Via del Porto 44, 16126 Genoa, Italy",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "60ebe99699fc84bb20062f4e82bd291db4de65a267e6779d45e0332c1a985bf7",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "PACKING_LIST",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 670,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 21
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "60ebe99699fc84bb20062f4e82bd291db4de65a267e6779d45e0332c1a985bf7",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1618,
-        "promptTokenCount": 825,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 293
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 793
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "quantity": {
-              "raw": "160",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "4,000.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Sesame seeds, hulled, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "4,080.00",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "120",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "2,400.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried hibiscus flower, 20kg bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "2,460.00",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "quantity": {
-              "raw": "110",
-              "page": 1,
-              "confidence": 1
-            },
-            "netWeight": {
-              "raw": "5,500.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cocoa beans, grade 1, 50kg jute bags",
-              "page": 1,
-              "confidence": 1
-            },
-            "grossWeight": {
-              "raw": "5,555.00",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "date": {
-            "raw": "2026-12-04",
-            "page": 1,
-            "confidence": 1
-          },
-          "packingRef": {
-            "raw": "PL-2026-0418",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Nordhafen Foods GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": "390",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalNetWeight": {
-            "raw": "11,900.00",
-            "page": 1,
-            "confidence": 1
-          },
-          "containerNumber": {
-            "raw": "QTRU4829155",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalGrossWeight": {
-            "raw": "12,095.00",
-            "page": 1,
-            "confidence": 1
-          }
-        }
       }
     }
   },
@@ -1052,178 +460,7 @@
     }
   },
   {
-    "fileHash": "65442570647c406798dbb9c6855a8190bfb5746e173348ac4a521f1072523c11",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
-    "result": {
-      "type": "COMMERCIAL_INVOICE",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 664,
-        "promptTokenCount": 649,
-        "promptTokensDetails": [
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 117
-          }
-        ],
-        "candidatesTokenCount": 15
-      },
-      "flagged": false,
-      "confidence": 1
-    }
-  },
-  {
-    "fileHash": "65442570647c406798dbb9c6855a8190bfb5746e173348ac4a521f1072523c11",
-    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
-    "result": {
-      "model": "gemini-3.5-flash-lite",
-      "usage": {
-        "serviceTier": "standard",
-        "totalTokenCount": 1734,
-        "promptTokenCount": 832,
-        "promptTokensDetails": [
-          {
-            "modality": "TEXT",
-            "tokenCount": 300
-          },
-          {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          }
-        ],
-        "candidatesTokenCount": 902
-      },
-      "provider": "gemini",
-      "extraction": {
-        "lines": [
-          {
-            "amount": {
-              "raw": "9,424.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "160",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "58.90",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Sesame seeds, hulled, 25kg bags",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "amount": {
-              "raw": "5,100.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "120",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "42.50",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Dried hibiscus flower, 20kg bags",
-              "page": 1,
-              "confidence": 1
-            }
-          },
-          {
-            "amount": {
-              "raw": "13,024.00",
-              "page": 1,
-              "confidence": 1
-            },
-            "quantity": {
-              "raw": "110",
-              "page": 1,
-              "confidence": 1
-            },
-            "unitPrice": {
-              "raw": "118.40",
-              "page": 1,
-              "confidence": 1
-            },
-            "description": {
-              "raw": "Cocoa beans, grade 1, 50kg jute bags",
-              "page": 1,
-              "confidence": 1
-            }
-          }
-        ],
-        "fields": {
-          "currency": {
-            "raw": "USD",
-            "page": 1,
-            "confidence": 1
-          },
-          "sellerName": {
-            "raw": "Oyelaran Agro Exports Ltd",
-            "page": 1,
-            "confidence": 1
-          },
-          "invoiceDate": {
-            "raw": "2026-12-04",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalAmount": {
-            "raw": "27,548.00",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeName": {
-            "raw": "Nordhafen Foods GmbH",
-            "page": 1,
-            "confidence": 1
-          },
-          "invoiceNumber": {
-            "raw": "CI-2026-4102",
-            "page": 1,
-            "confidence": 1
-          },
-          "sellerAddress": {
-            "raw": "12 Marina Road, Apapa, Lagos, Nigeria",
-            "page": 1,
-            "confidence": 1
-          },
-          "totalQuantity": {
-            "raw": null,
-            "page": 1,
-            "confidence": 0
-          },
-          "containerNumber": {
-            "raw": "QTRU4829155",
-            "page": 1,
-            "confidence": 1
-          },
-          "consigneeAddress": {
-            "raw": "Am Kaiserkai 28, 20457 Hamburg, Germany",
-            "page": 1,
-            "confidence": 1
-          }
-        }
-      }
-    }
-  },
-  {
-    "fileHash": "8f013afb92321513a525f12eaaebe42693b76cc831208393f156304cdfeeb6bc",
+    "fileHash": "674b9ec34a9af77e3894ff7a708b199fe6b230bbb44fd45e3f6b1fe976dd3fb8",
     "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
       "type": "BILL_OF_LADING",
@@ -1233,12 +470,12 @@
         "promptTokenCount": 649,
         "promptTokensDetails": [
           {
-            "modality": "TEXT",
-            "tokenCount": 117
-          },
-          {
             "modality": "IMAGE",
             "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
           }
         ],
         "candidatesTokenCount": 18
@@ -1248,13 +485,13 @@
     }
   },
   {
-    "fileHash": "8f013afb92321513a525f12eaaebe42693b76cc831208393f156304cdfeeb6bc",
+    "fileHash": "674b9ec34a9af77e3894ff7a708b199fe6b230bbb44fd45e3f6b1fe976dd3fb8",
     "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
     "result": {
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1426,
+        "totalTokenCount": 1714,
         "promptTokenCount": 839,
         "promptTokensDetails": [
           {
@@ -1266,19 +503,19 @@
             "tokenCount": 532
           }
         ],
-        "candidatesTokenCount": 587
+        "candidatesTokenCount": 875
       },
       "provider": "gemini",
       "extraction": {
         "lines": [
           {
             "quantity": {
-              "raw": "160",
+              "raw": "300",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Sesame seeds, hulled, 25kg bags",
+              "raw": "Monocrystalline solar panels 550W, 30kg cartons",
               "page": 1,
               "confidence": 1
             },
@@ -1290,12 +527,12 @@
           },
           {
             "quantity": {
-              "raw": "120",
+              "raw": "60",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried hibiscus flower, 20kg bags",
+              "raw": "Hybrid solar inverters 5kW, 38kg cartons",
               "page": 1,
               "confidence": 1
             },
@@ -1307,12 +544,12 @@
           },
           {
             "quantity": {
-              "raw": "110",
+              "raw": "80",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Cocoa beans, grade 1, 50kg jute bags",
+              "raw": "Lithium iron phosphate battery packs 48V 100Ah, 45kg cartons",
               "page": 1,
               "confidence": 1
             },
@@ -1325,66 +562,796 @@
         ],
         "fields": {
           "date": {
-            "raw": "2026-12-04",
+            "raw": "2026-12-10",
             "page": 1,
             "confidence": 1
           },
           "vessel": {
-            "raw": "MV ATLANTIC CREST",
+            "raw": "MV ORIENT HARMONY",
             "page": 1,
             "confidence": 1
           },
           "blNumber": {
-            "raw": "NRTL447120518",
+            "raw": "OMLN2026118377",
             "page": 1,
             "confidence": 1
           },
           "grossWeight": {
-            "raw": "12,095.00 KG",
+            "raw": "15,688.50 KG",
             "page": 1,
             "confidence": 1
           },
           "shipperName": {
-            "raw": "Oyelaran Agro Exports Ltd",
+            "raw": "Ningbo Brightvolt Energy Technology Co., Ltd",
             "page": 1,
             "confidence": 1
           },
           "consigneeName": {
-            "raw": "Nordhafen Foods GmbH",
+            "raw": "Eko Solar and Power Solutons Ltd",
             "page": 1,
             "confidence": 1
           },
           "portOfLoading": {
-            "raw": "Apapa, Lagos",
+            "raw": "Ningbo",
             "page": 1,
             "confidence": 1
           },
           "totalQuantity": {
-            "raw": "390",
+            "raw": "440",
             "page": 1,
             "confidence": 1
           },
           "shipperAddress": {
-            "raw": "12 Marina Road, Apapa, Lagos, Nigeria",
+            "raw": "Block 6, Beilun Industrial Zone, Ningbo, Zhejiang, China",
             "page": 1,
             "confidence": 1
           },
           "containerNumber": {
-            "raw": "QTRU4829155",
+            "raw": "XVMU2590365",
             "page": 1,
             "confidence": 1
           },
           "portOfDischarge": {
-            "raw": "Hamburg",
+            "raw": "Tin Can Island, Lagos",
             "page": 1,
             "confidence": 1
           },
           "consigneeAddress": {
-            "raw": "Am Kaiserkai 28, 20457 Hamburg, Germany",
+            "raw": "5 Agege Motor Road, Mushin, Lagos, Nigeria",
             "page": 1,
             "confidence": 1
           }
         }
+      }
+    }
+  },
+  {
+    "fileHash": "69378e980054867a795024e143a48b71ffc084a84f9a305a4ba687886978a762",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The invoice total of 165470.00 does not match the sum of its lines amounting to 164320.00, resulting in a difference of 1150.00. Customs duties and payment depend on this total, so it must equal the line sum. Please ask the seller for a corrected invoice.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 305,
+        "promptTokenCount": 225,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 225
+          }
+        ],
+        "candidatesTokenCount": 80
+      }
+    }
+  },
+  {
+    "fileHash": "6b19e2fad767d79bade3b75d78e9f56a758f0532cb8458c836c6aff04a777d23",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "COMMERCIAL_INVOICE",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 664,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 15
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "6b19e2fad767d79bade3b75d78e9f56a758f0532cb8458c836c6aff04a777d23",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1762,
+        "promptTokenCount": 832,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 300
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 930
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "amount": {
+              "raw": "31,520.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "320",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "98.50",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Monocrystalline solar panels 550W, 30kg\ncartons",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "amount": {
+              "raw": "38,400.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "60",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "640.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Hybrid solar inverters 5kW, 38kg cartons",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "amount": {
+              "raw": "94,400.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "80",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "1,180.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Lithium iron phosphate battery packs 48V\n100Ah, 45kg cartons",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "currency": {
+            "raw": "USD",
+            "page": 1,
+            "confidence": 1
+          },
+          "sellerName": {
+            "raw": "Ningbo Brightvolt Energy Technology Co., Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "invoiceDate": {
+            "raw": "2026-12-10",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalAmount": {
+            "raw": "165,470.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Eko Solar and Power Solutions Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "invoiceNumber": {
+            "raw": "BV-INV-26-2203",
+            "page": 1,
+            "confidence": 1
+          },
+          "sellerAddress": {
+            "raw": "Block 6, Beilun Industrial Zone, Ningbo, Zhejiang, China",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": null,
+            "page": 1,
+            "confidence": 0
+          },
+          "containerNumber": {
+            "raw": "XVMU2590364",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeAddress": {
+            "raw": "5 Agege Motor Road, Mushin, Lagos, Nigeria",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "7bb72f35167b76eda41b1995ba377133df1a5dcdb421be7217dad57482fb909d",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "PACKING_LIST",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 670,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          }
+        ],
+        "candidatesTokenCount": 21
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "7bb72f35167b76eda41b1995ba377133df1a5dcdb421be7217dad57482fb909d",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1619,
+        "promptTokenCount": 825,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 293
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 794
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "220",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "2,420.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "LED television 43 inch, 11kg cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "2,530.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "60",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "840.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Smartphones 6.7 inch, 40-unit cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "870.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "1,530.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Power banks 20000mAh, 50-unit cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "1,575.00",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-12",
+            "page": 1,
+            "confidence": 1
+          },
+          "packingRef": {
+            "raw": "LM-PL-26-1458",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Zenox Mobile and Home Electronics Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "370",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalNetWeight": {
+            "raw": "4,790.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "KDPU7318529",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalGrossWeight": {
+            "raw": "4,975.00",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "8956021dc05b5dbc1cce81ad99d14118a70e3f6b19487515d5d4c880358c4145",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The bill of lading shows 390 units while the packing list states 400 units. This quantity mismatch affects duties and delivery checks, so please confirm the true count before the goods ship.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 232,
+        "promptTokenCount": 186,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 186
+          }
+        ],
+        "candidatesTokenCount": 46
+      }
+    }
+  },
+  {
+    "fileHash": "8cdb9e17feeb7d0cf01a4865f70825abb6396919e3b09b303a3f8837abc4209d",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "COMMERCIAL_INVOICE",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 664,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 15
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "8cdb9e17feeb7d0cf01a4865f70825abb6396919e3b09b303a3f8837abc4209d",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:COMMERCIAL_INVOICE:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1751,
+        "promptTokenCount": 832,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 300
+          }
+        ],
+        "candidatesTokenCount": 919
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "amount": {
+              "raw": "25,960.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "220",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "118.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "LED television 43 inch, 11kg cartons",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "amount": {
+              "raw": "168,000.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "60",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "2,800.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Smartphones 6.7 inch, 40-unit cartons",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "amount": {
+              "raw": "35,550.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "unitPrice": {
+              "raw": "395.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Power banks 20000mAh, 50-unit cartons",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "currency": {
+            "raw": "USD",
+            "page": 1,
+            "confidence": 1
+          },
+          "sellerName": {
+            "raw": "Shenzhen Lumina Electronics Co., Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "invoiceDate": {
+            "raw": "2026-12-12",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalAmount": {
+            "raw": "229,510.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Zenox Mobile and Home Electronics Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "invoiceNumber": {
+            "raw": "LM-INV-26-1458",
+            "page": 1,
+            "confidence": 1
+          },
+          "sellerAddress": {
+            "raw": "Building 3, Guangming Science Park, Shenzhen,\nGuangdong, China",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": null,
+            "page": 1,
+            "confidence": 0
+          },
+          "containerNumber": {
+            "raw": "KDPU7318529",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeAddress": {
+            "raw": "14 Allen Avenue, Ikeja, Lagos, Nigeria",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "92d6b020350e0a718a942f9836359d8f458b7ecf71a9250291559296c2106e9f",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The invoice states 320 for Monocrystalline solar panels 550W, 30kg cartons, while the packing list shows 300. This quantity mismatch affects duties and delivery checks, so please confirm the true count before the goods ship.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 264,
+        "promptTokenCount": 204,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 204
+          }
+        ],
+        "candidatesTokenCount": 60
+      }
+    }
+  },
+  {
+    "fileHash": "939f486aab16f733cc16e662ef35b1c508b38825ca5681d7cb95164d76e99268",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "PACKING_LIST",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 664,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 15
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "939f486aab16f733cc16e662ef35b1c508b38825ca5681d7cb95164d76e99268",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:PACKING_LIST:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1618,
+        "promptTokenCount": 825,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 293
+          }
+        ],
+        "candidatesTokenCount": 793
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "180",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "3,240.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Brake pads, ceramic, front axle, 20-set cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "3,330.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "150",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "2,100.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Oil filters, spin-on, 60-piece cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "2,175.00",
+              "page": 1,
+              "confidence": 1
+            }
+          },
+          {
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "netWeight": {
+              "raw": "810.00",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Spark plugs, iridium, 200-piece cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": "855.00",
+              "page": 1,
+              "confidence": 1
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-08",
+            "page": 1,
+            "confidence": 1
+          },
+          "packingRef": {
+            "raw": "HD-PL-26-0917",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Okonkwo Motor Spares Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "420",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalNetWeight": {
+            "raw": "6,150.00",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "ZQNU6047180",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalGrossWeight": {
+            "raw": "6,360.00",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "fileHash": "aa23890a35958eca50b3f625592c1d7680e854a6f70cf1b2e80928c0bef81628",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The packing list shows 390 units while the bill of lading lists 430. This mismatch affects customs duties and delivery checks. Please confirm the true count before the goods ship.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 230,
+        "promptTokenCount": 186,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 186
+          }
+        ],
+        "candidatesTokenCount": 44
       }
     }
   },
@@ -1408,6 +1375,25 @@
     }
   },
   {
+    "fileHash": "ac896f6586ab5ebd60a11a6853d6b8120334aebd0286c4a9b7383a6d3590efcd",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The consignee names do not match, showing \"Nordhafen Foods GmbH\" against \"Ferrante Alimentari S.r.l.\". A misspelt consignee name can hold up customs clearance. Confirm the correct spelling and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 262,
+        "promptTokenCount": 204,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 204
+          }
+        ],
+        "candidatesTokenCount": 58
+      }
+    }
+  },
+  {
     "fileHash": "ad8c939cd67a0f7addfd55b471100e1c89d16fcc05dbf7e3f9689b19a148551d",
     "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
     "result": {
@@ -1427,7 +1413,45 @@
     }
   },
   {
-    "fileHash": "af3ad42962ffe11361aeb9ae2581b7449f192e3eb28315fa5dfd35c66cecd38d",
+    "fileHash": "bbaba1a732e9dac17add1ff4622ccb210cbbf27507e961e49e929415bbeca031",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The gross weight on the packing list (12095 kg) and the bill of lading (9965 kg) differ by 17.6%. Carriers and customs rely on the declared weight, so please confirm the correct figure and update the incorrect document.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 262,
+        "promptTokenCount": 201,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 201
+          }
+        ],
+        "candidatesTokenCount": 61
+      }
+    }
+  },
+  {
+    "fileHash": "bfbb9e6ba10be89b78f5b13cc2008c33b021b0c19f8ff36dcb9de32d47d5b891",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The gross weight on the packing list is 15100 kg, but the bill of lading shows 15688.5 kg, a difference of 3.9%. Carriers and customs rely on the declared weight, so confirm the correct figure and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 273,
+        "promptTokenCount": 206,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 206
+          }
+        ],
+        "candidatesTokenCount": 67
+      }
+    }
+  },
+  {
+    "fileHash": "c41783f8e04d7018dd90697368c912574ae3de20c6427f6fb979a241382682db",
     "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
     "result": {
       "type": "BILL_OF_LADING",
@@ -1452,37 +1476,37 @@
     }
   },
   {
-    "fileHash": "af3ad42962ffe11361aeb9ae2581b7449f192e3eb28315fa5dfd35c66cecd38d",
+    "fileHash": "c41783f8e04d7018dd90697368c912574ae3de20c6427f6fb979a241382682db",
     "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
     "result": {
       "model": "gemini-3.5-flash-lite",
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1468,
+        "totalTokenCount": 1706,
         "promptTokenCount": 839,
         "promptTokensDetails": [
           {
-            "modality": "IMAGE",
-            "tokenCount": 532
-          },
-          {
             "modality": "TEXT",
             "tokenCount": 307
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
           }
         ],
-        "candidatesTokenCount": 629
+        "candidatesTokenCount": 867
       },
       "provider": "gemini",
       "extraction": {
         "lines": [
           {
             "quantity": {
-              "raw": "200",
+              "raw": "180",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Dried hibiscus flower, 20kg bags",
+              "raw": "Brake pads, ceramic, front axle, 20-set cartons",
               "page": 1,
               "confidence": 1
             },
@@ -1494,12 +1518,12 @@
           },
           {
             "quantity": {
-              "raw": "140",
+              "raw": "150",
               "page": 1,
               "confidence": 1
             },
             "description": {
-              "raw": "Cashew kernels W240, 25kg bags",
+              "raw": "Oil filters, spin-on, 60-piece cartons",
               "page": 1,
               "confidence": 1
             },
@@ -1516,7 +1540,7 @@
               "confidence": 1
             },
             "description": {
-              "raw": "Dried ginger, whole, 25kg bags",
+              "raw": "Spark plugs, iridium, 200-piece cartons",
               "page": 1,
               "confidence": 1
             },
@@ -1529,62 +1553,62 @@
         ],
         "fields": {
           "date": {
-            "raw": "2026-12-11",
+            "raw": "2026-12-08",
             "page": 1,
             "confidence": 1
           },
           "vessel": {
-            "raw": "MV NORTHERN TIDE",
+            "raw": "MV PEARL RIVER STAR",
             "page": 1,
             "confidence": 1
           },
           "blNumber": {
-            "raw": "NRTL447120790",
+            "raw": "OMLN2026118204",
             "page": 1,
             "confidence": 1
           },
           "grossWeight": {
-            "raw": "9,965.00 KG",
+            "raw": "6,360.00 KG",
             "page": 1,
             "confidence": 1
           },
           "shipperName": {
-            "raw": "Lekki Harvest Commodities Ltd",
+            "raw": "Guangzhou Huadu Auto Parts Co., Ltd",
             "page": 1,
             "confidence": 1
           },
           "consigneeName": {
-            "raw": "Ferrante Alimentari S.r.l.",
+            "raw": "Okonkwo Motor Spares Ltd",
             "page": 1,
             "confidence": 1
           },
           "portOfLoading": {
-            "raw": "Lekki Deep Sea Port, Lagos",
+            "raw": "Nansha, Guangzhou",
             "page": 1,
             "confidence": 1
           },
           "totalQuantity": {
-            "raw": "430",
+            "raw": "420",
             "page": 1,
             "confidence": 1
           },
           "shipperAddress": {
-            "raw": "Plot 9, Free Zone Road, Lekki, Lagos, Nigeria",
+            "raw": "18 Industrial Avenue, Huadu District, Guangzhou,\nGuangdong, China",
             "page": 1,
             "confidence": 1
           },
           "containerNumber": {
-            "raw": "ZKCU9153786",
+            "raw": "ZQNU6047180",
             "page": 1,
             "confidence": 1
           },
           "portOfDischarge": {
-            "raw": "Genoa",
+            "raw": "Apapa, Lagos",
             "page": 1,
             "confidence": 1
           },
           "consigneeAddress": {
-            "raw": "Via del Porto 44, 16126 Genoa, Italy",
+            "raw": "22 Ladipo Market Road, Mushin, Lagos, Nigeria",
             "page": 1,
             "confidence": 1
           }
@@ -1631,6 +1655,25 @@
     }
   },
   {
+    "fileHash": "d1f5a9cb1ef076f5732d28699e9cb2d7ba897d9b6011f7fc7f109139aefd90cc",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The gross weight on the packing list is 9000 kg, while the bill of lading states 12095 kg, a difference of 34.4%. This impacts carrier operations and customs processing. Please verify the correct figure and update the incorrect document.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 263,
+        "promptTokenCount": 201,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 201
+          }
+        ],
+        "candidatesTokenCount": 62
+      }
+    }
+  },
+  {
     "fileHash": "dae93db158f179a4d707abe19c10c0ee95edd33bec24ebda4bdd83d8b04b2d67",
     "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
     "result": {
@@ -1650,6 +1693,191 @@
     }
   },
   {
+    "fileHash": "dbc90d011a2012c3bb77e0989704418ddb71a5c5033f0a2c783cb4b78c764e4f",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The consignee names do not match, showing \"Ferrante Alimentari S.r.l.\" instead of \"Nordhafen Foods GmbH\". A misspelt consignee name can hold up customs clearance. Please confirm the correct spelling and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 262,
+        "promptTokenCount": 203,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 203
+          }
+        ],
+        "candidatesTokenCount": 59
+      }
+    }
+  },
+  {
+    "fileHash": "dcde06cd52206cdab995b19d46cb26ff61e32aa9067bcbfe6af9bd6c07c92205",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:classify:v5",
+    "result": {
+      "type": "BILL_OF_LADING",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 667,
+        "promptTokenCount": 649,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 117
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          }
+        ],
+        "candidatesTokenCount": 18
+      },
+      "flagged": false,
+      "confidence": 1
+    }
+  },
+  {
+    "fileHash": "dcde06cd52206cdab995b19d46cb26ff61e32aa9067bcbfe6af9bd6c07c92205",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:extract:BILL_OF_LADING:v5",
+    "result": {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1442,
+        "promptTokenCount": 839,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 532
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 307
+          }
+        ],
+        "candidatesTokenCount": 603
+      },
+      "provider": "gemini",
+      "extraction": {
+        "lines": [
+          {
+            "quantity": {
+              "raw": "220",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "LED television 43 inch, 11kg cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          },
+          {
+            "quantity": {
+              "raw": "60",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Smartphones 6.7 inch, 40-unit cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          },
+          {
+            "quantity": {
+              "raw": "90",
+              "page": 1,
+              "confidence": 1
+            },
+            "description": {
+              "raw": "Power banks 20000mAh, 50-unit cartons",
+              "page": 1,
+              "confidence": 1
+            },
+            "grossWeight": {
+              "raw": null,
+              "page": 1,
+              "confidence": 0
+            }
+          }
+        ],
+        "fields": {
+          "date": {
+            "raw": "2026-12-12",
+            "page": 1,
+            "confidence": 1
+          },
+          "vessel": {
+            "raw": "MV EASTERN SPRING",
+            "page": 1,
+            "confidence": 1
+          },
+          "blNumber": {
+            "raw": "OMLN2026118590",
+            "page": 1,
+            "confidence": 1
+          },
+          "grossWeight": {
+            "raw": "4,975.00 KG",
+            "page": 1,
+            "confidence": 1
+          },
+          "shipperName": {
+            "raw": "Shenzhen Lumina Electronics Co., Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeName": {
+            "raw": "Zenox Mobile and Home Electronics Ltd",
+            "page": 1,
+            "confidence": 1
+          },
+          "portOfLoading": {
+            "raw": "Yantian, Shenzhen",
+            "page": 1,
+            "confidence": 1
+          },
+          "totalQuantity": {
+            "raw": "370",
+            "page": 1,
+            "confidence": 1
+          },
+          "shipperAddress": {
+            "raw": "Building 3, Guangming Science Park, Shenzhen,\nGuangdong, China",
+            "page": 1,
+            "confidence": 1
+          },
+          "containerNumber": {
+            "raw": "KDPU7318529",
+            "page": 1,
+            "confidence": 1
+          },
+          "portOfDischarge": {
+            "raw": "Lekki Deep Sea Port, Lagos",
+            "page": 1,
+            "confidence": 1
+          },
+          "consigneeAddress": {
+            "raw": "14 Allen Avenue, Ikeja, Lagos, Nigeria",
+            "page": 1,
+            "confidence": 1
+          }
+        }
+      }
+    }
+  },
+  {
     "fileHash": "dcea77c991b726543d5dface96fe017b7f11ed950e6957520f05b3dd576e133b",
     "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
     "result": {
@@ -1665,6 +1893,44 @@
           }
         ],
         "candidatesTokenCount": 67
+      }
+    }
+  },
+  {
+    "fileHash": "e4c5526448c7e5551c907ecdf3f3ad50dde473802c0a2184ce35cf84762bb5f7",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The invoice states 200 bags of Dried hibiscus flower, 20kg bags, while the packing list shows 120. This discrepancy affects customs duties and delivery checks. Please verify the actual count before the goods ship.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 247,
+        "promptTokenCount": 194,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 194
+          }
+        ],
+        "candidatesTokenCount": 53
+      }
+    }
+  },
+  {
+    "fileHash": "ebdd8db1900719a04c554fa0f8aac2bc6ff5076f59a56e0dabc352d168277653",
+    "cacheKey": "gemini:gemini-3.5-flash-lite:explain:v5",
+    "result": {
+      "text": "The consignee names do not match, showing \"Nordhafen Foods GmbH\" against \"Van der Meer Import B.V.\". A misspelt consignee name can hold up customs clearance. Confirm the correct spelling and fix the document that is wrong.",
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 256,
+        "promptTokenCount": 200,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 200
+          }
+        ],
+        "candidatesTokenCount": 56
       }
     }
   }
